@@ -102,7 +102,7 @@ function pagina({ titulo, descripcion, cuerpo, actual, cabecera }) {
 <main>${cuerpo}</main>
 <footer class="pie"><div class="pie-in">
   <p><strong>${esc(CFG.titulo)}</strong> · ${esc(CFG.lema)}</p>
-  <p>Escrito por ${esc(CFG.autor)}, maestro de Educación Física. También en <a href="https://efprimaria.netlify.app/">EF Revolucionaria</a>. <a href="feed.xml">Suscríbete por RSS</a>.</p>
+  <p>Escrito por ${esc(CFG.autor)}, maestro de Educación Física. También en <a href="https://efrevolucionaria.com/">EF Revolucionaria</a>. <a href="feed.xml">Suscríbete por RSS</a>.</p>
 </div></footer>
 </body>
 </html>`;

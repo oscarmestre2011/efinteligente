@@ -12,7 +12,7 @@ Escribe aquí la entrada. Los archivos que empiezan por «_» (como esta plantil
 
 - Listas con guiones
 - **Negrita** y *cursiva*
-- Enlaces: [EF Revolucionaria](https://efprimaria.netlify.app/)
+- Enlaces: [EF Revolucionaria](https://efrevolucionaria.com/)
 - Enlaces a otra entrada, como en Obsidian: [[Por qué EFinteligente]]
 - Imágenes: guárdalas en `entradas/img/` y ponlas como en Obsidian: ![[foto.jpg]]
 

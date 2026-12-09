@@ -48,7 +48,7 @@ En el portátil está lo que necesita calma y pantalla grande:
 - **Obsidian**, donde escribo y ordeno todo.
 - **Asistentes de IA que trabajan sobre el vault**, como Claude Code o DeepSeek Harness. Con ellos preparo SDAs y sesiones, reviso el material de clase y programo mis apps.
 - **El código de mis apps**: la de EF, un juego de condición física para el alumnado o la de mis entrenos.
-- **La publicación**: desde aquí subo a GitHub mis webs, [EF Revolucionaria](https://efprimaria.netlify.app/) y este blog.
+- **La publicación**: desde aquí subo a GitHub mis webs, [EF Revolucionaria](https://efrevolucionaria.com/) y este blog.
 
 ## Obsidian, el centro de todo
 
