@@ -3,7 +3,7 @@ titulo: Por qué EFinteligente
 fecha: 2026-12-09
 resumen: Soy maestro de Educación Física y llevo un tiempo usando la inteligencia artificial en mi día a día. Aquí cuento lo que voy aprendiendo.
 etiquetas: [Sobre este blog]
-borrador: true
+borrador: false
 ---
 
 Soy maestro de Educación Física en Primaria. Mi trabajo pasa en la pista, en el patio y en el gimnasio, con el cuerpo en movimiento. Y, sin embargo, desde hace un tiempo la inteligencia artificial se ha metido en casi todo lo que hago fuera de la clase: preparar sesiones y situaciones de aprendizaje, tomar notas en el patio, redactar informes o montar mis propias herramientas.

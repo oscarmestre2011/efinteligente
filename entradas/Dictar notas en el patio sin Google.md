@@ -3,7 +3,7 @@ titulo: Dictar notas en el patio sin Google
 fecha: 2026-12-08
 resumen: Mi móvil no tiene el reconocimiento de voz de Google. La solución fue montar Whisper en el ordenador de casa, y ahora dicto las notas de clase en unos segundos.
 etiquetas: [Mis herramientas, Voz, Privacidad]
-borrador: true
+borrador: false
 ---
 
 En el patio no hay tiempo. Si un alumno no ha traído la bolsa de aseo o pasa algo en un juego, tengo unos segundos para apuntarlo antes de volver a la actividad. Escribir en el móvil es lento, así que quería **dictar**.
