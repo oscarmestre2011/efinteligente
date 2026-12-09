@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis referentes en IA y EF</title>
+<meta name="claude:search" content="Página de referentes sobre inteligencia artificial aplicada a la Educación Física, presentada como una pista de atletismo de ocho calles. Cada calle lleva a la ficha de un referente: quién es, qué ofrece, idioma, si es gratuito y su enlace. Parecida a una lista de recursos recomendados o un directorio comentado para docentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: un docente comparte a quién sigue, cercano y claro
+   IDEA la recta de una pista de atletismo: cada referente corre en su calle, con su número de dorsal
+   PICTURE la pista en tartán con 8 calles numeradas; cada calle es un enlace a su ficha
+   COLOUR blanco, tartán #c4452c dominante, azul de pista #1f5fbf de apoyo, tinta casi negra
+   TYPE Barlow Condensed 800 (números y títulos, como dorsales y marcadores) + Barlow
+   LAYOUT título arriba a todo el ancho, la pista debajo a todo el ancho; fichas en dos columnas, una en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141211);--ink:light-dark(#1b1a19,#f2eeea);--soft:light-dark(#5d5853,#b9b2ab);--line:light-dark(#e6e1dc,#34302d);--tartan:light-dark(#c4452c,#b3402a);--tartan2:light-dark(#a9381f,#93331f);--azul:light-dark(#1f5fbf,#6f9cf0);--card:light-dark(#faf8f6,#1d1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(36px,6vw,52px);text-wrap:balance}
+.intro{max-width:62ch;color:var(--soft);margin:12px 0 0;font-size:17px}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft)}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.pt{width:12px;height:12px;border-radius:3px;display:inline-block}
+.g-es{background:var(--tartan)}.g-en{background:var(--azul)}.g-ia{background:var(--ink)}
+/* La pista */
+.pista{margin-top:24px;background:var(--tartan);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 3px #fff;position:relative}
+.pista::after{content:"";position:absolute;top:0;bottom:0;right:clamp(64px,12vw,140px);width:6px;background:repeating-linear-gradient(#fff 0 10px,#1b1a19 10px 20px);opacity:.9}
+.calle{display:grid;grid-template-columns:clamp(54px,8vw,84px) minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px clamp(76px,14vw,160px) 10px 0;text-decoration:none;color:#fff;border-top:3px solid #fff;min-height:62px;background:linear-gradient(90deg,rgba(255,255,255,.07),transparent 40%);transition:background .2s}
+.calle:first-child{border-top:0}
+.calle:nth-child(even){background-color:var(--tartan2)}
+.calle:hover,.calle:focus-visible{background-color:rgba(0,0,0,.18);outline:none}
+.calle:focus-visible{box-shadow:inset 0 0 0 3px #fff}
+.num{font:800 clamp(30px,4.5vw,44px)/1 "Barlow Condensed",sans-serif;text-align:center;border-right:3px solid #fff;padding:4px 0}
+.nom{font:800 clamp(20px,2.6vw,26px)/1.1 "Barlow Condensed",sans-serif;display:block}
+.pro{font-size:14px;opacity:.92;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font:600 13px/1 Barlow,sans-serif;padding:6px 9px;border-radius:99px;background:#fff;white-space:nowrap}
+.chip.es{color:var(--tartan2)}.chip.en{color:#1f5fbf}.chip.ia{color:#1b1a19}
+.corre{display:inline-block;transform:translateX(0);transition:transform .35s ease}
+.calle:hover .corre{transform:translateX(6px)}
+/* Fichas */
+.grupo{margin-top:8px}
+.grupo h2{font-size:clamp(26px,3.4vw,34px);display:flex;align-items:center;gap:10px}
+.grupo>p{color:var(--soft);margin:6px 0 18px;max-width:62ch}
+.fichas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ficha{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
+.dorsal{grid-row:span 3;width:58px;height:58px;border-radius:10px;display:grid;place-items:center;font:800 32px/1 "Barlow Condensed",sans-serif;color:#fff}
+.ficha h3{font-size:25px}
+.ficha .quien{color:var(--soft);font-size:15px}
+.ficha .que{grid-column:1/-1;margin:10px 0 0}
+.ficha .para{grid-column:1/-1;margin:8px 0 0;padding-left:12px;border-left:3px solid var(--line);color:var(--soft);font-size:15.5px}
+.datos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.datos span{font-size:13px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.ir{grid-column:1/-1;margin-top:14px;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;text-decoration:none;color:#fff;background:var(--ink)}
+:root .ir{color:var(--bg)}
+.ir:hover{filter:brightness(1.15)}.ir:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.aviso{font-size:14px;color:var(--soft);margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:760px){.fichas{grid-template-columns:minmax(0,1fr)}.cab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.calle{grid-template-columns:52px minmax(0,1fr);padding-right:64px}.calle .chip{display:none}.pista::after{right:44px}.dorsal{width:48px;height:48px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.corre,.calle{transition:none}.calle:hover .corre{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p style="margin:0 0 18px;font-weight:600"><a href="index.html">← Volver a EFinteligente</a></p>
+    <div class="cab">
+      <div>
+        <h1>Mis referentes en IA y Educación Física</h1>
+        <p class="intro">Las personas y proyectos que sigo para usar la inteligencia artificial en mis clases de EF con criterio: para preparar mejor, no para dejar de pensar. Toca una calle para ver su ficha.</p>
+      </div>
+      <div class="leyenda" aria-label="Leyenda">
+        <span><i class="pt g-es"></i>IA en EF, en castellano</span>
+        <span><i class="pt g-en"></i>IA en EF, en inglés</span>
+        <span><i class="pt g-ia"></i>IA en educación</span>
+      </div>
+    </div>
+    <nav class="pista" id="pista" aria-label="Las ocho calles: un referente en cada una"></nav>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap" id="fichas"></div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p style="margin:0">Lista revisada en diciembre de 2026: cada enlace se ha comprobado en su web. No es una lista cerrada; irá creciendo.</p>
+    <p style="margin:6px 0 0">Idea inspirada en la página de referentes de Ernesto Boixader: <a href="https://eboixader-del.github.io/mis-faros-en-iag.html">eboixader-del.github.io</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const GRUPOS = [
+    { id: 'es', titulo: 'IA en Educación Física, en castellano', texto: 'Docentes e investigadores que hablan de IA pensando en la pista y el gimnasio.' },
+    { id: 'en', titulo: 'IA en Educación Física, en inglés', texto: 'Dos referentes de la tecnología en EF que llevan años probando herramientas con su alumnado.' },
+    { id: 'ia', titulo: 'IA en educación', texto: 'No son de EF, pero son donde se aprende a usar la IA en el aula con sentido crítico.' },
+  ];
+  const FAROS = [
+    { g: 'es', nombre: 'Kisco Vázquez', proyecto: 'El Valor de la Educación Física', quien: 'Dr. Francisco Javier Vázquez-Ramos, docente e investigador de EF',
+      que: 'Un curso abierto de IA aplicada a la EF en siete lecciones: ChatGPT en EF y para dar clase, fuentes y notas, apuntes en formato pódcast, buscadores con IA y situaciones de aprendizaje.',
+      para: 'Para empezar con orden: va del primer contacto hasta diseñar situaciones de aprendizaje.',
+      datos: ['Curso', 'Castellano', 'Web con pódcast y newsletter'], url: 'https://www.elvalordelaeducacionfisica.com/curso/inteligencia-artificial/', web: 'elvalordelaeducacionfisica.com' },
+    { g: 'es', nombre: 'Adrián Villegas Dianta', proyecto: '50 usos de la IA en EF', quien: 'Divulgador sobre IA en educación',
+      que: 'Una guía con 50 usos concretos de la IA en las clases de EF, en siete bloques: personalización, evaluación, planificación, salud, gamificación, gestión del aula y análisis táctico. Cada uso trae un ejemplo y hay un asistente en Gemini y en Claude.',
+      para: 'Para sacar ideas rápidas: un catálogo para elegir qué probar primero.',
+      datos: ['Guía', 'Castellano', 'Gratuita', 'Noviembre 2025'], url: 'https://adrianvillegasd.com/algunos-usos-de-la-ia-para-las-clases-de-educacion-fisica/', web: 'adrianvillegasd.com' },
+    { g: 'es', nombre: 'Domingo Blázquez', proyecto: 'Red Global de EF y Deporte', quien: 'Profesor emérito del INEFC Barcelona y presidente de la Red Global',
+      que: 'El artículo «IA y Educación Física: cuando aprender exige un cuerpo» separa lo que la IA sí puede hacer en EF (analizar el movimiento, personalizar, ayudar a planificar) de lo que no puede sustituir: aprender con el propio cuerpo.',
+      para: 'Para no perder el norte: la mirada crítica que equilibra todo lo demás.',
+      datos: ['Artículo', 'Castellano', 'Lectura gratuita', '2026'], url: 'https://redglobalefyd.org/ia-y-educacion-fisica-cuando-aprender-exige-un-cuerpo-num-21-2026/', web: 'redglobalefyd.org' },
+    { g: 'es', nombre: 'Juegos Educación Física', proyecto: 'Prompts de IA para EF', quien: 'Web de juegos y recursos de EF (sin autor firmado)',
+      que: 'Cinco prompts listos para EF (sesión, variantes de un juego, lista de cotejo, seguridad y situación de aprendizaje) y un método para que la IA no se invente el currículo.',
+      para: 'Para copiar y adaptar: plantillas que se pueden usar el mismo día.',
+      datos: ['Guía de prompts', 'Castellano', 'Gratuita'], aviso: 'Incluye un enlace de afiliado a un kit de pago que no es específico de EF.', url: 'https://juegoseducacionfisica.com/prompts-ia-educacion-fisica/', web: 'juegoseducacionfisica.com' },
+    { g: 'en', nombre: 'Joey Feith', proyecto: 'The Physical Educator', quien: 'Maestro de EF de Primaria en Nueva Escocia (Canadá) y fundador de la web',
+      que: 'Una serie de introducción a la IA para profesorado de EF: qué son la IA, los modelos de lenguaje y los GPT, la IA como copiloto y un ejemplo de prompt para una unidad de condición física de 1.º de Primaria.',
+      para: 'Para ver cómo lo aplica alguien que da clase en Primaria, como yo.',
+      datos: ['Blog', 'Inglés', 'Gratuito', 'Comunidad de pago'], url: 'https://www.thephysicaleducator.com/blog/introduction-to-ai-for-physical-education-teachers-part-one', web: 'thephysicaleducator.com' },
+    { g: 'en', nombre: 'Jarrod Robinson', proyecto: 'The PE Geek', quien: 'Exprofesor de EF, fundador de ConnectedPE',
+      que: 'Tecnología en EF desde 2008: blog, pódcast y apps. En 2026 ha publicado apps gratuitas que generan juegos de EF con IA en segundos.',
+      para: 'Para estar al día de herramientas nuevas pensadas para la pista.',
+      datos: ['Blog y apps', 'Inglés', 'Gratuito o freemium'], url: 'https://thepegeek.com/', web: 'thepegeek.com' },
+    { g: 'ia', nombre: 'Juanjo de Haro', proyecto: 'IA y educación', quien: 'Divulgador de IA en educación y creador de herramientas libres',
+      que: 'Blog sobre IA en educación, un grupo de Telegram sobre el tema y herramientas libres para el aula: anonimizador de documentos, diario docente o herramientas para proyectar en clase.',
+      para: 'Para cuidar los datos del alumnado y descubrir herramientas sencillas y gratuitas.',
+      datos: ['Blog y herramientas', 'Castellano', 'Gratuito'], url: 'https://educacion.bilateria.org/ia-y-educacion', web: 'educacion.bilateria.org' },
+    { g: 'ia', nombre: 'Observatorio IA', proyecto: 'Observatorio Internacional de IA en Educación', quien: 'Comunidad de docentes sobre IA generativa en educación',
+      que: 'Sesiones en línea con debates y ejemplos, un campus de formación con cursos y talleres, blog, área para familias y newsletter.',
+      para: 'Para formarme y ver qué hacen otros docentes con la IA.',
+      datos: ['Formación y comunidad', 'Castellano'], url: 'https://www.observatorioia.com/', web: 'observatorioia.com' },
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const COLOR = { es: 'var(--tartan)', en: 'var(--azul)', ia: 'var(--ink)' };
+  const ETQ = { es: 'Castellano', en: 'Inglés', ia: 'Educación' };
+  const idDe = i => `calle-${i + 1}`;
+
+  document.getElementById('pista').innerHTML = FAROS.map((f, i) => `
+    <a class="calle" href="#${idDe(i)}" aria-label="Calle ${i + 1}: ${esc(f.nombre)}, ${esc(f.proyecto)}">
+      <span class="num">${i + 1}</span>
+      <span><span class="nom"><span class="corre">${esc(f.nombre)}</span></span><span class="pro">${esc(f.proyecto)}</span></span>
+      <span class="chip ${f.g}">${ETQ[f.g]}</span>
+    </a>`).join('');
+
+  document.getElementById('fichas').innerHTML = GRUPOS.map(g => `
+    <section class="grupo" aria-labelledby="g-${g.id}">
+      <h2 id="g-${g.id}"><i class="pt g-${g.id}" style="width:16px;height:16px"></i>${esc(g.titulo)}</h2>
+      <p>${esc(g.texto)}</p>
+      <div class="fichas">${FAROS.map((f, i) => ({ f, i })).filter(x => x.f.g === g.id).map(({ f, i }) => `
+        <article class="ficha" id="${idDe(i)}">
+          <span class="dorsal" style="background:${COLOR[f.g]};${f.g === 'ia' ? 'color:var(--bg)' : ''}">${i + 1}</span>
+          <h3>${esc(f.nombre)}</h3>
+          <span class="quien">${esc(f.proyecto)} · ${esc(f.quien)}</span>
+          <p class="que">${esc(f.que)}</p>
+          <p class="para">${esc(f.para)}</p>
+          <div class="datos">${f.datos.map(d => `<span>${esc(d)}</span>`).join('')}</div>
+          ${f.aviso ? `<p class="aviso" style="grid-column:1/-1">${esc(f.aviso)}</p>` : ''}
+          <a class="ir" href="${esc(f.url)}">Ir a ${esc(f.web)} →</a>
+        </article>`).join('')}</div>
+    </section>`).join('<div style="height:clamp(28px,4vw,48px)"></div>');
+}
+</script>
+</body>
+</html>

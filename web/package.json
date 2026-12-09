@@ -1,0 +1,12 @@
+{
+  "name": "efinteligente",
+  "private": true,
+  "type": "module",
+  "description": "Genera la web EFinteligente a partir de las entradas en Markdown",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "12.0.2"
+  }
+}

@@ -1,0 +1,91 @@
+/* VOICE cuaderno personal de un maestro de EF: cercano, claro, sin ruido
+   IDEA la pista del polideportivo: cabecera en azul de pista con sus líneas blancas; las entradas como un calendario de partidos
+   PICTURE las líneas de una pista (medio campo, círculo central, áreas) dibujadas a la derecha de la cabecera
+   COLOUR azul de pista #1c4fa0 dominante, blanco, naranja balón #ff6b2c para lo que importa
+   TYPE Barlow Condensed 800 (marcadores y dorsales) + Barlow para leer
+   LAYOUT cabecera a todo el ancho; lista con la fecha grande colgando a la izquierda; texto a 68 caracteres */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151c);--ink:light-dark(#171a20,#eef1f6);--soft:light-dark(#555c68,#a9b1bf);--line:light-dark(#e3e7ee,#2a3140);--pista:light-dark(#1c4fa0,#173f80);--balon:light-dark(#e2571c,#ff7a3d);--code:light-dark(#f3f5f9,#1a202b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+img{max-width:100%;height:auto;border-radius:10px}
+
+/* Cabecera: la pista */
+.cab{position:relative;background:var(--pista);color:#fff;overflow:hidden}
+.pista{position:absolute;right:-40px;top:0;height:100%;width:min(62%,720px);color:#fff;opacity:.22}
+.cab-in{position:relative;max-width:1080px;margin:0 auto;padding:0 max(5vw,16px) clamp(28px,5vw,56px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:14px 0;border-bottom:2px solid rgba(255,255,255,.35)}
+.marca{font:800 26px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+.enlaces{display:flex;flex-wrap:wrap;gap:4px}
+.enlaces a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.enlaces a:hover{background:rgba(255,255,255,.12)}
+.enlaces a[aria-current]{background:#fff;color:var(--pista)}
+.nav a:focus-visible,.cab a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cab-titulo{padding-top:clamp(28px,5vw,56px);max-width:760px}
+.cab-titulo h1{font-size:clamp(34px,5.5vw,52px);margin:0;text-wrap:balance}
+.portada h1{font-size:clamp(52px,10vw,96px);line-height:.95}
+.resumen{font-size:19px;margin:14px 0 0;opacity:.95;max-width:60ch}
+.meta{margin:0 0 10px;font-weight:600;opacity:.9}
+.cab .etqs{margin-top:16px}
+.cab .etq{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
+
+/* Etiquetas */
+.etqs{display:flex;flex-wrap:wrap;gap:6px}
+.etq{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--soft);text-decoration:none;white-space:nowrap}
+.etq.borr{color:var(--balon);border-color:var(--balon);vertical-align:middle}
+
+/* Portada */
+.indice{max-width:1080px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 56px}
+.filtro{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.filtro a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.filtro a[aria-current]{background:var(--pista);border-color:var(--pista);color:#fff}
+.lista{list-style:none;margin:0;padding:0}
+.fila{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:22px 0;border-top:2px solid var(--ink)}
+.fila[hidden]{display:none}
+.fila time{font:700 15px/1.1 "Barlow Condensed",sans-serif;color:var(--soft);text-transform:lowercase}
+.fila time b{display:block;font-size:56px;line-height:.9;color:var(--balon);font-weight:800}
+.fila h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 6px}
+.fila h2 a{text-decoration:none}
+.fila h2 a:hover{color:var(--pista);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+:root .fila h2 a:hover{color:light-dark(#1c4fa0,#8fb3ff)}
+.fila p{margin:0 0 10px;color:var(--soft);max-width:65ch}
+.vacio{padding:40px 0;color:var(--soft);border-top:2px solid var(--ink)}
+
+/* Entrada */
+.entrada{max-width:760px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px) 56px}
+.prosa{max-width:68ch}
+.prosa h2{font-size:clamp(26px,3vw,32px);margin:1.6em 0 .4em}
+.prosa h3{font-size:24px;margin:1.4em 0 .3em}
+.prosa a{color:light-dark(#1c4fa0,#8fb3ff);text-underline-offset:3px}
+.prosa blockquote{margin:1.4em 0;padding:12px 18px;border-left:4px solid var(--balon);background:var(--code);border-radius:0 10px 10px 0}
+.prosa blockquote p{margin:.4em 0}
+.prosa code{font:15px/1.5 ui-monospace,Consolas,monospace;background:var(--code);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+.prosa pre{background:var(--code);padding:16px 18px;border-radius:10px;overflow-x:auto;border:1px solid var(--line)}
+.prosa pre code{padding:0;background:none;overflow-wrap:normal}
+.prosa table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.prosa th,.prosa td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.prosa th{border-bottom:2px solid var(--ink)}
+.prosa li{margin:.25em 0}
+.prosa hr{border:0;border-top:2px solid var(--line);margin:2em 0}
+.aviso-borrador{background:color-mix(in srgb,var(--balon) 14%,transparent);border:1px solid var(--balon);padding:10px 14px;border-radius:10px;font-weight:600}
+.vecinas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:48px;padding-top:20px;border-top:2px solid var(--ink)}
+.vecinas a{text-decoration:none;font-weight:600;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.vecinas a:hover{border-color:var(--pista)}
+.vecinas span{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.vecinas .sig{text-align:right;grid-column:2}
+
+/* Pie */
+.pie{border-top:6px solid var(--pista);color:var(--soft);font-size:15px}
+.pie-in{max-width:1080px;margin:0 auto;padding:24px max(5vw,16px) 40px}
+.pie p{margin:4px 0}
+.pie strong{color:var(--ink)}
+
+@media(max-width:600px){
+  .pista{width:100%;opacity:.12}
+  .fila{grid-template-columns:64px minmax(0,1fr);gap:14px}
+  .fila time b{font-size:40px}
+  .vecinas{grid-template-columns:minmax(0,1fr)}
+  .vecinas .sig{grid-column:1}
+}
