@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" font-family="Barlow, 'Segoe UI', system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Esquema de mi sistema</title>
+  <desc id="d">El móvil, el PC de casa y el portátil unidos por un túnel privado; el vault de Obsidian sincronizado entre casa y portátil; y los servicios de internet que usa cada uno.</desc>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#171a20"/></marker>
+  </defs>
+  <rect width="1000" height="680" rx="18" fill="#ffffff"/>
+
+  <!-- En internet -->
+  <rect x="16" y="14" width="968" height="150" rx="14" fill="#eef2f8"/>
+  <text x="34" y="40" font-size="15" font-weight="700" fill="#555c68">En internet</text>
+  <g font-size="17" font-weight="700" fill="#171a20" text-anchor="middle">
+    <rect x="30" y="52" width="280" height="98" rx="10" fill="#fff" stroke="#c9d2e0"/>
+    <text x="170" y="92">Telegram</text>
+    <text x="170" y="116" font-size="13" font-weight="400" fill="#555c68">mensajes con el bot de Hermes</text>
+    <rect x="360" y="52" width="135" height="98" rx="10" fill="#fff" stroke="#c9d2e0"/>
+    <text x="427" y="88">OpenRouter</text>
+    <text x="427" y="110" font-size="13" font-weight="400" fill="#555c68">IA de Hermes</text>
+    <text x="427" y="127" font-size="13" font-weight="400" fill="#555c68">y de la app EF</text>
+    <rect x="505" y="52" width="135" height="98" rx="10" fill="#fff" stroke="#c9d2e0"/>
+    <text x="572" y="88">Google</text>
+    <text x="572" y="108">Calendar</text>
+    <text x="572" y="129" font-size="13" font-weight="400" fill="#555c68">mis citas</text>
+    <rect x="690" y="52" width="135" height="98" rx="10" fill="#fff" stroke="#c9d2e0"/>
+    <text x="757" y="88">Claude</text>
+    <text x="757" y="108">DeepSeek</text>
+    <text x="757" y="129" font-size="13" font-weight="400" fill="#555c68">trabajo pesado</text>
+    <rect x="835" y="52" width="135" height="98" rx="10" fill="#fff" stroke="#c9d2e0"/>
+    <text x="902" y="88">GitHub</text>
+    <text x="902" y="110" font-size="13" font-weight="400" fill="#555c68">mis webs</text>
+    <text x="902" y="127" font-size="13" font-weight="400" fill="#555c68">y el código</text>
+  </g>
+
+  <!-- Flechas hacia internet -->
+  <g stroke="#171a20" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)">
+    <line x1="170" y1="228" x2="170" y2="154"/>
+    <line x1="427" y1="228" x2="427" y2="154"/>
+    <line x1="572" y1="228" x2="572" y2="154"/>
+    <line x1="757" y1="228" x2="757" y2="154"/>
+    <line x1="902" y1="228" x2="902" y2="154"/>
+  </g>
+
+  <!-- Túnel privado -->
+  <rect x="16" y="196" width="968" height="300" rx="16" fill="none" stroke="#e2571c" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="30" y="483" width="400" height="26" rx="6" fill="#ffffff"/>
+  <text x="40" y="502" font-size="15" font-weight="700" fill="#c24a17">Túnel privado (Tailscale): se ven desde cualquier red</text>
+
+  <!-- Aparatos -->
+  <g>
+    <rect x="30" y="232" width="280" height="248" rx="12" fill="#fff" stroke="#1c4fa0" stroke-width="2"/>
+    <path d="M30 244a12 12 0 0 1 12-12h256a12 12 0 0 1 12 12v50H30z" fill="#1c4fa0"/>
+    <text x="48" y="262" font-size="21" font-weight="800" fill="#fff">El móvil</text>
+    <text x="48" y="284" font-size="13" fill="#dbe5f6">GrapheneOS, sin servicios de Google</text>
+
+    <rect x="360" y="232" width="280" height="248" rx="12" fill="#fff" stroke="#1c4fa0" stroke-width="2"/>
+    <path d="M360 244a12 12 0 0 1 12-12h256a12 12 0 0 1 12 12v50H360z" fill="#1c4fa0"/>
+    <text x="378" y="262" font-size="21" font-weight="800" fill="#fff">El PC de casa</text>
+    <text x="378" y="284" font-size="13" fill="#dbe5f6">Linux, encendido las 24 horas</text>
+
+    <rect x="690" y="232" width="280" height="248" rx="12" fill="#fff" stroke="#1c4fa0" stroke-width="2"/>
+    <path d="M690 244a12 12 0 0 1 12-12h256a12 12 0 0 1 12 12v50H690z" fill="#1c4fa0"/>
+    <text x="708" y="262" font-size="21" font-weight="800" fill="#fff">El portátil</text>
+    <text x="708" y="284" font-size="13" fill="#dbe5f6">Windows, para el trabajo de mesa</text>
+  </g>
+  <g font-size="15" fill="#171a20">
+    <g fill="#e2571c"><circle cx="52" cy="327" r="4"/><circle cx="52" cy="365" r="4"/><circle cx="52" cy="403" r="4"/><circle cx="52" cy="441" r="4"/>
+      <circle cx="382" cy="327" r="4"/><circle cx="382" cy="365" r="4"/><circle cx="382" cy="403" r="4"/><circle cx="382" cy="441" r="4"/>
+      <circle cx="712" cy="327" r="4"/><circle cx="712" cy="365" r="4"/><circle cx="712" cy="403" r="4"/><circle cx="712" cy="441" r="4"/></g>
+    <text x="64" y="332">App EF y widget Nota rápida</text>
+    <text x="64" y="370">Dicto las notas en el patio</text>
+    <text x="64" y="408">Hablo con Hermes por Telegram</text>
+    <text x="64" y="446">Agenda y tareas del día</text>
+    <text x="394" y="332">Hermes, mi agente de IA</text>
+    <text x="394" y="370">Servidor de la app EF</text>
+    <text x="394" y="408">Whisper: de voz a texto</text>
+    <text x="394" y="446">Vigilante que lo reinicia</text>
+    <text x="724" y="332">Obsidian para escribir</text>
+    <text x="724" y="370">Claude Code y DeepSeek</text>
+    <text x="724" y="408">El código de mis apps</text>
+    <text x="724" y="446">Publico webs y APK</text>
+  </g>
+
+  <!-- Enlaces entre aparatos -->
+  <g stroke="#e2571c" stroke-width="3" marker-end="url(#f)" marker-start="url(#f)">
+    <line x1="314" y1="356" x2="356" y2="356"/>
+    <line x1="644" y1="356" x2="686" y2="356"/>
+  </g>
+
+  <!-- Vault -->
+  <rect x="360" y="548" width="610" height="114" rx="12" fill="#1c4fa0"/>
+  <text x="380" y="582" font-size="21" font-weight="800" fill="#fff">El vault de Obsidian: la memoria común</text>
+  <text x="380" y="608" font-size="15" fill="#e6edf9">Agenda, alumnado, SDAs, sesiones, tareas y actas en Markdown.</text>
+  <text x="380" y="632" font-size="15" fill="#e6edf9">Syncthing lo copia entre casa y portátil; las IA leen y escriben en él.</text>
+  <g stroke="#171a20" stroke-width="2" marker-end="url(#f)" marker-start="url(#f)">
+    <line x1="500" y1="484" x2="500" y2="544"/>
+    <line x1="830" y1="484" x2="830" y2="544"/>
+  </g>
+  <rect x="508" y="503" width="80" height="22" rx="5" fill="#fff"/><text x="514" y="519" font-size="14" font-weight="700" fill="#171a20">Syncthing</text>
+  <rect x="838" y="503" width="80" height="22" rx="5" fill="#fff"/><text x="844" y="519" font-size="14" font-weight="700" fill="#171a20">Syncthing</text>
+
+  <!-- Privacidad -->
+  <rect x="30" y="548" width="280" height="114" rx="12" fill="#fff1ea" stroke="#e2571c" stroke-width="2"/>
+  <text x="48" y="580" font-size="18" font-weight="800" fill="#c24a17">Regla de privacidad</text>
+  <text x="48" y="606" font-size="15" fill="#171a20">Los nombres del alumnado no</text>
+  <text x="48" y="628" font-size="15" fill="#171a20">salen de casa: a la IA solo le</text>
+  <text x="48" y="650" font-size="15" fill="#171a20">llegan códigos.</text>
+</svg>
