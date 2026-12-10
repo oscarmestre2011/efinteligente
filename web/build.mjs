@@ -76,7 +76,7 @@ const PISTA = `<svg class="pista" viewBox="0 0 600 300" preserveAspectRatio="xMa
     <rect x="20" y="105" width="70" height="90"/><rect x="510" y="105" width="70" height="90"/>
   </g></svg>`;
 function pagina({ titulo, descripcion, cuerpo, actual, cabecera }) {
-  const nav = [['index.html', 'Entradas', 'inicio'], ['referentes.html', 'Referentes', 'referentes'], ['sobre-mi.html', 'Sobre mí', 'sobre']]
+  const nav = [['index.html', 'Entradas', 'inicio'], ['apps.html', 'Mis apps', 'apps'], ['referentes.html', 'Referentes', 'referentes'], ['sobre-mi.html', 'Sobre mí', 'sobre']]
     .map(([h, t, id]) => `<a href="${h}"${actual === id ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="${CFG.idioma}">
@@ -153,13 +153,15 @@ fs.writeFileSync(path.join(SALIDA, 'index.html'), pagina({
   cabecera: `<div class="cab-titulo portada"><h1>${esc(CFG.titulo)}</h1><p class="resumen">${esc(CFG.lema)}</p></div>`,
 }));
 
-// Sobre mí
-const SOBRE = path.join(RAIZ, 'sobre-mi.md');
-if (fs.existsSync(SOBRE)) {
-  const { datos, cuerpo } = leerFrontmatter(fs.readFileSync(SOBRE, 'utf8'));
-  fs.writeFileSync(path.join(SALIDA, 'sobre-mi.html'), pagina({
-    titulo: `Sobre mí · ${CFG.titulo}`, descripcion: CFG.lema, actual: 'sobre',
-    cabecera: `<div class="cab-titulo"><h1>${esc(datos.titulo || 'Sobre mí')}</h1></div>`,
+// Páginas fijas (un .md en la raíz → una página con su enlace en el menú)
+for (const [md, id, porDefecto] of [['sobre-mi.md', 'sobre', 'Sobre mí'], ['apps.md', 'apps', 'Mis apps']]) {
+  const origen = path.join(RAIZ, md);
+  if (!fs.existsSync(origen)) continue;
+  const { datos, cuerpo } = leerFrontmatter(fs.readFileSync(origen, 'utf8'));
+  const titulo = datos.titulo || porDefecto;
+  fs.writeFileSync(path.join(SALIDA, md.replace(/.md$/, '.html')), pagina({
+    titulo: `${titulo} · ${CFG.titulo}`, descripcion: datos.resumen || CFG.lema, actual: id,
+    cabecera: `<div class="cab-titulo"><h1>${esc(titulo)}</h1>${datos.resumen ? `<p class="resumen">${esc(datos.resumen)}</p>` : ''}</div>`,
     cuerpo: `<article class="entrada"><div class="prosa">${html(cuerpo)}</div></article>`,
   }));
 }

@@ -89,3 +89,16 @@ img{max-width:100%;height:auto;border-radius:10px}
   .vecinas{grid-template-columns:minmax(0,1fr)}
   .vecinas .sig{grid-column:1}
 }
+
+/* Página «Mis apps» */
+.apps{display:grid;gap:0;margin-top:1.6em}
+.app{display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:26px 0;border-top:2px solid var(--ink)}
+.app img{width:96px;height:96px;border-radius:22px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.app h2{margin:.1em 0 .35em}
+.app p{margin:.5em 0}
+.app-tipo{font:700 15px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--balon);margin:0 !important}
+.app-estado{font-size:14px;color:var(--soft)}
+.app-enlaces{display:flex;flex-wrap:wrap;gap:8px}
+.prosa .app-enlaces a{text-decoration:none;font-weight:600;padding:9px 16px;border-radius:99px;border:2px solid currentColor;min-height:44px;display:inline-flex;align-items:center}
+.prosa .app-enlaces a:first-child{background:var(--pista);border-color:var(--pista);color:#fff}
+@media (max-width:560px){.app{grid-template-columns:1fr;gap:12px}.app img{width:72px;height:72px;border-radius:16px}}
