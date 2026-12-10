@@ -2,6 +2,8 @@
 titulo: Sobre mí
 ---
 
+<img src="img/oscar.jpg" alt="Óscar, autor de EFinteligente, en su casa con sus bicis" width="240" height="300">
+
 Me llamo Óscar y soy maestro especialista en Educación Física en un colegio de Primaria de la Comunitat Valenciana. Doy clase de 1.º a 6.º.
 
 Además de este blog, comparto juegos, sesiones y situaciones de aprendizaje de EF en [EF Revolucionaria](https://efrevolucionaria.com/).
