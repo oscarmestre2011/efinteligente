@@ -76,7 +76,7 @@ const PISTA = `<svg class="pista" viewBox="0 0 600 300" preserveAspectRatio="xMa
     <rect x="20" y="105" width="70" height="90"/><rect x="510" y="105" width="70" height="90"/>
   </g></svg>`;
 function pagina({ titulo, descripcion, cuerpo, actual, cabecera }) {
-  const nav = [['index.html', 'Entradas', 'inicio'], ['apps.html', 'Mis apps', 'apps'], ['referentes.html', 'Referentes', 'referentes'], ['sobre-mi.html', 'Sobre mí', 'sobre']]
+  const nav = [['index.html', 'Entradas', 'inicio'], ['libro-y-curso.html', 'Libro y curso', 'libro'], ['apps.html', 'Mis apps', 'apps'], ['referentes.html', 'Referentes', 'referentes'], ['sobre-mi.html', 'Sobre mí', 'sobre']]
     .map(([h, t, id]) => `<a href="${h}"${actual === id ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="${CFG.idioma}">
@@ -154,7 +154,7 @@ fs.writeFileSync(path.join(SALIDA, 'index.html'), pagina({
 }));
 
 // Páginas fijas (un .md en la raíz → una página con su enlace en el menú)
-for (const [md, id, porDefecto] of [['sobre-mi.md', 'sobre', 'Sobre mí'], ['apps.md', 'apps', 'Mis apps'], ['suscribirse.md', 'suscribirse', 'Suscríbete']]) {
+for (const [md, id, porDefecto] of [['sobre-mi.md', 'sobre', 'Sobre mí'], ['apps.md', 'apps', 'Mis apps'], ['libro-y-curso.md', 'libro', 'Libro y curso'], ['suscribirse.md', 'suscribirse', 'Suscríbete']]) {
   const origen = path.join(RAIZ, md);
   if (!fs.existsSync(origen)) continue;
   const { datos, cuerpo } = leerFrontmatter(fs.readFileSync(origen, 'utf8'));

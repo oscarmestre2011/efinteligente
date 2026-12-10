@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Herramientas y flujos de trabajo del profesorado · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Catálogo crítico de herramientas con precios verificados, límites honestos y tres flujos completos: planificar, evaluar y comunicar.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 4</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 4 · Intermedio · 6 h</p><h1>Herramientas y flujos de trabajo del profesorado</h1><p class="cabecera-pagina__desc">Catálogo crítico de herramientas con precios verificados, límites honestos y tres flujos completos: planificar, evaluar y comunicar.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Elegir herramientas con ocho criterios profesionales y descartar las que no encajan en tu contexto.</li><li>Montar un stack mínimo de cinco piezas que no dependa de una sola marca.</li><li>Documentar tres flujos de trabajo: planificar y crear materiales, evaluar y dar feedback, investigar y verificar.</li><li>Conocer el ecosistema español y valenciano y su papel real en el día a día del centro.</li></ul><div class="cabecera-pagina__meta"><span class="chip">6 lecciones</span><span class="chip">12740 palabras</span><span class="chip">Test de 10 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-4-1" data-toc="leccion-4-1"><span class="toc__num">4.1</span>Elegir herramientas sin perderse y el stack mínimo</a></li><li><a href="#leccion-4-2" data-toc="leccion-4-2"><span class="toc__num">4.2</span>Suites: Microsoft 365 Copilot, Google Gemini y Apple</a></li><li><a href="#leccion-4-3" data-toc="leccion-4-3"><span class="toc__num">4.3</span>Planificación y creación de materiales: de la idea a la ficha en 20 minutos</a></li><li><a href="#leccion-4-4" data-toc="leccion-4-4"><span class="toc__num">4.4</span>Evaluación, feedback y gestión del aula</a></li><li><a href="#leccion-4-5" data-toc="leccion-4-5"><span class="toc__num">4.5</span>Audio, vídeo y accesibilidad</a></li><li><a href="#leccion-4-6" data-toc="leccion-4-6"><span class="toc__num">4.6</span>Investigación, fuentes y verificación</a></li><li><a href="#sec-cierre-del-modulo-7" data-toc="sec-cierre-del-modulo-7"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-8" data-toc="sec-reto-de-transferencia-8"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-9" data-toc="sec-evaluacion-del-modulo-9"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-04"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 6 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Claustro de octubre. Un compañero de Infantil pide la licencia de una plataforma de fichas que vio en redes; la coordinadora TIC propone activar Copilot porque el centro ya tiene Microsoft 365; jefatura pregunta si hace falta algo más que Aules. Nadie tiene un criterio para decidir. La pregunta que más se repite en los claustros no es cómo funciona la IA, sino qué herramienta hay que comprar. Y esa pregunta, tal como está formulada, no tiene buena respuesta: en octubre de 2026 hay cientos de productos, la mayoría hacen lo mismo con distinto envoltorio, y casi todos cambian de precio o de funciones cada trimestre. El resultado de elegir mal no es perder dinero: es perder tiempo, duplicar datos y acabar con seis suscripciones y ningún flujo de trabajo.</p>
+<p>Este módulo invierte el orden habitual. Primero los criterios, después las herramientas, y al final los flujos. Empieza por los ocho criterios que separan una elección profesional de una compra por impulso, y por el stack mínimo: cinco piezas, ninguna imprescindible, todas sustituibles. Sigue con las suites —Microsoft 365 Copilot, Google y Apple— porque son la decisión más cara y la que más datos mueve. Después las tres tareas que ocupan la mayor parte de la semana docente: crear materiales, evaluar y buscar información fiable.</p>
+<p>Dos reglas para todo el módulo. La primera: los precios que aparecen están comprobados en las webs oficiales a fecha de 28 de octubre de 2026 y se indican en la moneda en que los publica cada proveedor; los que cambian constantemente se citan como "consultar precio vigente". La segunda: ninguna herramienta aparece sin su límite. Un catálogo que solo elogia no es un catálogo, es publicidad. En el <a href="catalogo-herramientas.html">Catálogo de herramientas</a> tienes la versión ampliada con filtros y alternativas, y en <a href="proyectos.html">Proyectos reales</a> los casos documentados.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>Fundamentos y aplicaciones de la IA</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a>, en nivel <strong>Profundizar</strong>. Aquí significa que eliges y combinas herramientas con criterio profesional, documentas tus flujos y no dependes de una sola marca.</p></div></aside>
+<p>Al terminar tendrás algo que no se compra: un stack pequeño, tres flujos escritos y una lista de herramientas que has decidido no usar. Esa lista es, probablemente, el resultado más valioso del módulo.</p></section>
+<section class="leccion" id="leccion-4-1" data-leccion="leccion-4-1" data-numero="4.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 4.1</p><h2>Elegir herramientas sin perderse y el stack mínimo</h2><button type="button" class="check" data-progreso="modulo-04#leccion-4-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En un mismo trimestre has visto promocionar una herramienta que corrige sola, otra que hace SdA en un clic y otra que convierte tus apuntes en podcast. Todas parecen imprescindibles. Ninguna lo es. La decisión no se toma comparando listas de funciones, sino aplicando siempre los mismos criterios. Si una herramienta no supera los ocho, da igual lo bien que funcione en la demo.</p>
+<h3>Los ocho criterios</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Pregunta que haces</th>
+<th>Señal de alarma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos y privacidad</td>
+<td>¿Qué pasa con lo que subo? ¿Hay contrato de encargado del tratamiento?</td>
+<td>No encuentras la política de datos o no está en castellano</td>
+</tr>
+<tr>
+<td>Coste</td>
+<td>¿Cuánto cuesta al mes por docente y qué pasa si sube?</td>
+<td>Precio oculto hasta hablar con ventas</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>¿Entiende y escribe castellano y valenciano con naturalidad?</td>
+<td>Traducciones literales en la interfaz</td>
+</tr>
+<tr>
+<td>Integración</td>
+<td>¿Conecta con Aules, Google Classroom, Microsoft 365 o mi libro de texto digital?</td>
+<td>Solo exporta copiando y pegando</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>¿Puedo sacar mis datos y mi trabajo si me voy?</td>
+<td>Formatos propietarios sin exportación</td>
+</tr>
+<tr>
+<td>Curva de aprendizaje</td>
+<td>¿Cuánto tarda un compañero sin formación en hacer algo útil?</td>
+<td>Requiere un curso para la primera tarea</td>
+</tr>
+<tr>
+<td>Calidad</td>
+<td>¿El resultado se usa tal cual o hay que reescribirlo entero?</td>
+<td>Todo suena igual, sea cual sea la materia</td>
+</tr>
+<tr>
+<td>Soporte</td>
+<td>¿Quién responde si falla un día de entrega de notas?</td>
+<td>Solo un formulario en inglés</td>
+</tr>
+</tbody>
+</table>
+<p>Aplicar los ocho criterios a una sola herramienta lleva diez minutos. Aplicarlos a la lista de quince que te han recomendado este curso lleva una tarde y te ahorra tres suscripciones.</p>
+<h3>La decisión no es "qué herramienta", es "para qué tarea"</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Opción gratuita razonable</th>
+<th>Opción de pago razonable</th>
+<th>Límite que debes conocer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversar, redactar, razonar</td>
+<td>ChatGPT plan gratuito, Gemini sin coste, Claude plan gratuito</td>
+<td>ChatGPT Plus o Pro, Google AI Pro (21,99 €/mes en España)</td>
+<td>Límites de uso y funciones por plan</td>
+</tr>
+<tr>
+<td>Consultar documentos propios</td>
+<td>Gemini Notebook (antes NotebookLM) con cuenta gratuita</td>
+<td>Google AI Pro: más resúmenes de audio y cuadernos</td>
+<td>Si el documento no está, no existe</td>
+</tr>
+<tr>
+<td>Crear fichas y adaptar niveles</td>
+<td>MagicSchool plan gratuito</td>
+<td>MagicSchool Plus: 8,33 $/usuario/mes con pago anual, 12,99 $ mensual</td>
+<td>Las funciones y precios cambian por país</td>
+</tr>
+<tr>
+<td>Extensión dentro de Docs y Slides</td>
+<td>Brisk Teaching plan gratuito con 20+ herramientas</td>
+<td>Brisk Premium (precio a consultar)</td>
+<td>El plan de centro se negocia</td>
+</tr>
+<tr>
+<td>Diseño y presentaciones</td>
+<td>Canva for Education, gratis para docentes K-12 verificados</td>
+<td>Canva de pago si no cumples requisitos</td>
+<td>La verificación tarda unos días</td>
+</tr>
+<tr>
+<td>Evaluación con feedback</td>
+<td>Class Companion, gratis para docentes</td>
+<td>Plan de centro o distrito</td>
+<td>La integración con LMS es de pago</td>
+</tr>
+<tr>
+<td>Cuaderno de notas y evaluación</td>
+<td>Hoja de cálculo + asistente</td>
+<td>Additio (plan gratuito limitado; Teachers Standard y Pro AI) e iDoceo (de pago)</td>
+<td>Los planes gratuitos se agotan pronto</td>
+</tr>
+</tbody>
+</table>
+<h3>El stack mínimo de 2026</h3>
+<p>Cinco piezas, no quince. La regla es que cada una resuelva una tarea distinta y que ninguna sea imprescindible.</p>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Para qué</th>
+<th>Ejemplo</th>
+<th>Alternativa si desaparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asistente general</td>
+<td>Redactar, analizar, razonar, programar el prompt</td>
+<td>ChatGPT, Gemini o Claude</td>
+<td>Cualquier otro modelo general</td>
+</tr>
+<tr>
+<td>Cuaderno de fuentes</td>
+<td>Consultar normativa y documentos propios con citas</td>
+<td>Gemini Notebook</td>
+<td>Asistente con documentos adjuntos</td>
+</tr>
+<tr>
+<td>Creador de materiales</td>
+<td>Convertir un esquema en ficha, presentación o actividad</td>
+<td>MagicSchool, Brisk, Canva</td>
+<td>Plantilla propia + asistente</td>
+</tr>
+<tr>
+<td>Evaluación</td>
+<td>Corregir con rúbrica y generar feedback</td>
+<td>Class Companion + hoja de cálculo</td>
+<td>Protocolo de corrección asistida</td>
+</tr>
+<tr>
+<td>Accesibilidad</td>
+<td>Voz, subtítulos, lectura fácil, traducción</td>
+<td>Gemini Notebook, HeyGen, Whisper</td>
+<td>Herramientas del sistema operativo</td>
+</tr>
+</tbody>
+</table>
+<p>Y una capa cero que no es IA: la suite del centro. Aules en la Comunitat Valenciana, Google Classroom, Microsoft 365 o la plataforma que use tu administración. Si tu stack no habla con esa capa, tendrás que hacer el trabajo dos veces.</p>
+<h3>Coste real: tres bandas</h3>
+<table>
+<thead>
+<tr>
+<th>Banda</th>
+<th>Qué obtienes</th>
+<th>Ejemplo de combinación</th>
+<th>Riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 € al mes</td>
+<td>Lo esencial con límites</td>
+<td>Gemini gratis + Gemini Notebook + Canva Education + Class Companion</td>
+<td>Límites de uso y funciones puntuales</td>
+</tr>
+<tr>
+<td>10-30 € al mes</td>
+<td>Un plan de pago que quita límites</td>
+<td>Google AI Pro (21,99 €/mes) o un asistente de pago + herramientas gratuitas</td>
+<td>Pagar dos veces por lo mismo</td>
+</tr>
+<tr>
+<td>100 € o más al mes</td>
+<td>Capacidad de centro, administración y soporte</td>
+<td>Suite institucional + planes de centro de dos o tres herramientas</td>
+<td>Contratos largos y dependencia</td>
+</tr>
+</tbody>
+</table>
+<p>Antes de pagar, calcula el coste por hora ahorrada. Si una suscripción de 22 € al mes te quita dos horas de trabajo, es barata; si solo cambia el color de los botones, no lo es.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Un maestro de 6º de Primaria prepara ocho fichas al mes. La herramienta A es gratuita, pero solo exporta copiando y pegando: cada ficha le cuesta 15 minutos extra hasta dejarla publicada en Google Classroom. La herramienta B cuesta 22 € al mes y exporta directamente. ¿Cuál le sale más barata?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Probablemente la B. Ocho fichas por 15 minutos son dos horas al mes de trabajo que la A no cobra en euros, pero sí en tiempo. Es el mismo cálculo de coste por hora ahorrada: gratis no significa barato si falla en integración. Por eso la integración con tu capa cero es uno de los ocho criterios, no un detalle.</p></details></div></aside>
+<h3>El ecosistema español y valenciano</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué es</th>
+<th>Papel en el día a día</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aules</td>
+<td>Plataforma educativa de la Generalitat Valenciana, basada en Moodle (actualizada a Moodle 5.2 en 2026)</td>
+<td>Aulas virtuales, tareas, bancos de preguntas; acceso del alumnado con NIA y del profesorado con DNI/NIE y clave de ITACA</td>
+</tr>
+<tr>
+<td>ITACA</td>
+<td>Sistema de gestión académica de la Conselleria</td>
+<td>Matrículas, expedientes; es el origen de los usuarios de Aules</td>
+</tr>
+<tr>
+<td>Alexia Suite Educativa</td>
+<td>Suite privada de gestión, comunicación y aprendizaje (Educaria)</td>
+<td>Centros concertados y privados; incluye funciones de IA generativa en su módulo AlexIA</td>
+</tr>
+<tr>
+<td>Additio</td>
+<td>Cuaderno de evaluación y gestión de aula, con planes Teachers Standard y Teachers Pro AI (este último desde julio de 2026)</td>
+<td>Evaluación competencial, rúbricas, informes; forma parte del grupo Seven Education</td>
+</tr>
+<tr>
+<td>iDoceo</td>
+<td>Libro de calificaciones y planificador para iPad, Mac y iPhone; la versión 9 incorpora integración con ChatGPT, Moodle y Microsoft Teams</td>
+<td>Cuaderno docente en centros con dispositivo Apple</td>
+</tr>
+</tbody>
+</table>
+<p>La consecuencia práctica: en un centro público valenciano, Aules e ITACA son la capa obligatoria y todo lo demás es opcional. En un centro concertado, Alexia o Additio hacen ese papel. Elige primero la capa obligatoria y después añade solo lo que te falte.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Auditoría de una herramienta antes de adoptarla</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor TIC de un centro educativo. Voy a evaluar esta herramienta: {nombre y URL}.
+
+Rellena esta matriz con la información pública disponible y marca &quot;sin dato&quot; cuando no puedas comprobar algo:
+1. Datos y privacidad: ¿tiene política de privacidad, contrato de encargado del tratamiento y opción de no entrenar con nuestros datos?
+2. Coste: planes, precio por usuario, moneda y fecha de consulta.
+3. Idioma: ¿interfaz y salidas en castellano y valenciano?
+4. Integración: ¿con Aules, Google Classroom, Microsoft 365 u otras plataformas?
+5. Exportación: ¿qué formatos permite?
+6. Curva de aprendizaje: ¿qué necesita saber un docente para la primera tarea?
+7. Calidad: ¿para qué tareas concretas es buena y para cuáles no?
+8. Soporte: ¿en qué idioma y por qué canal?
+
+Devuelve una tabla con criterio | dato encontrado | fuente (URL) | valoración (1-5) | riesgo.
+Al final, escribe una recomendación de una línea: adoptar, probar en piloto o descartar.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un centro que elige entre tres herramientas de evaluación</p><div class="bloque__cuerpo"><p>Situación: un instituto de Secundaria quiere una herramienta de corrección asistida para 18 docentes. Tres candidatas. El equipo directivo pide una decisión en una reunión de 30 minutos.</p>
+<p>Aplican la matriz y aparecen tres respuestas distintas: la primera es gratuita para docentes y permite empezar mañana, pero la integración con su LMS es de pago; la segunda tiene una biblioteca enorme de actividades, pero su plan de centro es opaco hasta hablar con ventas; la tercera se integra con su plataforma, pero exige contrato anual y formación.</p>
+<p>Decisión: prueban la primera en dos departamentos durante un trimestre, con diez docentes y datos anonimizados. La segunda y la tercera quedan descartadas por coste y por falta de pilotaje. El criterio que decidió no fue la calidad del producto: fue que la opción elegida permitía revertir sin coste si no funcionaba.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Rellena tu matriz y elige tu stack de cinco</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Haz la lista de todas las herramientas de IA que has usado en el último mes, incluidas las gratuitas.</li>
+<li>Puntúa cada una del 1 al 5 en los ocho criterios de la tabla.</li>
+<li>Marca las que no superan un 3 en privacidad o exportación: son las primeras que se van.</li>
+<li>Escribe tu stack de cinco piezas con la herramienta elegida para cada una y el coste mensual total.</li>
+<li>Anota una herramienta que hayas decidido no usar y el criterio que la descartó.</li>
+</ol>
+<p>Entregable: una matriz de una página y el stack de cinco piezas con coste calculado. Si tu coste total supera los 30 € al mes, justifica cada euro.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir una lista de funciones con una solución</p><div class="bloque__cuerpo"><p>El error más caro es adoptar una herramienta porque hace diez cosas. Las herramientas que hacen diez cosas suelen hacer una bien y nueve aceptablemente, y su precio refleja las diez. Empieza por la tarea que más tiempo te cuesta y busca la herramienta que la resuelve; si además hace otras cosas, bienvenido sea, pero que no sea el motivo de la compra.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Los precios de este módulo tienen fecha</p><div class="bloque__cuerpo"><p>Todos los precios citados están comprobados en las webs oficiales el 28 de octubre de 2026 y en la moneda que publica cada proveedor: dólares en la mayoría de productos educativos estadounidenses, euros en los planes de consumo de Google en España. Cambian con frecuencia y sin aviso. Antes de firmar nada, abre la página de precios, comprueba la fecha y guarda una captura. Y desconfía de cualquier curso que te dé un precio sin fecha.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El stack mínimo es más pequeño de lo que crees</p><div class="bloque__cuerpo"><p>Cinco piezas bastan para casi todo el trabajo docente. Lo que no falta nunca es criterio: un asistente general bien usado con documentos propios resuelve más que cinco herramientas especializadas mal configuradas. Antes de añadir una sexta pieza, demuestra que las cinco anteriores no llegan.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre la página de precios de una herramienta de IA que pagues tú o tu centro. Anota precio, moneda y fecha de consulta, y busca en sus ajustes si puedes exportar tu trabajo. Si no encuentras la exportación en cinco minutos, ya tienes una señal de alarma.</p>
+<p><strong>Esta semana:</strong> elige la pieza "creador de materiales" que usarás en el Artefacto 4. Pasa el prompt de auditoría a dos candidatas, por ejemplo MagicSchool y Canva for Education si das Inglés en 3º de ESO, y quédate con la que mejor hable con tu plataforma: Aules, Google Classroom o Microsoft 365.</p>
+<p><strong>Para pensar:</strong> ¿Qué herramienta sigues usando por costumbre aunque no pasaría tres de los ocho criterios? ¿Qué anotarías en tu portafolio como primera entrada de tu lista de herramientas descartadas, y con qué criterio?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.magicschool.ai/pricing">MagicSchool: planes y precios</a> — consultado el 28 de octubre de 2026.</li>
+<li><a href="https://www.briskteaching.com/plans">Brisk Teaching: planes</a> — consultado el 28 de octubre de 2026.</li>
+<li><a href="https://www.canva.com/education/">Canva for Education</a> — gratuito para docentes K-12 verificados.</li>
+<li><a href="https://gemini.google/subscriptions/">Google AI: planes y precios en España</a> — 0 €, 4,99 €, 21,99 € y 99,99 €/mes; consultado el 28 de octubre de 2026.</li>
+<li><a href="https://portal.edu.gva.es/aules/">Aules: portal de la Conselleria</a> — acceso con NIA e ITACA, noticias de 2026.</li>
+<li><a href="https://additioapp.com/planes-profesores/">Additio App: planes para docentes</a> — Teachers Standard y Teachers Pro AI.</li>
+</ul></section>
+<section class="leccion" id="leccion-4-2" data-leccion="leccion-4-2" data-numero="4.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 4.2</p><h2>Suites: Microsoft 365 Copilot, Google Gemini y Apple</h2><button type="button" class="check" data-progreso="modulo-04#leccion-4-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Un lunes abres el correo del centro y hay un botón nuevo que se ofrece a resumir tus documentos. Nadie te ha explicado qué puede leer. La decisión de suite la toma el centro o la administración, no un docente, y condiciona todo lo demás durante años. Copilot, Gemini y Apple Intelligence no son chatbots con otro nombre: son IA metida en el correo, los documentos, las reuniones y los permisos del centro. La pregunta correcta no es cuál responde mejor, sino qué datos puede leer cada una y con qué condiciones.</p>
+<h3>Qué añaden de verdad sobre un chatbot suelto</h3>
+<table>
+<thead>
+<tr>
+<th>Capacidad</th>
+<th>Qué permite</th>
+<th>Condición para tenerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contexto del trabajo</td>
+<td>Responder sobre tus documentos y correos sin pegarlos a mano</td>
+<td>Licencia de la suite y permisos bien configurados</td>
+</tr>
+<tr>
+<td>Integración ofimática</td>
+<td>Redactar en Word, analizar en Excel, resumir en Outlook o Teams</td>
+<td>Plan que incluya el copiloto, no solo la ofimática</td>
+</tr>
+<tr>
+<td>Reuniones y transcripciones</td>
+<td>Resumir una reunión con acuerdos y tareas</td>
+<td>Grabación consentida y política de centro</td>
+</tr>
+<tr>
+<td>Agentes y automatizaciones</td>
+<td>Crear asistentes que ejecutan pasos en varias aplicaciones</td>
+<td>Herramientas de pago tipo Copilot Studio o agentes de Gemini</td>
+</tr>
+<tr>
+<td>Administración centralizada</td>
+<td>Desplegar, auditar y retirar funciones para todo el centro</td>
+<td>Consola de administración y personal técnico</td>
+</tr>
+<tr>
+<td>Protección de datos adicional</td>
+<td>Tratamiento empresarial en lugar de consumo</td>
+<td>Contrato y configuración correctos</td>
+</tr>
+</tbody>
+</table>
+<h3>Microsoft 365 Copilot</h3>
+<p>Funciona dentro de Word, Excel, PowerPoint, Outlook y Teams, y se apoya en Copilot Studio para construir agentes propios. En 2026 Microsoft empuja también Cowork, que delega tareas de varios pasos entre aplicaciones, y Work IQ como capa de contexto del trabajo. En educación existe una página específica de Copilot para el sector.</p>
+<p>Lo que aporta: si tu centro ya vive en Microsoft 365, es la vía con menos fricción y la que mejor encaja con la administración de permisos. Lo que exige: en la mayoría de planes, una licencia de base más un complemento de Copilot por usuario; en octubre de 2026 Microsoft ha presentado además Microsoft 365 A7 for Education, que incluye Copilot y agentes dentro de la propia licencia. Pregunta a tu administración qué licencia tenéis antes de presupuestar nada. Lo que no hace: arreglar permisos mal puestos. Si un departamento comparte documentos con todo el centro, Copilot responderá con esos documentos a quien pregunte.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Un profesor de Música de un instituto con Microsoft 365 Copilot escribe: "Resúmeme lo que se dijo de los alumnos de 2º B en la última evaluación". Él no está en el equipo docente de ese grupo y nunca ha abierto esas actas. ¿Qué pasará?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Depende de los permisos, no de la IA. Si la carpeta de actas se compartió hace años con "todo el centro", Copilot puede encontrarla y resumírsela, aunque él no supiera que existía. La IA no salta permisos: hereda los que hay y los hace visibles. Por eso la revisión de permisos va antes de cualquier activación.</p></details></div></aside>
+<h3>Google Gemini</h3>
+<p>Gemini está integrado en el entorno de Google y en herramientas de educación con protección de datos adicional. Los planes de consumo en España, consultados el 28 de octubre de 2026, son: sin coste, Google AI Plus a 4,99 €/mes, Google AI Pro a 21,99 €/mes y Google AI Ultra desde 99,99 €/mes. Además, Gemini Notebook —el antiguo NotebookLM— funciona incluso en la versión gratuita y permite construir cuadernos con documentos propios.</p>
+<p>Lo que aporta: la mejor combinación entre coste bajo, cuadernos de fuentes y disponibilidad en cualquier dispositivo. Lo que no hace: sustituir a la administración de un centro; si el centro no controla las cuentas, cada docente improvisa con su cuenta personal.</p>
+<h3>Apple</h3>
+<p>Apple integra sus funciones de IA en el sistema y en sus dispositivos, y en educación mantiene Schoolwork y Classroom para gestionar tareas y dispositivos. Su punto fuerte es la experiencia de uso en iPad y Mac y la gestión de dispositivos; su límite, que no es una suite documental colaborativa al estilo de Workspace o Microsoft 365, y que las funciones de IA dependen del hardware compatible. En un centro mixto, lo normal es que Apple sea la capa de dispositivo y otra suite, la de documentos.</p>
+<h3>Comparativa honesta</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Microsoft 365 Copilot</th>
+<th>Google Gemini</th>
+<th>Apple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encaje si el centro usa su ofimática</td>
+<td>Muy alto</td>
+<td>Muy alto</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>Coste para el docente</td>
+<td>Complemento sobre licencia</td>
+<td>Planes desde 0 €</td>
+<td>Funciones incluidas en dispositivos compatibles</td>
+</tr>
+<tr>
+<td>Administración y permisos</td>
+<td>Muy desarrollada</td>
+<td>Buena</td>
+<td>Enfocada a dispositivos</td>
+</tr>
+<tr>
+<td>Cuadernos de fuentes</td>
+<td>Vía Copilot y SharePoint</td>
+<td>Gemini Notebook, integrado</td>
+<td>Sin equivalente directo</td>
+</tr>
+<tr>
+<td>Idiomas</td>
+<td>Amplio</td>
+<td>Amplio</td>
+<td>Amplio</td>
+</tr>
+<tr>
+<td>Dependencia que genera</td>
+<td>Alta</td>
+<td>Alta</td>
+<td>Media-alta</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Sobre-permisos: el riesgo real de activar una suite</p><div class="bloque__cuerpo"><p>Antes de activar Copilot o Gemini sobre los datos del centro, revisa qué puede leer cada usuario. Estas herramientas heredan los permisos de SharePoint, Drive o Teams: si un departamento compartió una carpeta con «todo el centro» hace dos cursos, la IA la usará para responder a cualquiera que pregunte. Un sobre-permiso no es un fallo de la IA, es un fallo de configuración previo que la IA hace visible. Checklist mínimo: inventario de carpetas compartidas, revisión de enlaces públicos, cuentas de alumnado separadas, registro de qué datos de menores están en la nube, contrato de encargado del tratamiento y una persona responsable de aprobar qué se activa. Ver el módulo 2 para el marco legal completo.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Un distrito que estandariza su stack de IA (Springfield Public Schools, 2026)</p><div class="bloque__cuerpo"><p>Caso documentado: el distrito Springfield Public Schools (Missouri, EE. UU.) publica en su web institucional un espacio de «Recursos de IA para el personal» con un manual de IA para familias, un calendario de eventos de formación, un programa de destacados docentes y publicaciones periódicas que muestran cómo el personal usa las herramientas de IA aprobadas en su trabajo diario; una de ellas, de septiembre de 2026, describe el uso en el departamento de transporte. La lógica es la de un centro que estandariza: primero se definen las herramientas aprobadas y la política, después se forma al personal y por último se difunden casos concretos para que la adopción no dependa de la iniciativa de cada uno.</p>
+<p>Lo que puedes copiar: (1) una lista corta de herramientas aprobadas, publicada y comprensible; (2) un manual de IA también para familias, no solo para el claustro; (3) casos de uso reales contados por el propio personal, que reducen la barrera de entrada mejor que cualquier webinar. Lo que este caso no demuestra: no hay datos públicos de mejora de aprendizaje ni de ahorro de tiempo medido. Es un caso de gobernanza y adopción, no de resultados educativos.</p>
+<p>Más información: <a href="https://www.sps.org/about/departments/information-technology/ai">Springfield Public Schools — Recursos de IA para el personal</a> y <a href="https://www.sps.org/students-families/resources/handbook/ai-handbook">Manual de IA para familias</a>.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un centro decide entre Copilot y Gemini</p><div class="bloque__cuerpo"><p>Situación: un centro de Secundaria con 60 docentes usa Microsoft 365 para el correo y SharePoint para los documentos, pero el claustro prefiere Gemini porque es gratis y ya lo usa en casa.</p>
+<p>Decisión razonable: no elegir una sola. Se activa piloto de Copilot en dos departamentos con permisos revisados previamente, y se permite Gemini con cuentas personales solo para tareas sin datos de menores. El criterio: los datos del centro se quedan en la herramienta con contrato y administración; las tareas creativas sin datos pueden hacerse con el plan gratuito. Lo que no se hace: mezclar datos reales de alumnado en cuentas personales de ningún modelo.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Revisa qué puede leer tu suite antes de activar la IA</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Entra en la administración de tu suite (o pide ayuda a quien la lleve) y localiza las carpetas compartidas con enlaces públicos.</li>
+<li>Haz una lista de las cinco carpetas con más documentos y anota quién puede leerlas.</li>
+<li>Identifica al menos dos sitios donde hay datos de alumnado y comprueba si el permiso es el mínimo necesario.</li>
+<li>Escribe la regla que vas a proponer al centro antes de activar cualquier copiloto.</li>
+</ol>
+<p>Entregable: una tabla de cinco filas con carpeta, quién accede hoy, si debería acceder y medida propuesta. Si encuentras un enlace público con datos de menores, ese es el hallazgo más importante de la práctica.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Activar la IA para todo el centro el primer día</p><div class="bloque__cuerpo"><p>La tentación es anunciar la suite nueva con un correo y activarla para todos. El resultado habitual: un pico de consultas absurdas, dos o tres incidentes de permisos y un claustro que concluye que la herramienta no sirve. El orden correcto es permisos, política, formación, piloto y extensión. La IA sobre datos del centro es un despliegue de infraestructura, no una actualización de software.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Cuándo la suite no es la respuesta</p><div class="bloque__cuerpo"><p>Si el centro no tiene administración de cuentas, ni contratos revisados, ni una persona responsable de permisos, activar una suite con IA es una mala idea. En ese escenario, empieza por el stack mínimo de la lección 4.1 con herramientas de uso individual y datos anonimizados, y deja la suite para cuando exista gobernanza. La IA dentro de la infraestructura multiplica lo que ya había: si había desorden de permisos, lo multiplica también.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La suite no es una herramienta de IA: es un cambio de infraestructura</p><div class="bloque__cuerpo"><p>Elegir Copilot, Gemini o Apple no es elegir un chatbot: es decidir dónde viven los documentos, quién los administra y qué puede leer una máquina. Por eso se decide con criterios de centro y con el módulo 2 en la mano, no con una comparativa de respuestas.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre tu Google Drive o tu OneDrive y filtra los archivos que tú has compartido con enlace. Cambia a "restringido" cualquiera que contenga notas, listas de clase o datos de alumnado.</p>
+<p><strong>Esta semana:</strong> si tu centro ya tiene un copiloto con licencia institucional, prepara con él el borrador del material de tu Artefacto 4 dentro de Word o de Docs. Por ejemplo, una maestra de Valenciano de 4º de Primaria puede pedir una ficha de comprensión lectora sobre un texto de la unidad. Compara tiempo y calidad con tu asistente general y anota cuál de los dos te obligó a reescribir menos.</p>
+<p><strong>Para pensar:</strong> ¿Sabes quién decide en tu centro qué funciones de IA se activan y quién revisa los permisos? ¿Qué carpeta compartida de tu departamento te daría vergüenza que una IA resumiera a cualquier compañero?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.microsoft.com/es-es/education/products/copilot-in-education">Copilot en educación</a> — Microsoft.</li>
+<li><a href="https://www.microsoft.com/es-es/copilot/pricing/business">Microsoft Copilot: planes y precios</a> — Microsoft; requisitos de licencia por usuario.</li>
+<li><a href="https://edu.google.com/intl/ALL_es/workspace-for-education/editions/compare-editions/">Comparar ediciones de Google Workspace for Education</a> — Google; Gemini con protección de datos adicional.</li>
+<li><a href="https://gemini.google/subscriptions/">Google AI: planes y precios en España</a> — consultado el 28 de octubre de 2026.</li>
+<li><a href="https://education.apple.com/">Apple Education</a> — recursos y programas educativos de Apple.</li>
+<li><a href="https://www.sps.org/about/departments/information-technology/ai">Springfield Public Schools: Recursos de IA para el personal</a> — distrito escolar de Missouri, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-4-3" data-leccion="leccion-4-3" data-numero="4.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 4.3</p><h2>Planificación y creación de materiales: de la idea a la ficha en 20 minutos</h2><button type="button" class="check" data-progreso="modulo-04#leccion-4-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Jueves, nueve de la noche: mañana tienes la sesión y la ficha sigue en blanco. Preparar una ficha completa —objetivos, desarrollo, material, adaptaciones y criterios de observación— te lleva hoy entre 40 y 90 minutos. Con un flujo de tres herramientas, la primera versión baja a 20. La diferencia no está en escribir más rápido, sino en no empezar por una página en blanco. La IA no sustituye tu diseño; elimina el trabajo de maquetar lo que ya sabes hacer.</p>
+<h3>El flujo completo en cinco pasos</h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué haces</th>
+<th>Herramienta de ejemplo</th>
+<th>Control de calidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Esquema</td>
+<td>Defines objetivo, producto y estructura en seis líneas</td>
+<td>Asistente general con tu plantilla</td>
+<td>Que el objetivo sea observable</td>
+</tr>
+<tr>
+<td>2. Texto</td>
+<td>Conviertes el esquema en ficha completa y material</td>
+<td>MagicSchool, Brisk o asistente con tu formato</td>
+<td>Datos, nivel y coherencia curricular</td>
+</tr>
+<tr>
+<td>3. Adaptación</td>
+<td>Generas el mismo contenido en tres niveles</td>
+<td>Brisk, Diffit, MagicSchool</td>
+<td>Que cambie el acceso, no el objetivo</td>
+</tr>
+<tr>
+<td>4. Diseño</td>
+<td>Lo maquetas con plantilla del centro e imágenes</td>
+<td>Canva for Education, Gamma</td>
+<td>Licencias de imágenes y legibilidad</td>
+</tr>
+<tr>
+<td>5. Exportación</td>
+<td>PDF para imprimir y versión digital para Aules</td>
+<td>Canva, tu suite</td>
+<td>Nombre de archivo, versión y accesibilidad</td>
+</tr>
+</tbody>
+</table>
+<p>El orden no es negociable: si diseñas antes de adaptar, acabas con tres maquetas distintas; si diseñas antes de revisar, maquetas errores con buena tipografía.</p>
+<h3>Qué hace cada herramienta</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Para qué es buena</th>
+<th>Plan y coste comprobado (28-10-2026)</th>
+<th>Límite honesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MagicSchool</td>
+<td>Fichas, rúbricas, informes, adaptaciones y presentaciones</td>
+<td>Gratuito con límite de generaciones (20 por semana desde septiembre de 2026); Plus a 8,33 $/usuario/mes con pago anual o 12,99 $/mes</td>
+<td>Interfaz en inglés y alineada a estándares de EE. UU., no a la LOMLOE; el plan de centro se negocia</td>
+</tr>
+<tr>
+<td>Brisk Teaching</td>
+<td>Extensión que trabaja sobre tus propios documentos de Google o Microsoft</td>
+<td>Gratuito con 20+ herramientas; Premium con 35+ (precio a consultar)</td>
+<td>Depende del navegador y del ecosistema donde trabajes</td>
+</tr>
+<tr>
+<td>Diffit</td>
+<td>Adaptar un texto o un artículo a distintos niveles de lectura</td>
+<td>Plan gratuito y planes de pago</td>
+<td>La simplificación excesiva puede eliminar el contenido que evaluabas</td>
+</tr>
+<tr>
+<td>Canva for Education</td>
+<td>Diseño, plantillas y material visual; se integra con Aules y Classroom vía LMS</td>
+<td>Gratuito para docentes K-12 verificados</td>
+<td>La verificación tarda unos días; no es una herramienta de corrección</td>
+</tr>
+<tr>
+<td>Gamma</td>
+<td>Pasar un esquema a presentación con diseño automático</td>
+<td>Plan gratuito con créditos y planes de pago</td>
+<td>Revisar siempre la jerarquía: el diseño bonito tapa un contenido flojo</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Ochenta herramientas docentes</p><div class="bloque__cuerpo"><p>MagicSchool declara más de 80 herramientas docentes y más de 50 para alumnado en su plataforma, con un plan gratuito para docentes y un plan Plus desde 8,33 dólares al mes por usuario con pago anual. Fuente: <a href="https://www.magicschool.ai/pricing">MagicSchool, precios</a>, consultado el 28 de octubre de 2026.</p></div></aside>
+<h3>La regla de los tres niveles</h3>
+<p>Adaptar no es recortar. Es dar tres puertas al mismo objetivo: el contenido nuclear no cambia, cambia el acceso. Una ficha de tres niveles bien hecha comparte objetivo, producto y criterio de evaluación, y cambia la cantidad de apoyo, la longitud y el formato.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué cambia</th>
+<th>Qué no cambia nunca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apoyo</td>
+<td>Instrucciones numeradas, ejemplo resuelto, menos texto</td>
+<td>El objetivo ni el criterio de evaluación</td>
+</tr>
+<tr>
+<td>Estándar</td>
+<td>Versión base con el material del centro</td>
+<td>El objetivo ni el criterio de evaluación</td>
+</tr>
+<tr>
+<td>Ampliación</td>
+<td>Un caso nuevo, una pregunta de transferencia, otra representación</td>
+<td>El objetivo ni el criterio de evaluación</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>En Matemáticas de 1º de ESO, el criterio es resolver ecuaciones de primer grado con paréntesis. La ficha de apoyo que te devuelve la herramienta trae cinco ecuaciones de un solo paso, sin paréntesis, en lugar de diez completas. Es una buena versión de apoyo. ¿Verdadero o falso?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. Esa ficha evalúa otra cosa: quien la haga bien seguirá sin alcanzar el criterio. La versión de apoyo correcta mantiene ecuaciones con paréntesis y añade acceso: un ejemplo resuelto paso a paso, instrucciones numeradas y quizá menos ejercicios del mismo tipo. Menos cantidad puede ser apoyo; menos contenido, no.</p></details></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Ficha de sesión completa con tres niveles</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como docente de {materia} en {curso y etapa} de un centro de {contexto}.
+
+DATOS
+- Sesión: {número} de {total} de la SdA &quot;{título}&quot;.
+- Duración: {minutos}. Espacio: {aula/patio/taller}. Materiales disponibles: {materiales}.
+- Grupo: {número} alumnos, con {características relevantes}.
+- Referencia curricular: {criterios y saberes literales}.
+
+TAREA
+Genera una ficha de sesión con este formato exacto:
+1. Objetivo de la sesión, en una frase observable.
+2. Calentamiento o inicio ({minutos}).
+3. Actividad principal, con organización del grupo y reglas.
+4. Cierre reflexivo, con dos preguntas.
+5. Evidencia de aprendizaje que se recoge.
+6. Material imprimible necesario.
+7. Tabla de adaptación con tres niveles (apoyo, estándar, ampliación): qué cambia en cada uno y qué no cambia.
+8. Criterios de observación para el docente, en lenguaje observable.
+
+CONDICIONES
+- No inventes materiales que no estén en la lista.
+- No cambies el objetivo entre niveles.
+- Frases cortas; el material imprimible, sin instrucciones de más de dos líneas.
+- Señala entre corchetes cualquier decisión que deba tomar yo.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Primaria: una ficha de Educación Física en 20 minutos</p><div class="bloque__cuerpo"><p>Punto de partida: una sesión de malabares para 4º de Primaria, 24 alumnos, patio con 12 pelotas y 6 conos. El docente tiene el objetivo decidido —"coordinar lanzamiento y recepción con dos objetos y ajustar la actuación tras la reflexión"— y lo pega con el contexto, la referencia curricular y la plantilla del centro.</p>
+<p>Lo que devuelve el flujo: calentamiento de 8 minutos con desplazamientos y malabares de una pelota; actividad principal en cuatro estaciones con variantes de apoyo y ampliación; cierre con dos preguntas; evidencia en ficha de tres casillas; y tabla de tres niveles. Tiempo total del docente: 20 minutos, de los cuales 12 son de revisión real. Dos cosas se corrigen: el modelo propuso una actividad eliminatoria, que se sustituye; y propuso material que no había, que se elimina.</p>
+<p>Resultado: la ficha llega el lunes al departamento con el formato de siempre. La IA hizo la maqueta; el docente decidió la progresión, la eliminación del juego y la variante accesible.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Secundaria: material de repaso para una prueba</p><div class="bloque__cuerpo"><p>Situación: 3º de ESO, Biología, prueba de 20 preguntas dentro de cuatro días. El docente tiene el tema en un PDF y necesita tres cosas: un resumen de una página, diez preguntas de repaso y una versión adaptada para dos alumnos con dificultades de lectura.</p>
+<p>Flujo: pega el PDF en un cuaderno de fuentes y pide el resumen con la condición de no salir del documento; genera las preguntas con niveles cognitivos declarados; usa la adaptación a lectura fácil solo de los apartados indicados, no de todo el tema. Revisión: 15 minutos, con una corrección importante: el modelo había suavizado tres conceptos hasta hacerlos imprecisos, y se restauró el texto original en esos puntos.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Genera una ficha y audítala</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige una sesión de esta semana y reúne objetivo, materiales y referencia curricular.</li>
+<li>Lanza el prompt de esta lección y genera la ficha en tres niveles.</li>
+<li>Audítala con esta lista: ¿el objetivo es observable?, ¿cada nivel mantiene el objetivo?, ¿hay material inexistente?, ¿los criterios describen acciones?, ¿cabe en el tiempo real?</li>
+<li>Corrige al menos tres cosas antes de guardarla.</li>
+</ol>
+<p>Entregable: la ficha final con una nota de tres líneas indicando qué cambió tu revisión. Si no has cambiado nada, has revisado poco.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Aceptar el diseño bonito como calidad</p><div class="bloque__cuerpo"><p>Una ficha con tipografía cuidada, iconos y colores parece mejor que la tuya sin haber leído el contenido. Es el efecto de presentación: la forma se juzga antes que el fondo. La revisión debe hacerse siempre en el texto, no en la vista previa, y con la plantilla del centro, no con la del producto. Si la ficha no sobrevive a una lectura en voz alta, el diseño no la salva.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Tres niveles no son tres contenidos distintos</p><div class="bloque__cuerpo"><p>El error clásico al adaptar es que el nivel de apoyo acabe evaluando otra cosa: menos preguntas, conceptos diferentes, criterio rebajado. Si un alumno de apoyo no alcanza el criterio de evaluación porque la versión adaptada lo hizo más fácil, no has adaptado: has condenado. Antes de generar variantes, escribe la frase: "el criterio de evaluación es el mismo para los tres niveles". Esa frase es la que el prompt debe repetir.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El flujo no sustituye la plantilla del centro</p><div class="bloque__cuerpo"><p>La IA genera contenido; la plantilla y el formato son del centro. Un flujo que produce materiales con el estilo de una herramienta externa y no con las plantillas institucionales acaba en la papelera del departamento. Configura el formato con la plantilla que ya usáis y ahorrarás la mitad de la revisión.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> escribe el paso 1 del flujo para tu próxima sesión: objetivo observable, producto y estructura en seis líneas. Si no te sale el objetivo en una frase que se pueda observar, ya sabes dónde falla la ficha antes de abrir ninguna herramienta.</p>
+<p><strong>Esta semana:</strong> convierte la plantilla de ficha de tu centro o departamento en el formato fijo de tu asistente, para que el Artefacto 4 salga ya con vuestro estilo. Por ejemplo, en un ciclo de FP de Cuidados Auxiliares de Enfermería, la ficha de taller con riesgos, material y pasos de la técnica. Exporta el resultado en PDF para imprimir y súbelo como recurso en Aules o en Classroom.</p>
+<p><strong>Para pensar:</strong> ¿Qué parte de preparar una ficha es diseño tuyo y cuál es solo maquetar lo que ya sabes? ¿Cuándo has aceptado un material por lo bien que se veía antes de leerlo entero?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://help.magicschool.ai/en/articles/9940206-what-services-does-magicschool-provide">MagicSchool: qué servicios ofrece</a> — MagicSchool Help Center.</li>
+<li><a href="https://www.magicschool.ai/pricing">MagicSchool: planes y precios</a> — consultado el 28 de octubre de 2026.</li>
+<li><a href="https://www.briskteaching.com/plans">Brisk Teaching: planes</a> — herramientas y límites por plan.</li>
+<li><a href="https://www.canva.com/education/">Canva for Education</a> — gratuito para docentes K-12; integraciones LMS.</li>
+<li><a href="https://web.diffit.me/">Contenido de Diffit</a> — adaptación de textos por niveles.</li>
+<li><a href="https://gamma.app/pricing">Gamma: planes</a> — presentaciones generadas con IA.</li>
+</ul></section>
+<section class="leccion" id="leccion-4-4" data-leccion="leccion-4-4" data-numero="4.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 4.4</p><h2>Evaluación, feedback y gestión del aula</h2><button type="button" class="check" data-progreso="modulo-04#leccion-4-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Te llega al correo del centro la tercera demo del mes de una plataforma que "corrige sola". La evaluación es la tarea donde más herramientas aparecen y donde más fácil es equivocarse: una plataforma que corrige, una app que pone notas, un cuaderno digital que genera informes. Todas prometen la misma hora libre. Muy pocas explican qué pasa con los datos, cómo se justifica una nota o qué ocurre cuando el sistema se equivoca. La pregunta no es si la herramienta corrige, sino si deja un rastro que puedas defender.</p>
+<h3>Clasificación: cinco funciones distintas</h3>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Herramientas de ejemplo</th>
+<th>Qué aporta</th>
+<th>Límite principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generación de ítems y actividades</td>
+<td>Wayground (antes Quizizz), MagicSchool, Brisk</td>
+<td>Banco de preguntas y juegos en minutos</td>
+<td>La calidad del ítem y del distractor sigue siendo tuya</td>
+</tr>
+<tr>
+<td>Corrección asistida con rúbrica</td>
+<td>Class Companion, asistentes con rúbrica</td>
+<td>Feedback inmediato y clasificación por criterio</td>
+<td>Sin rúbrica explícita, el resultado no es evaluable</td>
+</tr>
+<tr>
+<td>Corrección de pruebas objetivas a escala</td>
+<td>Gradescope, hojas de cálculo, Aules</td>
+<td>Rapidez en test y exámenes con plantilla</td>
+<td>Menos útil para producciones abiertas</td>
+</tr>
+<tr>
+<td>Cuaderno y gestión de la evaluación</td>
+<td>Additio, iDoceo</td>
+<td>Rúbricas, informes, evaluación competencial, LOMLOE</td>
+<td>No sustituyen la decisión del docente</td>
+</tr>
+<tr>
+<td>Analítica y seguimiento</td>
+<td>Paneles de Class Companion, cuadernos digitales</td>
+<td>Ver patrones del grupo</td>
+<td>Los datos sensibles exigen control de acceso</td>
+</tr>
+</tbody>
+</table>
+<h3>Las herramientas, una por una</h3>
+<p>Class Companion es gratuita para docentes e incluye feedback y puntuación instantáneos, analítica básica de clase y acceso a una biblioteca pública de más de 10.000 actividades y 500 rúbricas. El plan de centro o distrito añade integración con LMS, detección de IA y plagio, alineación con estándares, biblioteca privada, planes individuales de aprendizaje y analítica avanzada. Es una herramienta pensada para tareas escritas con rúbrica, no para exámenes de opción múltiple.</p>
+<p>Wayground, el nuevo nombre de Quizizz desde su cambio de marca, mantiene los cuestionarios en vivo y añade generadores de preguntas, rúbricas, planes de clase, presentaciones y fichas. Kahoot sigue siendo la referencia del juego en vivo; conviene comprobar qué funciones de IA entran en cada plan antes de pagar, porque cambian con frecuencia.</p>
+<p>Gradescope está orientada a instituciones y a evaluación con entrega digital o en papel: plantillas, rúbricas y flujos de corrección compartidos, y desde 2026 funciones de IA para agrupar y sugerir la corrección de respuestas abiertas. Sus cifras declaradas en 2026 son más de 700 millones de preguntas corregidas, 2.600 universidades y 140.000 docentes. Encaja en FP y Universidad; en Secundaria exige escanear y subir los exámenes, lo que añade trabajo previo, y en Primaria tiene poco recorrido.</p>
+<p>Additio e iDoceo cubren otra necesidad: el cuaderno del docente. Additio tiene un plan gratuito muy limitado, evaluación competencial, rúbricas e informes, y desde julio de 2026 un plan Teachers Pro AI con generación de rúbricas, planificación asistida y asistente de chat. iDoceo, para iPad, Mac y iPhone, es de pago e incorpora en su versión 9 integración con ChatGPT, Moodle y Microsoft Teams, con funciones de IA más limitadas que las plataformas nuevas. Los dos resuelven el cuaderno, no la corrección masiva.</p>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Setecientos millones de preguntas corregidas</p><div class="bloque__cuerpo"><p>Gradescope declara en su web, en 2026, más de 700 millones de preguntas corregidas, 2.600 universidades, 140.000 docentes y 3,2 millones de estudiantes. Es un dato de escala institucional: útil para entender para quién está diseñada la herramienta, no una medida de calidad pedagógica. Fuente: <a href="https://www.gradescope.com/">Gradescope</a>, consultado el 28 de octubre de 2026.</p></div></aside>
+<h3>Límites de la corrección automática</h3>
+<table>
+<thead>
+<tr>
+<th>Tipo de producción</th>
+<th>Qué puede hacer una herramienta</th>
+<th>Qué no puede hacer</th>
+<th>Control humano mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opción múltiple</td>
+<td>Corregir, puntuar y analizar errores</td>
+<td>Nada relevante</td>
+<td>Revisar ítems ambiguos</td>
+</tr>
+<tr>
+<td>Respuesta corta cerrada</td>
+<td>Comparar con respuestas esperadas</td>
+<td>Aceptar variantes legítimas</td>
+<td>Revisar la lista de variantes</td>
+</tr>
+<tr>
+<td>Párrafo con rúbrica</td>
+<td>Clasificar por criterio con cita</td>
+<td>Ponderar el conjunto</td>
+<td>Muestreo de una de cada cinco</td>
+</tr>
+<tr>
+<td>Trabajo creativo o proyecto</td>
+<td>Aportar observaciones</td>
+<td>Valorar originalidad y proceso</td>
+<td>Revisión individual completa</td>
+</tr>
+<tr>
+<td>Exposición oral</td>
+<td>Transcribir y detectar estructura</td>
+<td>Valorar comunicación no verbal</td>
+<td>Lista de cotejo del docente</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>El examen de Inglés de 2º de ESO tiene tres partes: 20 ítems de gramática de opción múltiple, un writing de 120 palabras y un speaking grabado de dos minutos. ¿Qué parte puedes dejar casi entera en manos de una herramienta?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Solo los 20 ítems de opción múltiple, y aun así revisando los ambiguos. El writing admite clasificación por criterio con cita, pero exige rúbrica y muestreo de una de cada cinco. El speaking se puede transcribir, pero la transcripción pierde pronunciación, fluidez y comunicación no verbal, justo lo que querías evaluar. Cuanto más abierta es la producción, más control humano necesita.</p></details></div></aside>
+<h3>El flujo seguro, aplicado a la herramienta</h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué haces</th>
+<th>Con qué</th>
+<th>Qué guardas como evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Anonimizar</td>
+<td>Códigos en lugar de nombres</td>
+<td>Hoja de cálculo o exportación de la plataforma</td>
+<td>Lista de códigos en un archivo protegido</td>
+</tr>
+<tr>
+<td>2. Corregir</td>
+<td>Rúbrica y feedback asistido</td>
+<td>Class Companion o asistente con rúbrica</td>
+<td>Tabla criterio × nivel con citas</td>
+</tr>
+<tr>
+<td>3. Muestrear</td>
+<td>Revisar una de cada cinco</td>
+<td>Tu criterio</td>
+<td>Registro de discrepancias y ajustes</td>
+</tr>
+<tr>
+<td>4. Decidir</td>
+<td>Poner nota y comentario final</td>
+<td>Tu cuaderno (Additio, iDoceo o hoja)</td>
+<td>Nota firmada y justificada</td>
+</tr>
+<tr>
+<td>5. Comunicar</td>
+<td>Devolver al alumnado o a la familia</td>
+<td>Aules o canal oficial</td>
+<td>Mensaje y fecha</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Plan de evaluación con instrumentos y herramientas</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como jefe de estudios que revisa un plan de evaluación.
+
+CONTEXTO
+- Materia y curso: {materia, curso}.
+- Criterios de evaluación: {lista literal}.
+- Alumnado: {número}, con {características}.
+- Herramientas disponibles en el centro: {Aules, hoja de cálculo, Class Companion, cuaderno digital...}.
+
+TAREA
+Diseña un plan de evaluación que use tres instrumentos distintos como máximo, con esta estructura:
+1. Tabla de criterios × instrumentos: qué instrumento recoge evidencia de qué criterio.
+2. Para cada instrumento: tipo de tarea, momento, duración de corrección estimada y herramienta propuesta.
+3. Qué se delega en una herramienta, qué revisa el docente y qué no se delega nunca.
+4. Riesgos de datos: qué datos personales se manejan, dónde se guardan y qué se anonimiza.
+5. Una alternativa si la herramienta elegida no está disponible o falla.
+
+Devuelve también una lista de comprobación de cinco puntos para que el docente verifique el plan antes de aplicarlo a un grupo real.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Secundaria: 120 pruebas cortas y dos abiertas</p><div class="bloque__cuerpo"><p>Situación: 4º de ESO, Física y Química, cuatro grupos, 120 alumnos en total. Prueba con 15 preguntas de opción múltiple y dos problemas abiertos.</p>
+<p>Flujo: la parte objetiva se corrige en la plataforma de cuestionarios del centro y se exporta a hoja de cálculo con códigos; los dos problemas abiertos se corrigen con Class Companion y una rúbrica de tres criterios, en lotes de cinco producciones anonimizadas; el docente revisa 24 producciones (una de cada cinco) y todos los casos límite. Las notas se suben al cuaderno digital desde la hoja de cálculo, no a mano.</p>
+<p>Tiempo real del flujo: unas dos horas para 120 alumnos, frente a las casi seis de corrección tradicional. Lo que no se ahorra: las dos horas de revisión son obligatorias, porque son las que convierten una clasificación en una evaluación defendible.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Audita dos herramientas de evaluación con producciones falsas</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige dos herramientas de la tabla de esta lección.</li>
+<li>Crea cinco producciones falsas con errores deliberados: una excelente, una buena, una incompleta, una copiada de otra y una con un error conceptual grave.</li>
+<li>Pásalas por las dos herramientas con la misma rúbrica.</li>
+<li>Compara: ¿qué nivel asigna cada una?, ¿cita la evidencia?, ¿qué hace con la copiada?, ¿qué hace con el error grave?</li>
+</ol>
+<p>Entregable: tabla comparativa de cinco filas y una decisión escrita de qué herramienta usarías para qué tipo de tarea. Si una herramienta puntúa alto la producción copiada, descártala para esa tarea.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Automatizar producciones abiertas sin rúbrica</p><div class="bloque__cuerpo"><p>Un ensayo, un proyecto o una exposición no se corrigen "poniendo nota". Sin rúbrica explícita, la herramienta devuelve un número plausible y una justificación genérica que no resiste una reclamación. Si no tienes rúbrica, la tarea de esta semana no es buscar otra herramienta: es escribir la rúbrica. La herramienta puede ayudarte a redactarla; no puede sustituirla.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">La detección de IA en una plataforma no es una prueba</p><div class="bloque__cuerpo"><p>Que una plataforma incluya detección de IA o de plagio no convierte el resultado en evidencia suficiente. Los estudios de 2025 y 2026 documentan falsos positivos en detectores incluso con textos de estudiantes reales. La detección sirve para abrir una conversación con el alumno y revisar el proceso, no para sancionar. Y si el centro decide usarla, debe estar en la política de IA y comunicada a las familias.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La herramienta no decide el nivel: la rúbrica sí</p><div class="bloque__cuerpo"><p>Puedes cambiar de plataforma diez veces; si la rúbrica es ambigua, el resultado será injusto en las diez. Invierte el orden: primero criterios observables, después herramienta. Y recuerda que el cuaderno de evaluación —Additio, iDoceo o una hoja bien hecha— sigue siendo el lugar donde la nota se hace oficial.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre el informe de resultados del último cuestionario que pasaste en Aules o en Google Forms y localiza la pregunta con más fallos. Decide si el problema es del alumnado o del ítem: un distractor ambiguo también es un error de evaluación.</p>
+<p><strong>Esta semana:</strong> monta el paso 1 del flujo seguro para tu próxima tarea abierta: una hoja de cálculo protegida con la correspondencia entre nombres y códigos. Por ejemplo, para los informes de un experimento de Ciencias Naturales de 5º de Primaria, antes de que ninguna producción toque una herramienta. Pasa la nota final a tu cuaderno y, en un centro público valenciano, a ITACA, tú mismo.</p>
+<p><strong>Para pensar:</strong> ¿Qué herramienta de evaluación usas hoy sin saber dónde guarda los datos de tu alumnado? Si mañana una familia reclamara una nota, ¿qué rastro escrito podrías enseñarle?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://classcompanion.com/plans">Class Companion: planes</a> — funciones del plan docente gratuito y del plan de centro.</li>
+<li><a href="https://help.classcompanion.com/articles/6129722632-is-class-companion-free-for-teachers">Class Companion: ¿es gratis para docentes?</a> — ayuda oficial.</li>
+<li><a href="https://wayground.com/home/from-quizizz-to-wayground">Wayground: de Quizizz a Wayground</a> — cambio de marca y funciones de IA.</li>
+<li><a href="https://www.gradescope.com/">Gradescope</a> — cifras declaradas 2026 y flujo de corrección.</li>
+<li><a href="https://additioapp.com/planes-profesores/">Additio App: planes para docentes</a> — Teachers Standard y Teachers Pro AI.</li>
+<li><a href="https://idoceo.net/">iDoceo</a> — versión 9 e integraciones con ChatGPT, Moodle y Teams.</li>
+</ul></section>
+<section class="leccion" id="leccion-4-5" data-leccion="leccion-4-5" data-numero="4.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 4.5</p><h2>Audio, vídeo y accesibilidad</h2><button type="button" class="check" data-progreso="modulo-04#leccion-4-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Tienes en clase a un alumno que entiende todo cuando se lo explicas y se pierde en cuanto el tema está solo por escrito. Grabar un audio de repaso o un vídeo explicativo costaba antes una tarde y un micrófono. Hoy cuesta veinte minutos y una suscripción. Eso permite multiplicar el material en formatos distintos y, sobre todo, hacer accesible lo que antes solo existía en texto. Para un alumno con dislexia, para una familia que lee poco en castellano o para un grupo que repasa en el autobús, el audio no es un adorno: es la diferencia entre poder estudiar y no poder.</p>
+<h3>Mapa de herramientas</h3>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Herramienta de ejemplo</th>
+<th>Plan y coste comprobado (28-10-2026)</th>
+<th>Límite honesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convertir apuntes en audio de repaso</td>
+<td>Gemini Notebook (antes NotebookLM)</td>
+<td>Incluido en la cuenta gratuita; Google AI Pro multiplica los resúmenes de audio</td>
+<td>La calidad depende de las fuentes que subas</td>
+</tr>
+<tr>
+<td>Voz sintética para narrar materiales</td>
+<td>ElevenLabs</td>
+<td>Sistema de créditos; hay plan de entrada muy barato y planes superiores</td>
+<td>La voz clonada exige consentimiento y control de uso</td>
+</tr>
+<tr>
+<td>Vídeo con presentador virtual</td>
+<td>HeyGen</td>
+<td>Gratis: 3 vídeos/mes, 1 minuto, con marca de agua. Creator 29 $/mes (600 créditos), Pro 49 $/mes (1.000), Business 149 $/mes (1.500 y exportación SCORM)</td>
+<td>El vídeo con avatar no sustituye una explicación en directo</td>
+</tr>
+<tr>
+<td>Vídeo corporativo o formativo con avatar</td>
+<td>Synthesia</td>
+<td>Plan gratuito y planes de pago; avatares, doblaje, traducción y grabación de pantalla</td>
+<td>Precios y límites por asiento, a consultar</td>
+</tr>
+<tr>
+<td>Transcribir y subtitular</td>
+<td>Whisper</td>
+<td>Modelo abierto de reconocimiento de voz; se puede ejecutar en local</td>
+<td>Requiere instalación y algo de conocimiento técnico</td>
+</tr>
+<tr>
+<td>Generar imagen o vídeo</td>
+<td>Gemini (Nano Banana, Veo)</td>
+<td>Incluido en planes de pago según función y límites</td>
+<td>Coste por uso y derechos de imagen</td>
+</tr>
+</tbody>
+</table>
+<p>Hay una alternativa que no aparece en ninguna tabla porque es gratis: el sistema operativo. Los subtítulos automáticos del editor de vídeo, la lectura en voz alta del sistema y el dictado por voz resuelven una parte del trabajo sin subir nada a ningún sitio.</p>
+<h3>Accesibilidad: barreras y respuestas</h3>
+<table>
+<thead>
+<tr>
+<th>Barrera</th>
+<th>Adaptación con IA</th>
+<th>Herramienta</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Texto largo y denso</td>
+<td>Resumen y lectura fácil</td>
+<td>Asistente con instrucción de nivel</td>
+<td>Simplificar de más cambia el contenido</td>
+</tr>
+<tr>
+<td>Dificultad para leer</td>
+<td>Versión audio del material</td>
+<td>Gemini Notebook, ElevenLabs</td>
+<td>La entonación no siempre respeta la puntuación</td>
+</tr>
+<tr>
+<td>Vocabulario desconocido</td>
+<td>Glosario previo y ejemplos</td>
+<td>Asistente general</td>
+<td>Hay que revisar definiciones técnicas</td>
+</tr>
+<tr>
+<td>Alumnado que llega sin castellano</td>
+<td>Traducción del enunciado y del glosario</td>
+<td>Asistente general</td>
+<td>Traducir el examen entero puede alterar la evaluación</td>
+</tr>
+<tr>
+<td>Falta de tiempo</td>
+<td>Versión reducida de la tarea con el mismo objetivo</td>
+<td>Adaptación por niveles (lección 4.3)</td>
+<td>Si recortas el objetivo, no es accesibilidad</td>
+</tr>
+<tr>
+<td>Necesidad de apoyo visual</td>
+<td>Esquema o pictogramas</td>
+<td>Canva, generadores de imagen</td>
+<td>Los pictogramas deben revisarse uno a uno</td>
+</tr>
+</tbody>
+</table>
+<p>La accesibilidad bien hecha tiene un efecto secundario que casi nadie mide: mejora el material para todos. El resumen que ayuda a un alumno con dislexia también ayuda a quien repasa en diez minutos. El subtítulo que necesita un alumno sordo también sirve en un aula ruidosa.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>En Lengua de 2º de ESO trabajas la comprensión de textos expositivos. Para un alumno con dislexia, la mejor adaptación es darle el audio del texto y que responda a las preguntas después de escucharlo. ¿Verdadero o falso?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso, en esta tarea. Si el objetivo es comprender leyendo, el audio sustituye justo la habilidad que evalúas. Aquí el apoyo va por otro lado: lectura fácil sin perder contenido, glosario previo, más tiempo o el audio como andamio para una segunda lectura. En Ciencias o Historia, donde se evalúa el contenido y no la lectura, el audio sí sería una gran puerta de entrada.</p></details></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Guion de un vídeo de repaso de 90 segundos</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Escribe el guion de un vídeo de repaso de 90 segundos sobre {tema} para alumnado de {curso}.
+
+Estructura:
+- 0-15 s: pregunta que engancha y objetivo del vídeo.
+- 15-60 s: las tres ideas clave, una por frase, con un ejemplo concreto cada una.
+- 60-80 s: error típico y cómo evitarlo.
+- 80-90 s: cierre con una pregunta para pensar.
+
+Condiciones:
+1. Frases de menos de 15 palabras, en segunda persona.
+2. Nada de siglas sin explicar.
+3. Cada frase debe poder subtitularse en una sola línea.
+4. Al final, escribe el texto completo de los subtítulos numerados y una lista de cinco términos que conviene mostrar en pantalla.
+5. No inventes datos: si necesitas una cifra, escribe {COMPLETAR}.</code></pre></div>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Adaptación accesible de un texto</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Adapta este texto para que sea accesible sin cambiar su contenido:
+{pego el texto}
+
+Devuelve cuatro versiones:
+1. Lectura fácil: frases cortas, sin subordinadas, con el mismo contenido.
+2. Guion de audio: texto para leer en voz alta en 90 segundos, con pausas marcadas.
+3. Glosario: los cinco términos más difíciles, definidos con un ejemplo de la vida diaria.
+4. Versión con apoyos visuales: qué tres imágenes o esquemas acompañarían cada apartado y qué deben mostrar.
+
+Reglas: no elimines conceptos, solo simplifica la forma; no uses metáforas que puedan confundir; marca con {COMPLETAR} cualquier dato que no esté en el texto.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Primaria: el cuento en audio para las familias</p><div class="bloque__cuerpo"><p>Situación: el equipo de 1º de un centro de Primaria envía cada semana un cuento corto para leer en familia. Un tercio de las familias lee poco en castellano y el material se queda sin usar.</p>
+<p>Solución: se sube el cuento en PDF a un cuaderno de fuentes y se generan tres cosas: un audio de cuatro minutos con la narración, un glosario de seis palabras con un dibujo cada una y una versión del cuento en lectura fácil. Se traduce el glosario, no el cuento, a dos idiomas del centro.</p>
+<p>Resultado: el material se escucha en casa y el glosario se comenta en clase. Lo que se revisa antes de enviar: que el audio pronuncie bien los nombres propios, que el glosario no simplifique de más y que la traducción la valide una persona que hable esa lengua. Ningún dato de alumnado sale del centro: el cuento es material público.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Podcast de repaso generado en el cuaderno de fuentes (Singapur, 2025)</p><div class="bloque__cuerpo"><p>Caso documentado: Ghazali bin Abdul Wahab, docente de Inglés en Canberra Secondary School (Singapur), sube discursos y artículos célebres a NotebookLM y genera un podcast entre dos voces sintéticas que discuten las estrategias retóricas de esos textos. En clase, el alumnado escucha conceptos complejos explicados en lenguaje conversacional antes de analizarlos. El propio docente describe la reacción del alumnado como sorpresa y mayor engagement. No hay datos públicos de mejora de resultados: es un caso de uso descrito por su protagonista, no un estudio.</p>
+<p>Lo que puedes copiar: (1) el podcast se genera desde textos que tú eliges, no desde el conocimiento del modelo; (2) sirve para introducir un tema, no para evaluarlo; (3) conviene escucharlo antes de reproducirlo en clase y anotar los errores de pronunciación. Lo que no debes copiar: dejarlo como única vía de acceso al contenido, porque el audio no sustituye a la lectura cuando el objetivo es leer.</p>
+<p>Más información: <a href="https://www.schoolbag.edu.sg/story/how-this-english-teacher-went-from-noob-to-ai-champ/">How this English teacher went from noob to AI champ</a> — Schoolbag, Ministerio de Educación de Singapur, 3 de noviembre de 2025.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Crea un audio de repaso y pruébalo</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige un tema de la próxima prueba y reúne las tres fuentes que usarías: apuntes, esquema y una página del libro.</li>
+<li>Genera el audio de repaso con el cuaderno de fuentes o con un guion propio leído por una voz sintética.</li>
+<li>Subtitula el audio o genera la transcripción.</li>
+<li>Pruébalo con un alumno o un compañero: ¿se entiende?, ¿sobra algo?, ¿falta un ejemplo?</li>
+<li>Anota tres correcciones antes de compartirlo con el grupo.</li>
+</ol>
+<p>Entregable: el audio, la transcripción y la lista de correcciones. Si no puedes producir la transcripción, no publiques el audio: sin texto no es accesible.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Clonar la voz de un docente o usar la imagen de un menor sin consentimiento</p><div class="bloque__cuerpo"><p>La tecnología permite clonar una voz con un minuto de audio y generar un avatar con una foto. Las dos cosas son posibles y las dos pueden ser ilegales si no hay consentimiento explícito y base jurídica. Regla práctica: no se clona la voz de nadie sin permiso escrito y revocable; no se genera la imagen de un alumno en ningún caso; y si un vídeo institucional usa avatares, debe indicarse en el propio vídeo que son sintéticos. El marco legal está en el módulo 2; la decisión ética no necesita abogado.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Voces sintéticas: tres reglas de uso</p><div class="bloque__cuerpo"><p>Primera: la voz sintética de un docente debe ser una elección informada del docente, no una imposición del centro, y debe poder retirarse. Segunda: cualquier audio o vídeo generado con IA que se publique debe identificarse como tal, sobre todo si va a familias. Tercera: los derechos de imagen y de voz de menores son de los menores y de sus tutores; no se ceden por conveniencia. Con estas tres reglas se evita la mayoría de los problemas.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La accesibilidad no es un extra: es el criterio de calidad</p><div class="bloque__cuerpo"><p>Un material que solo funciona en un formato y para un perfil no es un buen material: es un material que funciona para unos pocos. La IA abarata tanto la generación de versiones (audio, resumen, glosario, subtítulo) que ya no hay excusa para entregar una sola puerta de entrada. Y si solo puedes hacer una cosa, subtitula: es la que más alumnado incluye.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> activa los subtítulos en directo de PowerPoint o de Google Slides en tu próxima explicación con proyector. No necesitas subir nada ni instalar nada. Al terminar, pregunta a tres alumnos si les ha ayudado o les ha distraído.</p>
+<p><strong>Esta semana:</strong> añade al material de tu Artefacto 4 una segunda puerta de entrada con el prompt de adaptación accesible: glosario de cinco términos y guion de audio. Por ejemplo, si en 3º de Primaria tienes alumnado recién llegado sin castellano, traduce el glosario y deja el contenido en castellano, y pide a alguien que hable esa lengua que lo revise.</p>
+<p><strong>Para pensar:</strong> ¿Cuántos de tus materiales tienen hoy una sola puerta de entrada, y a quién deja fuera esa puerta? ¿Qué uso de voz o imagen sintética te parecería aceptable en tu centro y cuál no, y por qué?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://gemini.google/subscriptions/">Google AI: planes y precios</a> — resúmenes de audio de Gemini Notebook según plan; consultado el 28 de octubre de 2026.</li>
+<li><a href="https://elevenlabs.io/pricing">ElevenLabs: precios</a> — sistema de créditos y modelo Eleven v4.</li>
+<li><a href="https://www.heygen.com/pricing">HeyGen: precios</a> — planes Free, Creator, Pro y Business; consultado el 28 de octubre de 2026.</li>
+<li><a href="https://www.synthesia.io/pricing">Synthesia: precios</a> — avatares, doblaje y traducción.</li>
+<li><a href="https://www.schoolbag.edu.sg/story/how-this-english-teacher-went-from-noob-to-ai-champ/">How this English teacher went from noob to AI champ</a> — Schoolbag, 2025.</li>
+<li><a href="https://dl.acm.org/doi/pdf/10.1145/3794786.3830773">Towards Automated Accessibility Adaptation of Learning Materials with Compact Large Language Models</a> — ACM, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-4-6" data-leccion="leccion-4-6" data-numero="4.6"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 4.6</p><h2>Investigación, fuentes y verificación</h2><button type="button" class="check" data-progreso="modulo-04#leccion-4-6" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Estás cerrando la memoria del proyecto de innovación y pides tres referencias sobre feedback. Llegan impecables, con autor, año y revista. Una no existe. Preparar una programación, una memoria o una comunicación al claustro exige citar, y citar es justo lo que peor hace la IA cuando responde de memoria: inventa autores, títulos, años y páginas con una seguridad que impresiona. La diferencia entre un informe que puedes firmar y uno que te puede dejar en evidencia no es el modelo: es el protocolo de verificación que aplicas después.</p>
+<h3>Cuándo usar cada herramienta</h3>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Herramienta de ejemplo</th>
+<th>Modelo de coste comprobado (28-10-2026)</th>
+<th>Límite honesto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consultar documentos que ya tienes</td>
+<td>Gemini Notebook (antes NotebookLM)</td>
+<td>Gratuito con cuenta de Google; Google AI Pro multiplica cuadernos y resúmenes de audio</td>
+<td>Solo responde sobre lo que has subido</td>
+</tr>
+<tr>
+<td>Buscar en la web con citas</td>
+<td>Perplexity</td>
+<td>Plan gratuito limitado; Perplexity Pro para estudiantes a 10 $/mes</td>
+<td>Las fuentes hay que abrirlas igualmente</td>
+</tr>
+<tr>
+<td>Informe largo con muchas fuentes</td>
+<td>Deep Research de ChatGPT o Gemini</td>
+<td>Incluido en planes de pago</td>
+<td>Un informe extenso no es un informe verificado</td>
+</tr>
+<tr>
+<td>Literatura académica</td>
+<td>Elicit, Consensus, SciSpace</td>
+<td>Planes gratuitos limitados y de pago</td>
+<td>Cobertura desigual y dependiente de bases de pago</td>
+</tr>
+<tr>
+<td>Documentación oficial y normativa</td>
+<td>Asistente + documento pegado</td>
+<td>Coste del asistente que ya uses</td>
+<td>Si el documento no se adjunta, no existe</td>
+</tr>
+</tbody>
+</table>
+<p>La elección se simplifica con una regla: si la fuente está en tu ordenador, cuaderno de fuentes; si está en internet, buscador con citas; si no sabes qué buscar, investigación profunda; y si es un artículo científico, herramienta académica y lectura del original.</p>
+<h3>Cómo verificar una cita en 60 segundos</h3>
+<table>
+<thead>
+<tr>
+<th>Segundo</th>
+<th>Acción</th>
+<th>Qué descarta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-10</td>
+<td>Busca el título exacto entre comillas en un buscador</td>
+<td>Títulos inventados</td>
+</tr>
+<tr>
+<td>10-20</td>
+<td>Comprueba que el autor y el año coinciden en la fuente</td>
+<td>Atribuciones cruzadas</td>
+</tr>
+<tr>
+<td>20-35</td>
+<td>Abre el documento y busca la frase citada</td>
+<td>Citas fuera de contexto</td>
+</tr>
+<tr>
+<td>35-50</td>
+<td>Verifica que el dato que usas está en la página o apartado indicado</td>
+<td>Páginas y números desplazados</td>
+</tr>
+<tr>
+<td>50-60</td>
+<td>Anota URL, fecha de consulta y qué has comprobado</td>
+<td>Pérdida de trazabilidad</td>
+</tr>
+</tbody>
+</table>
+<p>Si en dos de los cinco pasos algo no encaja, la cita se descarta aunque el resto parezca correcto.</p>
+<h3>Señales de que una referencia es inventada</h3>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Ejemplo</th>
+<th>Comprobación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Título plausible pero sin DOI ni URL</td>
+<td>"Informe sobre IA educativa 2025" sin enlace</td>
+<td>Buscar el título exacto</td>
+</tr>
+<tr>
+<td>Autores genéricos</td>
+<td>"García et al." sin nombre completo</td>
+<td>Buscar el nombre real</td>
+</tr>
+<tr>
+<td>Revista que no existe o nombre casi igual a otra</td>
+<td>Revista con una palabra cambiada</td>
+<td>Comprobar el ISSN</td>
+</tr>
+<tr>
+<td>Cifra redonda sin contexto</td>
+<td>"el 87 % de los docentes" sin muestra ni año</td>
+<td>Pedir fuente primaria y año</td>
+</tr>
+<tr>
+<td>Enlace que lleva a una página general</td>
+<td>Link a la portada de una organización</td>
+<td>Comprobar que la página contiene el dato</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Preparas la justificación de un proyecto de lectura en Infantil. El asistente cita un informe oficial con enlace; haces clic, la página existe y el título coincide. La cita está verificada. ¿Verdadero o falso?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso: solo has superado los dos primeros pasos. Falta abrir el documento, buscar la frase o el dato que usas y comprobar que está en el apartado indicado. Es el fallo más difícil de ver: fuente real, dato que no aparece en ella o que dice otra cosa. Un enlace que funciona demuestra que el documento existe, no que diga lo que el modelo afirma.</p></details></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Verificador de citas con incertidumbre</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Te voy a dar una lista de referencias. Para cada una, haz lo siguiente sin inventar:
+1. Indica si reconoces la referencia con certeza, con duda o no la reconoces.
+2. Si la reconoces con certeza, escribe el dato que falta para completarla (DOI, URL, año).
+3. Si dudas, di exactamente qué habría que comprobar y en qué tipo de fuente.
+4. Si no la reconoces, escribe &quot;NO VERIFICABLE&quot; y no rellenes huecos con suposiciones.
+
+Lista:
+{pego las referencias}
+
+Formato: tabla con referencia | grado de certeza | qué comprobar | enlace sugerido solo si existe con seguridad.
+Recuerda: prefiero &quot;NO VERIFICABLE&quot; a una referencia inventada.</code></pre></div>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Búsqueda estructurada con fuentes y nivel de evidencia</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Necesito preparar un apartado sobre {tema} para {documento: programación, memoria, comunicación}.
+
+Busca y devuelve una tabla con:
+- Fuente (organismo o autor, título, año, URL).
+- Tipo: normativa, informe oficial, estudio revisado por pares, medio especializado, web comercial.
+- Nivel de evidencia: alta (normativa o revisión sistemática), media (informe oficial o estudio único), baja (opinión o web comercial).
+- Dato concreto que aporta y dónde aparece.
+- Si el dato contradice otra fuente, indícalo.
+
+Reglas: no incluyas una fuente sin URL que puedas abrir; no rellenes con blogs sin autoría; si no encuentras evidencia para una afirmación, escribe &quot;sin evidencia localizada&quot;. Al final, resume en cinco líneas qué se puede afirmar con seguridad y qué queda abierto.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">La misma pregunta, dos herramientas, dos respuestas</p><div class="bloque__cuerpo"><p>Pregunta: "¿Qué dice la normativa valenciana sobre el uso de la IA en la evaluación en Primaria?"</p>
+<p>Búsqueda A, en un buscador con citas: devuelve tres enlaces, uno del DOGV, otro de una noticia de prensa y otro de un blog de un centro. La respuesta mezcla lo que dice la norma con lo que opina el blog.</p>
+<p>Búsqueda B, en un cuaderno con el decreto y las instrucciones de la Conselleria subidas: devuelve dos referencias internas al documento, con el artículo citado, y una frase final: "no consta referencia explícita a IA en los artículos consultados".</p>
+<p>Auditoría: se abren las fuentes de A y el blog no cita la norma; se comprueba el artículo del DOGV citado en B y coincide. Conclusión: la norma no regula la IA en la evaluación de forma explícita en los artículos que se han consultado; lo que hay son instrucciones y guías. Escribirlo así —con el alcance de lo consultado— es lo que convierte una respuesta en un dato utilizable.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Verifica cinco citas en quince minutos</p><div class="bloque__cuerpo"><p>Duración: 15 minutos.</p>
+<ol>
+<li>Pide al asistente que use cinco citas para justificar una afirmación de tu materia (por ejemplo, sobre feedback o sobre carga cognitiva).</li>
+<li>Verifica las cinco con los cinco pasos de la tabla anterior.</li>
+<li>Marca cada una como verificada, dudosa o inventada, y anota la comprobación hecha.</li>
+<li>Escribe la frase que usarías en un documento con solo las citas verificadas y el alcance de lo comprobado.</li>
+</ol>
+<p>Entregable: tabla de cinco filas con el resultado de la verificación y la frase final. Si el asistente inventó una, esa tabla es la prueba de por qué este protocolo no es opcional.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Copiar la bibliografía generada sin abrir los enlaces</p><div class="bloque__cuerpo"><p>El error más frecuente y el más caro: pegar una bibliografía de doce referencias en una programación y entregarla. En una revisión, tres no existen, dos están mal atribuidas y una lleva a una página que no contiene el dato. La solución no es dejar de usar IA: es tratar cada referencia generada como una hipótesis que hay que abrir. Una bibliografía sin abrir es una bibliografía sin verificar, y una bibliografía sin verificar es una afirmación falsa con formato académico.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Deep Research no es una fuente: es un índice con redacción</p><div class="bloque__cuerpo"><p>Los informes de investigación profunda son útiles para orientarte: ordenan, resumen y proponen fuentes. Pero no son evidencia por sí mismos, y su longitud da una falsa sensación de rigor. Úsalos como harías con el informe de un becario brillante: lees la estructura, compruebas las fuentes que cita y no firmas nada sin abrir las tres o cuatro que sostienen la conclusión. Si un informe de veinte páginas no tiene enlaces que puedas abrir, no es un informe: es un texto.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">En investigación, la IA propone y la fuente decide</p><div class="bloque__cuerpo"><p>Ninguna herramienta te ahorra el paso de abrir el documento. Lo que sí hacen es reducir el tiempo de búsqueda y de redacción. El criterio profesional se mide en una sola cosa: cuántas de las referencias que citas has abierto realmente. Esa cifra debería ser del cien por cien.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre tu programación o la última memoria que entregaste y elige una sola referencia. Pásale el protocolo de 60 segundos y anota URL, fecha de consulta y qué has comprobado. Si no la encuentras, ya sabes qué revisar antes de la próxima entrega.</p>
+<p><strong>Esta semana:</strong> monta un cuaderno de fuentes solo con la normativa de tu etapa: el decreto de currículo y las instrucciones de inicio de curso de la Conselleria. Hazle la pregunta que más se repite en tu departamento, por ejemplo qué criterios de evaluación se vinculan a una competencia específica de Filosofía en 1º de Bachillerato, y comprueba en el documento original el artículo que cita.</p>
+<p><strong>Para pensar:</strong> ¿Cuántas de las referencias de tu programación has abierto de verdad? ¿Qué afirmación repites en reuniones de claustro sin saber de qué fuente sale, y qué anotarías en tu portafolio sobre ello?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.perplexity.ai/students">Perplexity Pro para estudiantes</a> — 10 $/mes; consultado el 28 de octubre de 2026.</li>
+<li><a href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you">Perplexity: qué plan de suscripción elegir</a> — ayuda oficial.</li>
+<li><a href="https://www.muycomputer.com/2026/07/17/google-rebautiza-notebooklm-como-gemini-notebook/">Google rebautiza NotebookLM como Gemini Notebook</a> — 17 de julio de 2026.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guide for generative AI in education and research</a> — UNESCO; transparencia y validación.</li>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">GUÍA sobre el uso de la IA en educación</a> — Ministerio de Educación, FP y Deportes.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/prompting">Prompting | OpenAI API</a> — instrucciones y formatos de salida verificables.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-7"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li>Menos herramientas y más criterio: ocho criterios aplicados a cada producto evitan la mayoría de las suscripciones inútiles. Si una herramienta falla en privacidad o exportación, no hay demo que la salve.</li>
+<li>El stack mínimo tiene cinco piezas: asistente general, cuaderno de fuentes, creador de materiales, evaluación y accesibilidad. Añadir una sexta exige demostrar que las cinco anteriores no llegan.</li>
+<li>Los precios tienen fecha. En este módulo están comprobados el 28 de octubre de 2026 y en la moneda de cada proveedor; los que cambian a menudo se citan como "consultar precio vigente".</li>
+<li>La suite no es un chatbot: es infraestructura. Activar Copilot o Gemini sobre los datos del centro exige revisar antes los permisos heredados, porque la IA los hace visibles.</li>
+<li>En el ecosistema valenciano, Aules e ITACA son la capa obligatoria del centro público; Alexia y Additio cubren la gestión en otros contextos. Todo lo demás es opcional.</li>
+<li>La accesibilidad es el criterio de calidad: audio, subtítulos, glosario y lectura fácil no son un extra para unos pocos, son la puerta de entrada de muchos.</li>
+<li>En investigación, ninguna cita se usa sin abrirla. La IA propone; la fuente decide; y el docente firma.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo mi matriz de decisión con los ocho criterios aplicados a las herramientas que uso.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He calculado el coste mensual real de mi stack y he identificado al menos una herramienta que puedo dejar de pagar.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He comprobado qué carpetas y documentos puede leer mi suite antes de activar cualquier copiloto.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo una plantilla de ficha de sesión con tres niveles y la he probado con una sesión real.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He auditado una herramienta de evaluación con cinco producciones de prueba.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He generado un audio o un vídeo de repaso con subtítulos y lo he probado con alguien antes de publicarlo.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He verificado al menos cinco citas generadas por IA con el protocolo de 60 segundos.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He escrito mi lista de herramientas descartadas y el criterio que usé para descartarlas.</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Hasta aquí, tú usas la IA: la abres, le pides, la corriges. Cada paso pasa por tus manos antes de llegar al aula. Ahora imagina que le das permiso para leer tu correo, abrir las carpetas del departamento y enviar recordatorios a las familias sin preguntarte cada vez. ¿Hasta dónde le dejarías llegar, y cómo sabrías qué ha hecho mientras dabas clase? El módulo 5 cambia el sujeto de la frase. Un agente no espera tu prompt: recibe un objetivo, planifica, usa herramientas y ejecuta pasos con permisos que tú le concedes. Eso multiplica lo que puedes automatizar y también lo que puedes romper. Llegamos con la ventaja de tener criterios de selección, flujos documentados y un protocolo de verificación: las tres cosas que hacen que un agente sea una herramienta de trabajo y no una caja negra con acceso a tus datos.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-8"><h2>Reto de transferencia</h2><p>Conviertes el catálogo en un flujo real: creas un material para tu clase de la semana siguiente y lo usas. Es la pieza de "materiales" de tu ecosistema de aula.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 4 · Material de aula en tres niveles, usado de verdad</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> un material real (ficha, actividad, repaso) en 3 niveles de dificultad (DUA) + una reflexión de tiempo y calidad.</p>
+<p><strong>Cómo se hace:</strong> 1) Elige el material que necesitas para la semana que viene. 2) Créalo con el flujo de la lección 4.3 (esquema → texto → diseño → adaptación → exportación). 3) Genera las 3 variantes de dificultad. 4) Revisa datos, sesgos, licencias y nivel (lección 4.3). 5) Úsalo con tu grupo.</p>
+<p><strong>Pruébalo en tu aula:</strong> sí, esta semana. Registra cuánto tardaste y qué tuviste que corregir a mano.</p>
+<p><strong>Criterio de logro:</strong> material usado con alumnado real; la reflexión incluye tiempo neto (ahorrado o no) y qué corrigió tras usarlo.</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué variante de dificultad resultó más útil y cuál sobraba? ¿cuánto tiempo neto ahorraste (o no)? ¿qué herramienta del stack sobró en este flujo?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-9"><h2>Evaluación del módulo</h2><aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Precios con fecha, licencias y datos</p><div class="bloque__cuerpo"><p>Todos los precios y planes citados en el módulo están comprobados en las webs oficiales el 28 de octubre de 2026, en la moneda que publica cada proveedor, y cambian sin aviso: antes de contratar, vuelve a la página de precios y guarda la fecha de comprobación. Dos reglas más para los entregables: no publiques materiales con datos de alumnado y revisa la licencia de cada imagen, voz o vídeo generado antes de incluirlo en una ficha del centro. La mención de una herramienta no es una recomendación de compra ni implica que el centro haya aprobado su uso.</p></div></aside>
+<p>La evaluación es práctica y se demuestra con artefactos: la matriz de decisiones, el coste calculado del stack, la revisión de permisos, una ficha con tres niveles, la auditoría de una herramienta de evaluación, un audio accesible y una tabla de citas verificadas. Cada lección tiene su entregable y todos se guardan en la carpeta del curso. El quiz comprueba decisiones profesionales: qué criterio descarta una herramienta, qué límite tiene un plan gratuito, qué revisar antes de activar una suite y cómo se verifica una cita.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m04" data-total="10"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-03.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Prompting y diseño de interacciones didácticas</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-05.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">IA agéntica: de asistente a colega digital</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

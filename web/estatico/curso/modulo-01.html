@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Fundamentos: la IA que ha llegado al aula · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Qué hace un modelo de lenguaje, qué diferencia hay entre generativa, copiloto y agente, qué límites tiene y cómo elegir modelo con criterio.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 1</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 1 · Básico · 4 h</p><h1>Fundamentos: la IA que ha llegado al aula</h1><p class="cabecera-pagina__desc">Qué hace un modelo de lenguaje, qué diferencia hay entre generativa, copiloto y agente, qué límites tiene y cómo elegir modelo con criterio.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Explicar a un compañero, sin fórmulas, qué hace y qué no hace un modelo de lenguaje.</li><li>Distinguir IA generativa, copiloto y agente por su nivel de autonomía y de riesgo.</li><li>Identificar los siete límites que producen errores en el aula y aplicar una contramedida a cada uno.</li><li>Elegir modelo y herramienta con criterios de privacidad, coste, idioma e integración.</li></ul><div class="cabecera-pagina__meta"><span class="chip">5 lecciones</span><span class="chip">9001 palabras</span><span class="chip">Test de 8 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-1-1" data-toc="leccion-1-1"><span class="toc__num">1.1</span>De ELIZA a los modelos que razonan: 70 años en 10 minutos</a></li><li><a href="#leccion-1-2" data-toc="leccion-1-2"><span class="toc__num">1.2</span>Cómo funciona un LLM sin fórmulas</a></li><li><a href="#leccion-1-3" data-toc="leccion-1-3"><span class="toc__num">1.3</span>Generativa, copiloto, agente: el mapa completo</a></li><li><a href="#leccion-1-4" data-toc="leccion-1-4"><span class="toc__num">1.4</span>Los siete límites que el marketing no cuenta</a></li><li><a href="#leccion-1-5" data-toc="leccion-1-5"><span class="toc__num">1.5</span>El ecosistema 2026 y cómo elegir modelo</a></li><li><a href="#sec-cierre-del-modulo-6" data-toc="sec-cierre-del-modulo-6"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-7" data-toc="sec-reto-de-transferencia-7"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-8" data-toc="sec-evaluacion-del-modulo-8"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-01"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 5 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Imagina una reunión de ciclo en la que alguien propone usar ChatGPT para redactar los informes de evaluación. La idea gusta: son cuarenta informes y quedan tres días. Nadie pregunta qué es un modelo de lenguaje ni con qué datos se entrenó. Tampoco qué ocurre con los nombres del alumnado. La herramienta entra por la puerta de la comodidad y el debate llega después. Ese orden es el error que este módulo quiere evitarte. Antes de decidir qué herramienta usar, necesitas un mapa mental que te permita prever su comportamiento y sus fallos.</p>
+<p>Este módulo no enseña a programar ni a entrenar modelos. Enseña a usar la cabeza de un profesional que no puede permitirse confundir una demostración brillante con una herramienta fiable. En cuatro horas vas a entender cómo se genera el texto que lees, por qué el modelo inventa citas con seguridad y por qué dos personas con el mismo prompt obtienen resultados distintos. También vas a conocer el ecosistema real de 2026 y los criterios que separan una elección defendible de una compra impulsiva.</p>
+<p>Antes de empezar, una distinción que sostiene todo el curso: rendimiento inmediato no es aprendizaje duradero. La herramienta puede mejorar lo que el alumnado entrega hoy y no dejar nada mañana. En la lección 1.4 verás las dos cifras que mejor lo explican y que usarás para frenar cualquier promesa exagerada en tu centro.</p>
+<p>La lógica del recorrido es de dentro hacia fuera. Primero la historia mínima, para saber qué es nuevo y qué llevamos intentando desde 1950. Después el mecanismo, para entender los fallos como consecuencias del diseño y no como caprichos. Luego la taxonomía, porque no es lo mismo un chatbot que un copiloto que un agente que actúa sobre el correo del centro. Finalmente, los límites y el ecosistema, que son las dos piezas que te permiten elegir con criterio y dejarlo por escrito.</p>
+<table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Pregunta que responde</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1 De ELIZA a los modelos que razonan</td>
+<td>¿Qué cambió de verdad entre 1950 y 2026?</td>
+<td>Línea de tiempo comentada</td>
+</tr>
+<tr>
+<td>1.2 Cómo funciona un LLM sin fórmulas</td>
+<td>¿Por qué acierta, por qué inventa y por qué olvida?</td>
+<td>Explicación para un compañero</td>
+</tr>
+<tr>
+<td>1.3 Generativa, copiloto, agente</td>
+<td>¿Cuánta autonomía le estoy dando y a cambio de qué?</td>
+<td>Clasificación de tres tareas</td>
+</tr>
+<tr>
+<td>1.4 Los siete límites que el marketing no cuenta</td>
+<td>¿Qué señal de alarma tiene cada límite?</td>
+<td>Tabla límite-contramedida</td>
+</tr>
+<tr>
+<td>1.5 El ecosistema 2026 y cómo elegir modelo</td>
+<td>¿Qué modelo y con qué criterios, para mi contexto?</td>
+<td>Decisión escrita con 2+1 modelos</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">No es magia, es ingeniería de escala</p><div class="bloque__cuerpo"><p>El modelo no consulta una enciclopedia ni «sabe» cosas: calcula la continuación más probable de un texto a partir de patrones aprendidos. Esa idea, con todas sus consecuencias, explica mejor el comportamiento de estas herramientas que cualquier eslogan comercial.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>Fundamentos y aplicaciones de la IA</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a>, en el paso de <strong>Adquirir</strong> a <strong>Profundizar</strong>. Aquí significa que pasas de haber oído hablar de la IA a poder explicar qué hace por dentro y prever cuándo va a fallar antes de usarla con alumnado.</p></div></aside>
+<p>No necesitas suscripciones para seguir el curso, aunque algunas prácticas sí piden una cuenta gratuita. Tampoco necesitas formación matemática. Necesitas dos hábitos que ya usas en el aula: comprobar y desconfiar de la primera respuesta. Al final del módulo tendrás una descripción de dos modelos generales y uno local o privado, una tabla de límites con contramedidas y una frase escrita con la que puedas defender tu elección ante el equipo directivo. En el <a href="glosario.html">Glosario</a> tienes los términos clave y en la <a href="biblioteca-prompts.html">Biblioteca de prompts</a> los prompts de las prácticas. Ese será tu punto de partida para los módulos siguientes: prompting, herramientas, agentes y evaluación.</p></section>
+<section class="leccion" id="leccion-1-1" data-leccion="leccion-1-1" data-numero="1.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 1.1</p><h2>De ELIZA a los modelos que razonan: 70 años en 10 minutos</h2><button type="button" class="check" data-progreso="modulo-01#leccion-1-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Cada trimestre llega al centro un correo o una charla con la frase «la IA ya razona». ¿Es cierto, o es lo de siempre con fecha nueva? Sin perspectiva histórica, es fácil comprar cada novedad como si fuera la primera. La historia corta te da una ventaja práctica: distingues lo que ha cambiado de verdad de lo que es mercadotecnia.</p>
+<h3>Cuatro saltos, no una línea recta</h3>
+<p>La historia de la inteligencia artificial se cuenta mejor como cuatro saltos que como una sucesión de productos.</p>
+<p>El primer salto son las <strong>reglas</strong>. En 1950, Alan Turing propuso una prueba para decidir si una máquina «piensa»: una conversación a ciegas. En 1966, Joseph Weizenbaum escribió ELIZA, un programa que imitaba a un psicoterapeuta reordenando las frases del usuario. No comprendía nada. Bastaba con que devolviera una pregunta bien formada para que la gente le contara cosas íntimas. Ese patrón, el de la apariencia conversacional, sigue vivo en los productos de 2026, aunque el motor sea otro.</p>
+<p>El segundo salto es el <strong>aprendizaje automático</strong>. En lugar de programar reglas, se muestran ejemplos y el sistema ajusta parámetros. Deep Blue venció a Kaspárov en 1997 con una mezcla de búsqueda masiva y evaluación aprendida; Watson ganó en Jeopardy! en 2011; Siri llevó la voz a los móviles ese mismo año. Eran sistemas capaces, pero estrechos: cada uno hacía una cosa y no se adaptaba a otra.</p>
+<p>El tercer salto es el <strong>transformer</strong> (en español, «transformador»): un diseño de red que lee todo el texto a la vez. En 2017, el artículo «Attention is All You Need» lo presentó. El transformer procesaba el texto en paralelo y aprendía qué partes de una frase importan para predecir la siguiente. Es como un lector que subraya las palabras clave antes de responder. Eso permitió entrenar con cantidades enormes de texto y ampliar el modelo sin que se desmoronara. GPT-3 (2020) mostró que, con escala suficiente, el sistema podía hacer tareas para las que no se le había entrenado de forma específica.</p>
+<p>El cuarto salto es la <strong>conversación y el razonamiento</strong>. ChatGPT llegó el 30 de noviembre de 2022 con una interfaz de chat que cualquiera entendía sin manual. En 2023, GPT-4 subió la calidad; en 2024, los modelos se volvieron multimodales (imagen, audio, vídeo) y empezaron a «pensar» más tiempo antes de responder. En 2025-2026 llegaron los agentes: sistemas que no solo responden, sino que ejecutan pasos con herramientas.</p>
+<table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Hito</th>
+<th>Qué aportó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1950</td>
+<td>Test de Turing</td>
+<td>La pregunta por la conversación como medida</td>
+</tr>
+<tr>
+<td>1966</td>
+<td>ELIZA</td>
+<td>La ilusión conversacional sin comprensión</td>
+</tr>
+<tr>
+<td>1997</td>
+<td>Deep Blue</td>
+<td>Búsqueda masiva y conocimiento experto</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>Watson y Siri</td>
+<td>Preguntas en lenguaje natural y voz</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Transformer</td>
+<td>Entrenamiento a gran escala</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>GPT-3</td>
+<td>Capacidad general con un solo modelo</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>ChatGPT</td>
+<td>La interfaz que lo cambió todo</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>GPT-4</td>
+<td>Salto de calidad y uso de imágenes</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Multimodalidad y razonamiento</td>
+<td>Varios formatos y más cómputo por respuesta</td>
+</tr>
+<tr>
+<td>2025-2026</td>
+<td>Agentes</td>
+<td>Ejecutar acciones, no solo responder</td>
+</tr>
+</tbody>
+</table>
+<h3>Qué cambió de 2022 a 2026 y qué no</h3>
+<p>Cambió la interfaz: ya no hay que escribir comandos ni consultas técnicas. Cambió la distribución: ChatGPT pasó de cero a una escala que no tenía precedente. Cambió el techo de calidad en redacción, resumen, traducción y programación.</p>
+<p>No cambió la naturaleza del error. El modelo sigue generando la respuesta más probable, no la más verdadera. Tampoco cambió la fecha de caducidad del conocimiento: el modelo terminó de entrenarse en un momento dado y todo lo posterior lo ignora salvo que busque en la web. Y no cambió la dificultad de evaluar: una respuesta que suena bien sigue siendo indistinguible de una respuesta correcta para quien no comprueba.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Un compañero de Ciencias Naturales dice: «Uso el modelo más nuevo, de 2026. Seguro que conoce la última modificación del calendario escolar que publicó Conselleria la semana pasada».</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso, salvo que el modelo busque en la web y tú compruebes la fuente. Un modelo nuevo no está al día: su conocimiento se congeló al terminar el entrenamiento. Es lo que no cambió entre 2022 y 2026. Para normativa reciente, ve a la fuente oficial.</p></details></div></aside>
+
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Cien millones de usuarios en dos meses</p><div class="bloque__cuerpo"><p>ChatGPT alcanzó unos 100 millones de usuarios activos mensuales en enero de 2023, dos meses después de su lanzamiento, según el análisis de UBS citado por Reuters (2023). Ninguna aplicación de consumo había crecido tan rápido hasta entonces. Ese dato explica por qué el debate llegó a los claustros antes que la formación.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">¿Qué es un «modelo de razonamiento»?</p><div class="bloque__cuerpo"><p>No es un modelo que tenga conciencia ni que «piense» como una persona. Es un modelo que, antes de dar la respuesta final, genera pasos intermedios y consume más cómputo en el momento de responder. Suele mejorar en matemáticas, lógica y código, a cambio de más tiempo, más coste y una explicación que puede ser plausible sin ser la que realmente usó el modelo.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">La misma pregunta en tres épocas</p><div class="bloque__cuerpo"><p>En un aula de 4.º de ESO, el profesor de Historia pregunta: «¿Por qué empezó la Revolución Industrial en Gran Bretaña?». En 1966, ELIZA habría devuelto una pregunta vacía. Un buscador de 2011 habría dado diez enlaces para leer. Un modelo de 2026 da una respuesta estructurada en dos segundos: carbón, capital, imperio, cercados, innovación técnica. El valor de la clase no está en la respuesta: está en pedir al alumnado que marque qué afirmaciones pueden verificar y con qué fuente. La comparación enseña más que la respuesta.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir una demostración con la capacidad real</p><div class="bloque__cuerpo"><p>El error frecuente es juzgar el modelo por la anécdota espectacular que circula en redes o por una prueba de cinco minutos. Esa muestra está seleccionada precisamente porque salió bien. Para saber si sirve, no uses una tarea: usa diez tareas reales de tu semana, con tus documentos y tu nivel de exigencia, y cuenta cuántas te ahorran tiempo después de revisar.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Tu línea de tiempo comentada</p><div class="bloque__cuerpo"><p>Duración: 20 minutos. Entregable: un documento de una página.
+1. Elige tres hitos de la tabla (por ejemplo, ELIZA, ChatGPT y agentes).
+2. Para cada uno, escribe una tarea docente que ese hito hacía posible y otra que seguía sin resolver.
+3. Cierra con una frase: «La novedad de 2026 para mi trabajo es <strong><em>_</em>_, y no me resuelve </strong>____».
+4. Guarda el documento: lo reutilizarás en el checklist de implantación del cierre.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> pregunta a tu asistente de IA «¿hasta qué fecha llega tu conocimiento?» y después pídele una noticia educativa de este mes. Anota si avisa de su límite o si inventa.</p>
+<p><strong>Esta semana:</strong> relee tu problema de aula del módulo 0. Escribe qué hito de la tabla lo hace abordable hoy y qué parte no resolvería ninguna IA. Por ejemplo, en Primaria: la IA redacta tres versiones de una ficha de Conocimiento del Medio, pero no sabe quién de tu grupo necesita cada una.</p>
+<p><strong>Para pensar:</strong> ¿qué novedad tecnológica adoptaste en el pasado por entusiasmo y luego abandonaste? ¿Qué anotarías en tu portafolio para no repetirlo con la IA?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://academic.oup.com/mind/article/LIX/236/433/986238">Computing Machinery and Intelligence (Turing, 1950)</a> — Mind, 1950.</li>
+<li><a href="https://dl.acm.org/doi/10.1145/365153.365168">ELIZA, un programa de conversación (Weizenbaum, 1966)</a> — Communications of the ACM, 1966.</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Attention is All You Need (Vaswani et al., 2017)</a> — arXiv, 2017.</li>
+<li><a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners (GPT-3, 2020)</a> — arXiv, 2020.</li>
+<li><a href="https://openai.com/index/chatgpt/">Introducing ChatGPT</a> — OpenAI, 30 de noviembre de 2022.</li>
+<li><a href="https://www.reuters.com/technology/chatgpt-sets-record-fastest-growing-user-base-analyst-note-2023-02-01/">ChatGPT sets record for fastest-growing user base</a> — Reuters, 1 de febrero de 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-1-2" data-leccion="leccion-1-2" data-numero="1.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 1.2</p><h2>Cómo funciona un LLM sin fórmulas</h2><button type="button" class="check" data-progreso="modulo-01#leccion-1-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Ayer el asistente te hizo una rúbrica impecable; hoy, con la misma petición, te devuelve otra distinta y una cita que no existe. ¿Te ha pasado? Sabes que un coche frena por un sistema hidráulico aunque no sepas calcular la presión. Con los modelos de lenguaje pasa lo mismo: no necesitas matemáticas, pero sí una idea del mecanismo. Con ella, prevés cuándo el modelo va a inventar, cuándo va a olvidar y cuándo conviene darle tú el material.</p>
+<h3>La predicción del siguiente token</h3>
+<p>Un modelo de lenguaje grande (LLM, por sus siglas en inglés) hace una sola cosa: dado un texto, calcula qué unidad de texto es más probable que venga después. Esa unidad se llama <strong>token</strong> y no coincide con la palabra. En castellano, una palabra corriente puede ocupar uno o dos tokens; una palabra larga o un número pueden ocupar varios. El modelo no ve letras: ve números que representan fragmentos.</p>
+<p>Cuando le pides «escribe un correo a una familia», el modelo lo genera token a token. En cada paso mira lo que lleva escrito y calcula la siguiente pieza. No tiene un plan guardado ni consulta una base de datos de correos. Por eso puede empezar bien y torcerse a mitad: cada decisión se toma con la información de ese momento.</p>
+<p>La analogía útil es la del corrector predictivo del móvil, pero con mucha más lectura y capacidad de imitar estilos: acierta el registro y el formato, no solo la palabra frecuente.</p>
+<h3>Entrenamiento e inferencia: dos momentos distintos</h3>
+<p>El <strong>entrenamiento</strong> ocurre antes de que tú uses el modelo. Se le muestran cantidades enormes de texto y se ajustan sus parámetros para que acierte la siguiente pieza. Después se le enseña, con ejemplos y correcciones humanas, a responder de forma útil y a seguir instrucciones. Ese proceso puede durar meses y cuesta mucho dinero.</p>
+<p>La <strong>inferencia</strong> es cada respuesta que tú recibes. Los parámetros ya no cambian. El modelo no aprende de tu conversación ni recuerda a tu alumnado entre sesiones, salvo que el producto guarde un historial y lo vuelva a introducir. Esa distinción desmonta la frase «la IA aprende de ti»: en el uso normal, solo predice.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Durante una semana corriges al asistente cada vez que pone «exámen» con tilde en tus fichas de Lengua de 1.º de ESO. El lunes siguiente abres un chat nuevo con el mismo producto. ¿Habrá aprendido la corrección?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Lo más probable es que no. Tus correcciones ocurren en la inferencia, y en la inferencia los parámetros no cambian. Solo «recordará» si el producto guarda una memoria o un historial y lo reintroduce. Si quieres que no repita el error, incluye la regla en cada petición o en las instrucciones fijas del asistente.</p></details></div></aside>
+<h3>Ventana de contexto: por qué olvida</h3>
+<p>La <strong>ventana de contexto</strong> es la cantidad de tokens que el modelo ve a la vez: tu instrucción, los documentos, la conversación previa y su respuesta. Si no cabe, algo se queda fuera. Y si cabe, no todo pesa igual: los modelos manejan mejor el principio y el final que el medio («perdido en el medio»). Consecuencia práctica: no pegues un decreto entero y pidas «lo importante»; trocea, numera secciones y pide que cite el artículo. Si el chat se alarga, abre uno nuevo con un resumen.</p>
+<h3>Temperatura: por qué dos respuestas no son iguales</h3>
+<p>La <strong>temperatura</strong> controla cuánto azar introduce el modelo al elegir cada pieza. Con temperatura baja tiende a la opción más probable; con temperatura alta explora alternativas y produce respuestas más variadas, también más erráticas. Muchos productos la cambian según la tarea y no te dejan tocarla. Eso explica que la misma pregunta dé respuestas distintas: el muestreo es probabilístico, no es un cambio de humor.</p>
+<h3>RAG y ajuste fino: dos formas de darle material</h3>
+<p>El <strong>ajuste fino</strong> (fine-tuning) consiste en seguir entrenando el modelo con ejemplos para especializarlo. Es caro y rara vez lo necesita un docente.</p>
+<p>El <strong>RAG</strong> (generación aumentada por recuperación) es más sencillo: antes de responder, el sistema busca fragmentos en los documentos que le has dado y los mete en la ventana de contexto. Es lo que ocurre cuando subes un PDF a un cuaderno o a un asistente. Analogía: el ajuste fino es estudiar una asignatura entera; el RAG es consultar los apuntes antes de contestar. El RAG reduce los errores, pero no los elimina: si el fragmento recuperado es irrelevante o el modelo lo interpreta mal, la respuesta sigue siendo mala.</p>
+<h3>Lo que dice el marketing y lo que ocurre dentro</h3>
+<table>
+<thead>
+<tr>
+<th>Frase comercial</th>
+<th>Lo que ocurre de verdad</th>
+<th>Consecuencia para ti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Entiende el texto»</td>
+<td>Predice tokens según patrones</td>
+<td>No supone intención ni comprensión</td>
+</tr>
+<tr>
+<td>«Aprende de tus conversaciones»</td>
+<td>Solo si el producto guarda historial o entrena con tus datos</td>
+<td>Revisa la configuración de privacidad</td>
+</tr>
+<tr>
+<td>«Tiene memoria de un millón de tokens»</td>
+<td>Ventana de contexto amplia, no memoria permanente</td>
+<td>La información se pierde al cerrar o al exceder el límite</td>
+</tr>
+<tr>
+<td>«Busca en internet en tiempo real»</td>
+<td>Solo si la herramienta de búsqueda está activada</td>
+<td>Verifica que las citas existan</td>
+</tr>
+<tr>
+<td>«Es objetivo y neutral»</td>
+<td>Reproduce sesgos y huecos del corpus</td>
+<td>Revisa ejemplos, nombres y colectivos</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Por qué inventa citas con tanta seguridad</p><div class="bloque__cuerpo"><p>Una cita inventada es un caso extremo de predicción: el formato «Autor (año), Revista, DOI» es tan predecible que el modelo lo completa aunque los datos no existan. Tu contramedida es abrir la URL o buscar el título exacto antes de citar.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Adaptar un texto de Ciencias en Primaria</p><div class="bloque__cuerpo"><p>En 5.º de Primaria vas a adaptar un texto sobre el ciclo del agua para tres niveles de lectura. Si pides «adáptalo», el modelo improvisa porque no conoce el texto. Si pegas el texto y añades: «Mantén todas las ideas; frases de 12 palabras máximo; no añadas datos que no estén en el original; devuelve una tabla con el texto por nivel», la respuesta se ajusta. La diferencia no es suerte: es contexto.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Creer que el modelo ha leído un enlace o un archivo que no le has dado</p><div class="bloque__cuerpo"><p>El modelo no abre enlaces por su cuenta salvo que el producto tenga navegación activada y la use. Si pegas una URL y pides «resume esto», puede responder con una invención plausible. Error frecuente en claustros: encargar una adaptación «del documento del centro» sin adjuntarlo. La contramedida es siempre la misma: adjuntar, pegar o subir el archivo, y pedir que cite el fragmento usado.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">El experimento de las tres versiones</p><div class="bloque__cuerpo"><p>Duración: 25 minutos. Entregable: una tabla de tres filas.
+1. Elige una pregunta real de tu materia (por ejemplo, «explica para 2.º de ESO qué es la fotosíntesis en cinco líneas»).
+2. Lánzala de tres formas: (a) sin nada más; (b) con un fragmento de tu libro pegado; (c) con el fragmento y la instrucción «usa solo este texto y cita la frase».
+3. Anota diferencias en exactitud, longitud, tono y citas inventadas.
+4. Cierra con una regla personal: «A partir de hoy, cuando pida <strong><em>_</em>_, adjuntaré siempre </strong>____».</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Auditoría de una respuesta</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como revisor escéptico de una respuesta generada por IA. Te voy a pegar una respuesta y quiero que la audites antes de que la use en clase. Para cada afirmación factual, indica: (1) si es verificable con el material adjunto, (2) qué fuente concreta la sostendría, (3) si hay algún dato numérico o fecha que no aparezca en el material. Señala expresamente cualquier cita bibliográfica que no puedas comprobar. Devuelve una tabla con columnas: afirmación, estado (verificada / no verificada / dudosa), acción recomendada. No completes huecos con conocimiento propio: si no hay evidencia en el material, escribe «sin dato».</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre un chat y pide «dame tres fuentes con URL sobre el aprendizaje cooperativo en Infantil». Abre cada enlace y anota cuántos existen y dicen lo que el modelo afirma.</p>
+<p><strong>Esta semana:</strong> prepara el material de tu problema de aula del módulo 0 adjuntando siempre tu documento (programación, libro, rúbrica) y la orden «usa solo este texto y cita la frase». Compara el resultado con una petición sin adjunto.</p>
+<p><strong>Para pensar:</strong> ¿qué frase comercial de la tabla te habías creído hasta hoy? ¿Qué regla personal sobre adjuntar material escribirías en tu portafolio?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts (Liu et al., 2023)</a> — arXiv; publicado en TACL, 2024.</li>
+<li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)</a> — arXiv, 2020.</li>
+<li><a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">What are tokens and how to count them</a> — OpenAI Help Center.</li>
+<li><a href="https://arxiv.org/abs/2405.20362">Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (Magesh et al., 2024)</a> — Stanford, 2024.</li>
+</ul></section>
+<section class="leccion" id="leccion-1-3" data-leccion="leccion-1-3" data-numero="1.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 1.3</p><h2>Generativa, copiloto, agente: el mapa completo</h2><button type="button" class="check" data-progreso="modulo-01#leccion-1-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En los claustros se usa la palabra «IA» para tres cosas muy distintas. Un chatbot que redacta, una herramienta que completa tu correo y un sistema que entra en la plataforma y cambia notas. Las tres pueden ahorrarte tiempo; solo la tercera puede hacer algo irreversible sin que estés delante. Si no distingues el nivel de autonomía, no puedes decidir el nivel de supervisión.</p>
+<h3>Seis niveles de autonomía</h3>
+<p>La forma más útil de ordenar el mapa es preguntar cuánto hace el sistema sin ti.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Nombre</th>
+<th>Qué hace</th>
+<th>Ejemplo docente</th>
+<th>Tu papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Sin IA</td>
+<td>La tarea se hace a mano</td>
+<td>Corregir un examen</td>
+<td>Ejecutas</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Responde</td>
+<td>Contesta texto, tú copias y pegas</td>
+<td>«Dame ideas para una actividad»</td>
+<td>Decides y ejecutas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Propone</td>
+<td>Prepara borradores y opciones</td>
+<td>Borrador de correo a una familia</td>
+<td>Revisas y eliges</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ejecuta con permiso</td>
+<td>Da pasos y pide aprobación</td>
+<td>Rellena una plantilla y pregunta antes de guardar</td>
+<td>Apruebas cada paso</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ejecuta y verifica</td>
+<td>Usa herramientas, comprueba y corrige</td>
+<td>Genera la rúbrica, la contrasta con el decreto y avisa de huecos</td>
+<td>Supervisas el resultado</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Opera plataformas</td>
+<td>Entra en un sistema y actúa</td>
+<td>Envía el boletín por el gestor de correo</td>
+<td>Defines límites y auditas</td>
+</tr>
+</tbody>
+</table>
+<p>La frontera importante está entre el 2 y el 3. Hasta el nivel 2, el sistema produce texto y tú ejecutas. A partir del 3, el sistema ejecuta acciones: envía, guarda, modifica, compra. Ahí aparecen los permisos, el registro y la responsabilidad.</p>
+<h3>Anatomía de un agente</h3>
+<p>Un agente es un sistema que, dado un objetivo, planifica pasos, usa herramientas, guarda memoria y verifica el resultado. Se puede dibujar con cinco piezas:</p>
+<ul>
+<li><strong>Objetivo</strong>: qué hay que conseguir, con criterios de éxito observables.</li>
+<li><strong>Planificación</strong>: cómo dividir el objetivo en pasos y en qué orden.</li>
+<li><strong>Herramientas</strong>: qué puede hacer (buscar, leer archivos, escribir en una hoja, consultar un LMS).</li>
+<li><strong>Memoria</strong>: qué conserva entre pasos y entre sesiones.</li>
+<li><strong>Control humano</strong>: dónde se para, quién aprueba y qué queda registrado.</li>
+</ul>
+<p>Un chatbot de nivel 1 solo tiene objetivo y texto. Un agente de nivel 4 tiene las cinco piezas, y su calidad depende más de las herramientas y los permisos que del modelo.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Herramientas, conectores y MCP</p><div class="bloque__cuerpo"><p>Una <strong>herramienta</strong> es una función que el modelo puede invocar: buscar en la web, leer un archivo, ejecutar una consulta. Un <strong>conector</strong> une esa herramienta con un servicio concreto (el correo del centro, el aula virtual). <strong>MCP</strong> (Model Context Protocol) es un estándar abierto, publicado a finales de 2024, para que un modelo pueda usar herramientas de forma interoperable. Metáfora de aula: la herramienta es el material; el conector es el enchufe; MCP es el tipo de clavija que permite enchufar el mismo material en aulas distintas.</p></div></aside>
+
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Una jefa de estudios de un instituto de FP duda entre dos opciones:
+A) El modelo más avanzado del mercado, usado en nivel 2 para redactar borradores de horarios.
+B) Un modelo modesto, en nivel 5, que envía cada viernes los avisos de faltas a las familias.
+¿Cuál exige más supervisión?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>La B, aunque el modelo sea peor. El riesgo no lo marca la calidad del modelo, sino lo que puede hacer sin ti: enviar a familias es una acción irreversible. En la A, nada sale del borrador sin que tú lo ejecutes. Por eso la frontera está entre el nivel 2 y el 3.</p></details></div></aside>
+<h3>El mismo problema en tres niveles</h3>
+<p>Tomemos una tarea real: preparar una situación de aprendizaje de seis sesiones para 3.º de Primaria, con criterios de evaluación y rúbrica.</p>
+<p>En <strong>nivel 1</strong>, pides ideas al chat y recibes una lista. Tú eliges, redactas y montas el documento. Coste: una hora. Riesgo: bajo, porque tú construyes todo. Beneficio: desatasco inicial.</p>
+<p>En <strong>nivel 3</strong>, le das la plantilla del centro, los criterios del decreto y la secuencia de contenidos, y le pides que genere el borrador de las seis sesiones. Antes de guardar, pregunta. Tú revisas sesión a sesión. Coste: veinte minutos de revisión. Riesgo: medio, porque puede mezclar criterios o inventar saberes. Beneficio: ahorro grande en redacción.</p>
+<p>En <strong>nivel 5</strong>, un agente entra en el aula virtual, lee la programación del curso, genera la SdA, la sube como borrador y avisa al equipo de ciclo. Tú solo revisas el resultado final. Coste: configuración y auditoría. Riesgo: alto si falla a mitad y deja el aula a medias; también si los permisos son excesivos. Beneficio: escala, cuando el flujo está probado con datos falsos.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Tiempo tuyo</th>
+<th>Riesgo</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Alto</td>
+<td>Bajo</td>
+<td>Tareas creativas sin datos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Medio</td>
+<td>Medio</td>
+<td>Producciones con plantilla y revisión</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Bajo tras el diseño</td>
+<td>Alto</td>
+<td>Flujos repetitivos, ya probados, con registro</td>
+</tr>
+</tbody>
+</table>
+<p>La regla que resume el módulo: a más autonomía, más trazabilidad y más supervisión. No se trata de evitar los agentes; se trata de no darles permiso para tocar lo que no sabrías reconstruir.</p>
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Tutor CoPilot: la IA que mejora al adulto</p><div class="bloque__cuerpo"><p>Tutor CoPilot es un caso documentado de nivel 2-3 que no sustituye a nadie: sugiere al tutor humano qué preguntar y cómo responder. En el ensayo con 900 tutores y 1.800 estudiantes, el dominio del tema subió 4 puntos porcentuales y 9 puntos entre los tutores peor valorados, por unos 20 dólares al año por tutor (Wang et al., 2024; arXiv 2410.03017). La lección para un centro: cuando la IA se coloca del lado del adulto, el riesgo baja y el efecto se concentra donde más falta hace.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">La SdA de Educación Física que no se puede delegar del todo</p><div class="bloque__cuerpo"><p>En un CEIP, el especialista de Educación Física quiere una SdA de «juegos tradicionales y cooperación» para 4.º. Usa un modelo de nivel 1 para generar variantes de juegos y un nivel 3 para redactar la SdA con la plantilla del centro. La parte que no delega: elegir los criterios de evaluación, ajustar el material disponible (dos pistas, un gimnasio compartido) y decidir qué sesión se puede hacer con lluvia. El agente puede escribir el documento; no puede conocer el patio ni al grupo.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Dar permisos de escritura antes de probar el flujo</p><div class="bloque__cuerpo"><p>El error clásico: conectar el agente al aula virtual o al correo del centro para que «vaya más rápido» sin haberlo probado con datos ficticios. Un fallo de formato puede enviar cincuenta correos mal redactados o crear tareas vacías. Contramedida: primero datos sintéticos, después modo borrador, luego aprobación paso a paso, y solo al final acciones automatizadas con registro y límite de alcance.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Clasifica tu semana</p><div class="bloque__cuerpo"><p>Duración: 25 minutos. Entregable: una tabla con cinco tareas.
+1. Elige cinco tareas reales de las próximas dos semanas.
+2. Para cada una, anota: tarea, nivel de autonomía que le asignarías (0-5), dato sensible que toca (sí/no), acción irreversible que implica (sí/no).
+3. Marca las que no subirías del nivel 2 y explica por qué en una línea.
+4. Comparte la tabla con un compañero y comparad los niveles: donde no coincidáis, suele estar el riesgo.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Ficha de un agente antes de crearlo</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como responsable de gobernanza digital de un centro educativo. Ayúdame a definir un agente para esta tarea: {tarea}. Devuelve una tabla con: objetivo observable, usuarios, entradas necesarias, herramientas imprescindibles, permisos mínimos, acciones irreversibles, punto de aprobación humana, formato de salida, criterios de calidad, registro que se guardará, coste estimado y plan de prueba con datos falsos. Añade una sección final con los tres riesgos principales y la contramedida para cada uno. No propongas permisos de escritura en plataformas del centro en la primera versión.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre los ajustes de tu correo o de tu aula virtual y busca funciones de IA activadas (sugerencias, resúmenes, respuestas automáticas). Anota el nivel de autonomía de cada una.</p>
+<p><strong>Esta semana:</strong> toma tu problema de aula del módulo 0 y decide su nivel máximo. Por ejemplo, una maestra de Infantil puede usar nivel 2 para borradores de la agenda semanal, pero nunca nivel 5 para enviarla.</p>
+<p><strong>Para pensar:</strong> ¿qué tarea tuya te tienta automatizar del todo y qué perderías si saliera mal un viernes por la tarde? ¿Qué límite de autonomía escribirías en tu portafolio como regla propia?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> — Anthropic, diciembre de 2024.</li>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a> — especificación abierta, 2024-2026.</li>
+<li><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">A practical guide to building agents</a> — OpenAI, 2025.</li>
+<li><a href="https://arxiv.org/abs/2410.03017">Tutor CoPilot: A Human-AI Approach for Scaling Real-Time Expertise</a> — Wang et al., arXiv, 2024-2026.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a> — NIST, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-1-4" data-leccion="leccion-1-4" data-numero="1.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 1.4</p><h2>Los siete límites que el marketing no cuenta</h2><button type="button" class="check" data-progreso="modulo-01#leccion-1-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Un alumno de 3.º de ESO te entrega un trabajo impecable con una cifra que nadie puede encontrar. Una ficha generada tiene a todos los científicos con nombre de hombre. Ninguna herramienta educativa había llegado tan lejos con tan poca documentación, y los límites aparecen cuando ya la usas con alumnado real. Conocerlos te permite usarla sin llevarte por delante datos, tiempo ni criterio.</p>
+<h3>1. Alucinación</h3>
+<p>El modelo completa huecos con la forma más plausible. Cuando el hueco es una cita, un dato o una fecha, el resultado puede ser falso y sonar perfecto.</p>
+<p>La evidencia más concreta viene de dominios con consecuencias. En el primer estudio preregistrado sobre herramientas jurídicas con RAG, las de LexisNexis y Thomson Reuters alucinaron entre el 17 % y el 33 % de las veces; los modelos generales, sin RAG, fallaban entre el 58 % y el 82 % en consultas jurídicas (Magesh et al., 2024). Si en un dominio con base de datos cerrada y verificable el error ronda uno de cada cinco casos, en educación no hay razón para esperar menos.</p>
+<h3>2. Degradación de contexto</h3>
+<p>Cuanto más largo es el chat, más información se queda fuera o se diluye. Los modelos usan mejor lo que está al principio y al final que lo que está en medio. Además, el contexto no es memoria: al abrir una conversación nueva, empieza de cero. La señal de alarma es una respuesta que olvida una instrucción que diste tres mensajes antes.</p>
+<h3>3. Sesgo y estereotipos</h3>
+<p>El modelo aprende de textos con desigualdades. Reproduce asociaciones de género, origen, clase o capacidad, y lo hace con una fluidez que dificulta detectarlo. El estudio Gender Shades lo midió en reconocimiento facial: 34,7 % de error en mujeres de piel oscura frente al 0,8 % en hombres de piel clara (Buolamwini y Gebru, 2018).</p>
+<h3>4. Opacidad</h3>
+<p>No puedes inspeccionar por qué el modelo dijo lo que dijo. Los proveedores publican informes, pero no el detalle de los datos ni de los ajustes. Esto no impide usarlo; impide delegar la decisión. La señal de alarma es un proveedor que no responde por escrito a estas tres preguntas: qué datos usa de mi cuenta, si entrena con ellos y dónde se procesan.</p>
+<h3>5. Coste oculto</h3>
+<p>Hay tres costes que la suscripción no muestra. El tiempo: revisar una salida mala puede costar más que hacerla. Las suscripciones que se multiplican por departamentos. Y la energía: los centros de datos consumieron unos 415 TWh en 2024, el 1,5 % de la electricidad mundial, y la AIE proyecta más de 945 TWh en 2030 (AIE, 2025).</p>
+<h3>6. Privacidad</h3>
+<p>Todo lo que pegas viaja al proveedor. Un examen con nombres, una foto, un audio de una tutoría o un informe psicopedagógico son datos personales, y algunos son de categoría especial. El modelo puede estar entrenado con ellos si la configuración lo permite, y la transferencia puede salir del Espacio Económico Europeo. Este límite se desarrolla en el módulo 2; aquí basta con la regla: si no lo pegarías en un tablón del pasillo, no lo pegues en un chat.</p>
+<h3>7. Dependencia cognitiva</h3>
+<p>El uso continuado puede desplazar el esfuerzo que produce aprendizaje. Un estudio del MIT Media Lab con 54 participantes y electroencefalograma encontró menor actividad de elaboración y peor recuerdo posterior en quienes escribían ensayos con el asistente, y habló de «deuda cognitiva» (Kosmyna et al., 2025). Es una muestra pequeña y un resultado preliminar: no demuestra daño permanente, pero sí aconseja diseñar tareas en las que el alumnado piense antes de consultar.</p>
+<table>
+<thead>
+<tr>
+<th>Límite</th>
+<th>Señal de alarma</th>
+<th>Contramedida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alucinación</td>
+<td>Cita, año o cifra sin URL comprobable</td>
+<td>Verificar cada dato externo antes de usarlo</td>
+</tr>
+<tr>
+<td>Degradación de contexto</td>
+<td>Olvida instrucciones anteriores</td>
+<td>Trocear, numerar, abrir chat nuevo con resumen</td>
+</tr>
+<tr>
+<td>Sesgo</td>
+<td>Un solo perfil de protagonista</td>
+<td>Revisar nombres, roles y ejemplos; pedir variedad</td>
+</tr>
+<tr>
+<td>Opacidad</td>
+<td>No hay respuesta escrita sobre datos</td>
+<td>Elegir proveedor con condiciones claras o modelo local</td>
+</tr>
+<tr>
+<td>Coste oculto</td>
+<td>Revisas más de lo que ahorras</td>
+<td>Medir tiempo antes/después; presupuesto por centro</td>
+</tr>
+<tr>
+<td>Privacidad</td>
+<td>Datos identificables pegados</td>
+<td>Anonimizar, cuenta institucional, no entrenar</td>
+</tr>
+<tr>
+<td>Dependencia</td>
+<td>El alumnado responde sin pensar</td>
+<td>Diseñar tareas con pensamiento previo y oralidad</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Un profesor de Inglés de 2.º de Bachillerato genera en 30 segundos una rúbrica de expresión escrita. Antes tardaba 40 minutos. Conclusión: ha ahorrado casi 40 minutos.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No necesariamente. Falta contar la revisión: si dedica 45 minutos a corregir descriptores vagos y niveles incoherentes, ha perdido tiempo. Es el coste oculto, y su señal es revisar más de lo que ahorras. La única forma de saberlo es medir el tiempo total, antes y después.</p></details></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La regla del tablón</p><div class="bloque__cuerpo"><p>Si no lo pegarías en el tablón del pasillo, no lo pegues en un chat. Es la forma más rápida de aplicar el límite de privacidad sin consultar la ley en cada tarea.</p></div></aside>
+
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">La brecha entre el estudio corto y el aula real</p><div class="bloque__cuerpo"><p>Un meta-análisis de 34 estudios experimentales estimó un efecto medio de g = 0,68 sobre resultados de aprendizaje (Ma y Zhong, 2025). El único ensayo aleatorizado de dos años con un tutor comercial en escuelas reales encontró 0,06-0,08 desviaciones típicas por curso, y 0,14 si el alumnado usaba la herramienta de verdad (NBER, 2026). La diferencia no la explica el modelo: la explican el diseño y el uso.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Tutoría con IA a escala nacional: el piloto de Estonia</p><div class="bloque__cuerpo"><p>Estonia formó primero al profesorado (agosto de 2025) y abrió la IA al alumnado en enero. En el primer curso participaron 154 de sus 156 institutos, unos 5.000 docentes y 20.000 estudiantes; el 94 % del profesorado usó IA y el 63 % rediseñó su docencia (TI-Hüpe, 9 de junio de 2026). El resultado sólido es organizativo: formación y comunidad antes que la herramienta. No hay evaluación de impacto académico publicada: «sin dato».</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Dos producciones con errores plausibles en 3.º de ESO</p><div class="bloque__cuerpo"><p>Un profesor de Historia recibe dos trabajos sobre la Revolución Industrial. En el primero, el texto cita «el informe de la Comisión Sadler de 1832» y da una cifra de niños trabajadores; la cita existe, la cifra no aparece en ese informe. En el segundo, la cronología es correcta pero incluye una ley «de 1848» que es de 1847. Ningún detector de IA habría visto estos errores. La revisión de cinco minutos: (1) fecha y norma citada, dos fuentes; (2) cifras, fuente primaria; (3) nombres propios, verificar dos; (4) coherencia interna; (5) una pregunta oral sobre una decisión del texto.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Pedirle al modelo que compruebe si se ha equivocado</p><div class="bloque__cuerpo"><p>Preguntar «¿estás seguro?» o «revisa tu respuesta» produce a menudo una respuesta más segura, no más correcta: el modelo tiende a confirmar lo que ya dijo. La contramedida es externa: verificar con una fuente independiente, con otro modelo y con el documento original. La autocrítica sirve para mejorar el formato, no para validar hechos.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Auditoría de dos salidas en cinco minutos</p><div class="bloque__cuerpo"><p>Duración: 25 minutos. Entregable: una tabla de auditoría.
+1. Genera dos respuestas a una pregunta de tu materia, una de ellas con un dato inventado que tú conozcas.
+2. Intercámbialas con un compañero (sin decir cuál es la mala).
+3. Aplica las cinco comprobaciones del ejemplo y anota tiempo empleado y errores encontrados.
+4. Redacta tu protocolo de cinco minutos: qué compruebas y en qué orden.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> pide a tu asistente «diez problemas de Matemáticas para 6.º de Primaria con protagonistas». Cuenta nombres, géneros y profesiones. Si todos se parecen, pide variedad y compara.</p>
+<p><strong>Esta semana:</strong> cronometra una tarea real con IA de principio a fin, revisión incluida, y compárala con tu tiempo habitual. Si es tu problema de aula del módulo 0, ya tienes tu primer dato de partida.</p>
+<p><strong>Para pensar:</strong> ¿cuál de los siete límites te afecta más en tu etapa y materia? ¿Qué tarea de tu alumnado rediseñarías para que piense antes de consultar, y cómo lo anotarías en tu portafolio?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2405.20362">Hallucination-Free? (Magesh et al., 2024)</a> y <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle (Liu et al., 2023)</a> — alucinación y contexto.</li>
+<li><a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Gender Shades (Buolamwini y Gebru, 2018)</a> — sesgo en clasificación facial.</li>
+<li><a href="https://www.iea.org/reports/energy-and-ai">Energy and AI</a> — Agencia Internacional de la Energía, 2025.</li>
+<li><a href="https://www.media.mit.edu/publications/your-brain-on-chatgpt/">Your Brain on ChatGPT (Kosmyna et al., 2025)</a> — MIT Media Lab.</li>
+<li><a href="https://eric.ed.gov/?id=EJ1484315">Ma y Zhong (2025)</a> y <a href="https://www.nber.org/papers/w35620">Oreopoulos y Low (2026)</a> — fuentes del dato de evidencia.</li>
+<li><a href="https://tihupe.ee/en/3385/">Estonia AI Leap: balance del primer año</a> — TI-Hüpe, 09-06-2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-1-5" data-leccion="leccion-1-5" data-numero="1.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 1.5</p><h2>El ecosistema 2026 y cómo elegir modelo</h2><button type="button" class="check" data-progreso="modulo-01#leccion-1-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En septiembre el departamento pagó una herramienta; en enero todo el mundo habla de otra. ¿Te suena? Cada mes aparece un modelo nuevo y cada trimestre una herramienta educativa. Si eliges por la marca o por el ranking del día, acabarás cambiando de suscripción cada curso. Si eliges por criterios, puedes cambiar de modelo sin cambiar de método. Esta lección te da los criterios y una estrategia sencilla para no depender de nadie.</p>
+<h3>Quién es quién</h3>
+<p>El ecosistema se entiende mejor por familias que por productos. Estas son las que importan a un centro en octubre de 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Quién</th>
+<th>Fortaleza</th>
+<th>Límite que debes conocer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelos generales de pago</td>
+<td>OpenAI (ChatGPT), Google (Gemini), Anthropic (Claude)</td>
+<td>Calidad, herramientas, integración</td>
+<td>Dependencia del proveedor y del país donde se procesan los datos</td>
+</tr>
+<tr>
+<td>Suites corporativas</td>
+<td>Microsoft 365 Copilot, Google Workspace</td>
+<td>Integración con correo, documentos y calendario</td>
+<td>Sobre-permisos sobre datos del centro</td>
+</tr>
+<tr>
+<td>Modelos abiertos</td>
+<td>Meta (Llama), Mistral, DeepSeek, Qwen</td>
+<td>Ejecutables en servidores propios</td>
+<td>Requieren infraestructura y personal técnico</td>
+</tr>
+<tr>
+<td>Modelos locales</td>
+<td>Ollama, LM Studio</td>
+<td>Privacidad máxima y coste fijo</td>
+<td>Menos calidad, más mantenimiento</td>
+</tr>
+<tr>
+<td>Suites educativas</td>
+<td>Khanmigo, MagicSchool, ChatGPT Edu, Google for Education</td>
+<td>Tareas docentes empaquetadas</td>
+<td>Contratos y condiciones que hay que leer</td>
+</tr>
+</tbody>
+</table>
+<p>El trono cambia cada pocos meses. Según el ranking colaborativo Arena de octubre de 2026, recogido por Blog du Modérateur, el primer puesto era para Gemini 4 Argon, seguido de Muse Wonder (Meta) y Claude Opus 5.5, mientras el mejor modelo de OpenAI aparecía en el puesto 21. Ese dato no te dice qué usar; te dice que casarte con una marca es una mala estrategia.</p>
+<h3>Los criterios que sí importan</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Pregunta que hacer</th>
+<th>Cómo comprobarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Privacidad</td>
+<td>¿Qué datos usa de mi cuenta? ¿Entrena con ellos? ¿Dónde se procesan?</td>
+<td>Contrato, política de privacidad y configuración</td>
+</tr>
+<tr>
+<td>Coste real</td>
+<td>¿Cuánto cuesta la licencia y cuánto tiempo de revisión añade?</td>
+<td>Prueba de una semana con tiempos medidos</td>
+</tr>
+<tr>
+<td>Idioma</td>
+<td>¿Rinde igual en castellano y en valenciano?</td>
+<td>Cinco textos de tu materia en ambos idiomas</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>¿Cuánto material puedo darle de una vez?</td>
+<td>Subir un tema completo y comprobar qué retiene</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td>¿Puede buscar, leer archivos, generar imágenes o audio?</td>
+<td>Prueba de la tarea concreta, no del folleto</td>
+</tr>
+<tr>
+<td>Integración</td>
+<td>¿Funciona con Aules, Classroom o el correo del centro?</td>
+<td>Prueba técnica con el coordinador TIC</td>
+</tr>
+<tr>
+<td>Exportación</td>
+<td>¿Puedo sacar mis datos si me voy?</td>
+<td>Exportar historial y documentos antes de firmar</td>
+</tr>
+</tbody>
+</table>
+<p>Dos criterios suelen decidir la compra y no aparecen en las comparativas: el idioma y el tiempo de revisión. Un modelo excelente en inglés que empeora en valenciano no sirve para un centro con línea en valenciano. Y un modelo que genera mucho pero exige revisar el 80 % no ahorra nada.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Un CEIP con línea en valenciano tiene que elegir modelo para el equipo de Infantil. Una maestra propone: «Cojamos el primero del ranking Arena; si es el mejor del mundo, será el mejor para nosotras». ¿Acierta?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No necesariamente. El ranking mide tareas generales, no tu idioma, tus datos ni tu tiempo de revisión. Un modelo líder puede empeorar en valenciano o exigir mucha corrección. La prueba que decide son cinco textos reales en los dos idiomas, con el tiempo de revisión medido.</p></details></div></aside>
+<h3>La estrategia 2+1</h3>
+<p>La recomendación práctica para un docente es tener tres modelos con papeles distintos:</p>
+<ul>
+<li><strong>General</strong>: uno de los grandes, para redactar, resumir, explicar y programar.</li>
+<li><strong>Con documentos</strong>: uno que permita subir tus fuentes y trabajar con ellas (cuadernos, asistentes o modelos con RAG).</li>
+<li><strong>Local o privado</strong>: uno ejecutado en el centro o con garantías de no entrenamiento, para datos sensibles.</li>
+</ul>
+<p>No necesitas tres suscripciones. El local puede ser gratuito; el de documentos puede ser el mismo general si permite adjuntar archivos. La regla es que ninguno de los tres sea imprescindible: si mañana desaparece, tu método sigue funcionando. Si la privacidad manda, existe la vía local: modelos abiertos de Meta, Mistral o DeepSeek ejecutados con Ollama o LM Studio, y consorcios europeos como OpenEuroLLM, que desarrolla modelos abiertos con lenguas europeas (OpenEuroLLM, 2026).</p>
+<h3>Tabla por caso de uso</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Opción recomendada</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programar una SdA</td>
+<td>General con documentos del decreto</td>
+<td>Necesita contexto normativo</td>
+</tr>
+<tr>
+<td>Adaptar un texto a tres niveles</td>
+<td>General + texto pegado</td>
+<td>La calidad depende del material original</td>
+</tr>
+<tr>
+<td>Evaluar con rúbrica</td>
+<td>General con anonimización</td>
+<td>Nunca con nombres reales</td>
+</tr>
+<tr>
+<td>Comunicar a familias</td>
+<td>General + revisión humana</td>
+<td>Riesgo de tono y de datos</td>
+</tr>
+<tr>
+<td>Audio o vídeo para repaso</td>
+<td>Herramienta específica</td>
+<td>Los generales no siempre exportan bien</td>
+</tr>
+<tr>
+<td>Datos de salud o NEE</td>
+<td>Local o institucional con contrato</td>
+<td>Categorías especiales de datos</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Antes de abrir una cuenta con menores</p><div class="bloque__cuerpo"><p>Ninguna herramienta debe usarse con alumnado menor de edad sin autorización del centro y sin haber revisado el tratamiento de datos. Una cuenta personal del docente no es una cuenta del centro. Si el proveedor no ofrece condiciones de no entrenamiento, no proceses datos identificables. El módulo 2 desarrolla el marco legal; esta es la regla mínima para elegir hoy.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El departamento que compara antes de comprar</p><div class="bloque__cuerpo"><p>En un IES, el departamento de Lengua quiere una herramienta para comentarios de texto. Eligen tres modelos, preparan cinco tareas reales de 1.º de Bachillerato y miden: tiempo de generación, tiempo de corrección humana, número de errores de cita y calidad del registro en castellano. Después repiten dos tareas en valenciano. El modelo más famoso queda tercero por errores de cita y por el valenciano. Eligen el segundo y lo dejan por escrito, con fecha y muestra. Al curso siguiente repiten la prueba en una hora.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Elegir por el ranking o por la marca del centro</p><div class="bloque__cuerpo"><p>El error frecuente es decidir con la lista de modelos más populares o porque la administración regala una licencia. Los rankings miden tareas generales y no tu idioma, tu normativa ni tus datos. Contramedida: matriz de cinco tareas reales, dos idiomas y una columna de tiempo de revisión. La herramienta que gana no es la primera del ranking: es la que gasta menos tiempo total y no te encierra.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Tu estrategia 2+1, por escrito</p><div class="bloque__cuerpo"><p>Duración: 30 minutos. Entregable: una tabla de una página.
+1. Anota las tres tareas que más tiempo te quitan al mes.
+2. Elige un modelo general, uno con documentos y uno local o privado; si no tienes local, escribe qué usarías como sustituto.
+3. Para cada uno, anota: coste mensual (0 € si es gratis), idioma probado, datos que puedes usar y datos que no.
+4. Cierra con la frase: «Para datos sensibles uso <strong><em>_</em>_ porque </strong>____».
+5. Guarda el documento en tu carpeta de trabajo: será el anexo de tu política de centro en el módulo 2.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Comparativa de modelos con criterios</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como evaluador independiente de herramientas de IA para educación. Te doy tres tareas reales de un docente de {etapa} de la materia {materia}: {tarea 1}, {tarea 2}, {tarea 3}. Para cada una, define cinco criterios observables (exactitud verificable, adecuación al nivel, respeto al material aportado, idioma castellano y valenciano, tiempo estimado de revisión) y una escala de 1 a 4 con descriptores concretos. Devuelve una plantilla de evaluación en blanco, una hoja de cálculo mental para puntuar y una regla de decisión por mayoría de criterios. No incluyas nombres de marcas: el objetivo es que la plantilla sirva para cualquier modelo.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> busca en la configuración de la herramienta que más usas la opción de entrenamiento con tus datos. Anota si está activada y desactívala si puedes.</p>
+<p><strong>Esta semana:</strong> lanza la misma petición de tu problema de aula del módulo 0 en dos modelos distintos, en castellano y en valenciano (o la lengua de tu centro). Por ejemplo, una profesora de FP de Administración puede pedir un caso práctico de facturación. Anota tiempo de revisión y errores: es el borrador de tu Artefacto 1.</p>
+<p><strong>Para pensar:</strong> si mañana desapareciera tu herramienta favorita, ¿qué parte de tu método seguiría en pie? ¿Qué criterio de la tabla anotarías en tu portafolio como innegociable para ti?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.blogdumoderateur.com/top-20-modeles-ia-performants-octobre-2026/">Top 20 des modèles d'IA les plus performants en octobre 2026</a> — Blog du Modérateur, 19 de octubre de 2026.</li>
+<li><a href="https://arena.ai/leaderboard/chat/text">Chatbot Arena Leaderboard</a> — Arena, consultado en octubre de 2026.</li>
+<li><a href="https://openeurollm.eu/blog/first-year-progress-and-next-steps">OpenEuroLLM: first-year progress and next steps</a> — OpenEuroLLM, 2026.</li>
+<li><a href="https://ollama.com/">Ollama</a> — ejecución local de modelos abiertos.</li>
+<li><a href="https://lmstudio.ai/">LM Studio</a> — ejecución local con interfaz gráfica.</li>
+<li><a href="https://modelcontextprotocol.io/">Model Context Protocol</a> — estándar de conectores, 2024-2026.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-6"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li><strong>El modelo predice tokens.</strong> No consulta una base de datos ni comprende: calcula la continuación más probable. De ahí salen sus aciertos y sus fallos.</li>
+<li><strong>La autonomía se gradúa.</strong> Entre responder y operar plataformas hay cinco niveles. La frontera que importa está en el momento en que el sistema ejecuta acciones irreversibles.</li>
+<li><strong>Los siete límites tienen señal y contramedida.</strong> Alucinación, contexto, sesgo, opacidad, coste oculto, privacidad y dependencia. Ninguno se elimina; todos se gestionan.</li>
+<li><strong>Rendimiento inmediato no es aprendizaje duradero.</strong> El meta-análisis da efectos altos en estudios cortos; el ensayo de dos años en aulas reales da 0,06-0,08 desviaciones típicas. Lo que marca la diferencia es el diseño y el uso, no la marca del modelo.</li>
+<li><strong>La elección se escribe.</strong> Dos modelos generales y uno local o privado, con criterios de privacidad, coste, idioma, contexto, herramientas, integración y exportación.</li>
+<li><strong>La fecha de caducidad existe.</strong> El conocimiento del modelo se congela en el entrenamiento; tu verificación es lo que lo mantiene actualizado.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He escrito en una frase qué hace un LLM, sin usar la palabra «entiende».</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He clasificado cinco tareas de mi semana por nivel de autonomía (0-5).</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo una tabla de límites con señal de alarma y contramedida para mi materia.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He comprobado con una fuente externa un dato generado por IA antes de usarlo.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He probado el mismo prompt en castellano y en valenciano (o en la lengua del centro).</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo una estrategia 2+1 por escrito, con coste, idioma y datos permitidos.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He revisado la configuración de privacidad de la herramienta que uso.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He definido qué datos no pegaré nunca en un chat.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He compartido con un compañero mi tabla de límites y he escuchado su objeción.</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Ya sabes cómo funciona la máquina y hasta dónde llega. Ahora imagina que mañana quieres pegar las notas de tu grupo para redactar los comentarios del boletín. Técnicamente funciona. ¿Puedes hacerlo? El problema es que muchas decisiones sobre IA en un centro no se resuelven con criterio técnico, sino con normas: qué datos puedes pegar, qué debes contar a las familias, qué sistemas son de alto riesgo y qué obligaciones ya están en vigor. El módulo 2 convierte ese criterio en marco legal y ético, y termina con una política de centro de una página que podrás defender ante tu claustro y tu equipo directivo.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-7"><h2>Reto de transferencia</h2><p>Construyes la primera pieza de tu ecosistema de aula con IA: el mapa del stack que usarás. No es una lista de herramientas, es tu decisión escrita y defendible, que en el módulo 8 se integra en el proyecto final.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 1 · Mapa de tu stack «2+1»</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> un documento de una página con tus dos modelos generales y uno local o privado, elegidos y justificados.</p>
+<p><strong>Cómo se hace:</strong> 1) Aplica los criterios de la lección 1.5 (privacidad, coste, idioma, contexto, herramientas, integración, exportación) a los modelos que conoces. 2) Elige el 2+1. 3) Escribe, para cada uno, un criterio por el que lo eliges y un límite que te obliga a usarlo con cuidado. 4) Añade tres tareas de tu semana donde NO usarás IA.</p>
+<p><strong>Pruébalo en tu aula:</strong> no se prueba con alumnado; se prueba en una tarea administrativa real: usa uno de los modelos para una tarea y registra el tiempo.</p>
+<p><strong>Criterio de logro:</strong> cada elección cita al menos un criterio verificable y un límite; incluye las tres tareas donde no usarás IA.</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué criterio te costó más aplicar? ¿qué herramienta descartaste y por qué? ¿qué cambiarás cuando compruebes precios o datos reales?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-8"><h2>Evaluación del módulo</h2><p>Ocho preguntas para comprobar si puedes usar el criterio en situaciones reales, no solo recordar definiciones. Cada respuesta incluye la explicación; si fallas, vuelve a la lección correspondiente antes de seguir. No hay nota: hay diagnóstico.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m01" data-total="8"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-00.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Punto de partida: tu problema, tu itinerario</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-02.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Marco legal y ético: qué puedes y qué no puedes hacer</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Proyectos reales, gobernanza y hoja de ruta · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Aprender de más de cuarenta proyectos reales, diseñar el plan de IA de tu centro y cerrar tu propio ecosistema de aula.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 8</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 8 · Intermedio · 6 h</p><h1>Proyectos reales, gobernanza y hoja de ruta</h1><p class="cabecera-pagina__desc">Aprender de más de cuarenta proyectos reales, diseñar el plan de IA de tu centro y cerrar tu propio ecosistema de aula.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Analizar proyectos reales de IA educativa y extraer patrones de éxito y de fracaso transferibles.</li><li>Diseñar un plan de IA de centro en 90 días con gobernanza, riesgos, formación, pilotos e indicadores.</li><li>Liderar la formación de un claustro con formatos que cambian la práctica, no solo la asistencia.</li><li>Resolver dilemas éticos con un marco de decisión documentado y comunicable.</li><li>Trazar una hoja de ruta personal a 90 días y un mapa de tendencias 2026-2028 con criterio.</li></ul><div class="cabecera-pagina__meta"><span class="chip">6 lecciones</span><span class="chip">12604 palabras</span><span class="chip">Test de 8 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-8-1" data-toc="leccion-8-1"><span class="toc__num">8.1</span>45 proyectos: qué funciona y qué se repite</a></li><li><a href="#leccion-8-2" data-toc="leccion-8-2"><span class="toc__num">8.2</span>Plan de IA de centro</a></li><li><a href="#leccion-8-3" data-toc="leccion-8-3"><span class="toc__num">8.3</span>Liderazgo y formación docente</a></li><li><a href="#leccion-8-4" data-toc="leccion-8-4"><span class="toc__num">8.4</span>Ética aplicada y decisiones difíciles</a></li><li><a href="#leccion-8-5" data-toc="leccion-8-5"><span class="toc__num">8.5</span>Tendencias 2026-2028 y hoja de ruta personal</a></li><li><a href="#leccion-8-6" data-toc="leccion-8-6"><span class="toc__num">8.6</span>Proyecto final: tu ecosistema de aula con IA</a></li><li><a href="#sec-cierre-del-modulo-7" data-toc="sec-cierre-del-modulo-7"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-8" data-toc="sec-reto-de-transferencia-8"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-9" data-toc="sec-evaluacion-del-modulo-9"><span class="toc__num">·</span>Evaluación del módulo</a></li><li><a href="#sec-proyecto-final-tu-ecosistema-de-aula-con-10" data-toc="sec-proyecto-final-tu-ecosistema-de-aula-con-10"><span class="toc__num">·</span>Proyecto final: tu ecosistema de aula con IA</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-08"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 6 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Reunión de la comisión TIC, un martes de octubre. La directora trae una oferta de licencias con descuento que caduca el viernes, la jefa de estudios una queja de una familia por una imagen generada de su hija y un compañero pregunta si puede usar un detector con los trabajos de 4º de ESO. Nadie sabe quién decide ni con qué criterio, y alguien resume la sensación de todos: "vale, ¿y ahora qué hacemos en nuestro centro?". Has llegado al módulo que convierte el criterio en decisiones: los anteriores te han dado fundamentos, marco legal, prompting, herramientas, agentes, metodologías y evidencia; este responde a esa pregunta. La respuesta no sale de una herramienta nueva: sale de mirar lo que ya se ha intentado en otros sitios, ver qué se repite y adaptar el orden, no el logo.</p>
+<p>La primera lección es un mapa de más de cuarenta proyectos reales documentados, con sus patrones de éxito y sus fracasos. La segunda es el plan de IA de centro: gobernanza mínima, inventario de riesgos, fases de 30 a 730 días y una plantilla de una página. La tercera trata de lo que decide el éxito a medio plazo: el liderazgo y la formación del claustro, con itinerarios por perfil y resistencias legítimas. La cuarta es la parte incómoda: ocho dilemas éticos reales y un marco de seis pasos para decidir y documentar. La quinta te da el mapa de tendencias 2026-2028 y una hoja de ruta de 90 días según tu perfil. Y la sexta y el cierre te piden lo que has aprendido a hacer: tu ecosistema de aula con IA, con tres herramientas como máximo, una automatización, una política de datos y un plan de evaluación con rúbrica.</p>
+<p>La regla del módulo es la misma que la del curso: nada de comprar antes de definir, nada de escalar antes de evaluar, nada de decidir sin documentar. Si al terminar no tienes un documento que puedas llevar a una reunión, el módulo no ha servido. Y si lo tienes pero no cabe en dos páginas, tampoco: los planes que se leen son los que se sostienen.</p>
+<p>Antes de empezar, ten a mano tres cosas: el Plan Digital de tu centro, la memoria del último curso y el calendario de formación del CEFIRE o de tu administración. No son burocracia: son la línea base sobre la que se construye cualquier plan que no empiece de cero.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo integra <strong>las cinco competencias</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a> —mentalidad centrada en lo humano, ética, fundamentos, pedagogía y desarrollo profesional— en nivel <strong>Crear</strong>. Aquí significa que ya no consumes IA: la gobiernas en tu aula y en tu centro, con decisiones documentadas y una hoja de ruta propia.</p></div></aside></section>
+<section class="leccion" id="leccion-8-1" data-leccion="leccion-8-1" data-numero="8.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 8.1</p><h2>45 proyectos: qué funciona y qué se repite</h2><button type="button" class="check" data-progreso="modulo-08#leccion-8-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Vuelves de unas jornadas con una idea en la cabeza: el colegio de al lado ha hecho un proyecto con IA, ha salido en prensa y en tu claustro alguien ya pregunta "¿por qué no lo hacemos nosotros?". Casi ningún centro entra en IA desde cero: parte de una noticia, de un congreso o del vecino. El problema es que se copia el producto visible —la app, el robot, el chatbot— y no lo que de verdad hizo que funcionara: el orden, la formación, el producto final y la evaluación. Esta lección te enseña a leer proyectos como se lee una receta: qué se puede copiar y qué depende del cocinero.</p>
+<h3>Cuarenta y cinco fichas, seis tipos de proyecto</h3>
+<p>La investigación que sostiene este módulo reúne 45 proyectos con documentación pública. No están ordenados por país ni por etapa, sino por quién asume el riesgo. Esa clasificación es la más útil para decidir qué puedes hacer tú.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué es</th>
+<th>Ejemplo verificado</th>
+<th>Qué puede copiar un centro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programa nacional o autonómico</td>
+<td>Administración que forma, licencia o regula</td>
+<td>Estonia AI Leap; Comunitat Valenciana, 82.000 docentes</td>
+<td>El orden: formación común primero, apertura después</td>
+</tr>
+<tr>
+<td>Proyecto de centro con producto</td>
+<td>Un claustro hace algo concreto y lo publica</td>
+<td>Peque Fotos, CEIP Luis Costa (Murcia)</td>
+<td>El formato: situación de aprendizaje, producto, rúbrica</td>
+</tr>
+<tr>
+<td>Experiencia de aula documentada</td>
+<td>Un docente cuenta qué hizo y cómo</td>
+<td>"Nos comunicamos con la lengua de signos" (REDINED)</td>
+<td>La estructura de la actividad, no la herramienta</td>
+</tr>
+<tr>
+<td>Innovación docente universitaria</td>
+<td>Universidad que forma y cambia planes</td>
+<td>UPV: 27 cursos, 424 horas, más de 2.500 matrículas</td>
+<td>La formación sostenida en el tiempo</td>
+</tr>
+<tr>
+<td>Investigación independiente</td>
+<td>Ensayo o estudio que mide efecto</td>
+<td>Khanmigo (NBER, 2026); Tutor CoPilot</td>
+<td>Que sin evaluación no se puede afirmar nada</td>
+</tr>
+<tr>
+<td>Materiales abiertos</td>
+<td>Recursos para replicar sin coste</td>
+<td>MIT Day of AI; CATEDU; EduCaixa</td>
+<td>Empezar con un día de la IA y un recurso</td>
+</tr>
+</tbody>
+</table>
+<h3>Los patrones que se repiten</h3>
+<p>Los casos que funcionan comparten seis decisiones, y ninguna es tecnológica:</p>
+<ol>
+<li><strong>Formar antes de abrir.</strong> Estonia dio acceso al profesorado en agosto de 2025 y al alumnado en enero de 2026. La Comunitat Valenciana ha planteado una formación común de 10 horas para 82.000 docentes antes de pedir usos avanzados.</li>
+<li><strong>Integrar la ayuda en la tarea, no en una pestaña aparte.</strong> El hallazgo incómodo de Khanmigo es que el alumnado no abría el tutor. Un enlace en el escritorio no es una integración.</li>
+<li><strong>Poner la IA del lado del adulto cuando el objetivo es la calidad.</strong> Tutor CoPilot no habla con el alumno: sugiere al tutor. Mejora sobre todo a los tutores con menos experiencia.</li>
+<li><strong>Formar con debate, no con demo.</strong> El estudio de la UOC con 929 estudiantes encontró que la combinación de información clara y diálogo guiado mejora la conciencia crítica; sin debate se aprenden atajos, sin información se aprende miedo.</li>
+<li><strong>Una plataforma, un lugar.</strong> Singapur integra la IA en la plataforma nacional que ya usa todo el mundo; Estonia la mete en el ecosistema del centro. El docente no debería elegir cada mañana entre once herramientas.</li>
+<li><strong>Empezar por un problema que ya duele.</strong> Accesibilidad, adaptaciones, materiales para alumnado con necesidades: los proyectos que no discuten si la IA es necesaria son los que avanzan.</li>
+</ol>
+<h3>Los errores que también se repiten</h3>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Caso que lo ilustra</th>
+<th>Antídoto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprar antes de definir la tarea</td>
+<td>Corea del Sur: despliegue obligatorio y marcha atrás en un año</td>
+<td>Escribir primero el problema y el producto esperado</td>
+</tr>
+<tr>
+<td>Lanzar sin evaluación</td>
+<td>33 de los 45 proyectos no publican datos de aprendizaje</td>
+<td>Piloto con línea base y criterios previos</td>
+</tr>
+<tr>
+<td>Confundir uso con aprendizaje</td>
+<td>Estonia: 94% de uso docente, impacto aún sin publicar</td>
+<td>Medir producto del alumno, no solo adopción</td>
+</tr>
+<tr>
+<td>Depender de una persona</td>
+<td>Proyectos de centro que mueren con el traslado del docente</td>
+<td>Producto final y rúbrica que el siguiente puede reutilizar</td>
+</tr>
+<tr>
+<td>Confundir digital con IA</td>
+<td>Banda ancha, plataformas y espacios presentados como "IA"</td>
+<td>Nombrar las cosas por lo que son</td>
+</tr>
+<tr>
+<td>Dejar los datos para el final</td>
+<td>Contratos sin cláusulas de datos, cuentas gratuitas sueltas</td>
+<td>Política de datos antes de la primera licencia</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Un instituto instala un tutor de IA de pago, pone un acceso directo en el escritorio de todos los ordenadores del aula de informática y lo anuncia en el claustro de septiembre. En junio, la plataforma muestra que casi nadie lo ha abierto. ¿Qué patrón se ignoró y qué caso de esta lección lo había avisado?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>El patrón 2: integrar la ayuda en la tarea, no en una pestaña aparte. Es exactamente el hallazgo de Khanmigo: el alumnado apenas abría el tutor por iniciativa propia, y un enlace en el escritorio no es una integración. También falló el patrón 1 (formar antes de abrir) y probablemente el 6: nadie definió qué problema venía a resolver.</p></details></div></aside>
+<h3>Cinco casos, cinco lecciones</h3>
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Peque Fotos: IA en Infantil con premio nacional</p><div class="bloque__cuerpo"><p>El CEIP Luis Costa (Murcia) partió de los resultados de SELFIE y diseñó una situación de aprendizaje para alumnado de 3, 4 y 5 años. Con una cámara 360º y tabletas, los niños fotografiaron el tiempo atmosférico y el recorrido del sol; después generaron imágenes con DALL·E y con el generador de imágenes de Bing intentando imitar sus fotos, y compararon lo real con lo generado. El profesorado usó PixVerse para el vídeo motivacional y el alumnado montó un libro digital en BookCreator que enviaron a las familias con un código QR. Evaluaron con rúbrica y observación sistemática. Ganó el 1er Premio Nacional a Experiencias Educativas Inspiradoras 2024, categoría Infantil. Sin datos de aprendizaje medidos: el valor documentado es el proceso completo.</p>
+<p><a href="https://intef.es/experiencias_edu/peque-fotos%f0%9f%8f%86/">Documentación del INTEF</a> — Experiencias Educativas Inspiradoras nº 178, 2025.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Estonia AI Leap: el orden como estrategia</p><div class="bloque__cuerpo"><p>Programa nacional impulsado por la Presidencia y el Ministerio de Educación. En agosto de 2025, unos 5.000 docentes de secundaria superior recibieron acceso a ChatGPT y Gemini de pago, con comunidades profesionales de aprendizaje en los centros. En enero de 2026 se abrió a 20.000 estudiantes de 10º y 11º la app ITI, desarrollada con investigadores estonianos y OpenAI, que guía con preguntas en lugar de dar la respuesta. Balance del primer curso: 154 de 156 institutos, 94% del profesorado usó IA, 63% rediseñó su docencia, dos tercios pusieron tareas con IA y un ahorro estimado de dos horas semanales. ITI superó los 12.000 usuarios y unos 4.000 activos semanales. Inversión del año piloto: 4 millones de euros. La evaluación de impacto (Universidad de Tartu con Stanford y OpenAI, unos 100 institutos y más de 9.000 estudiantes) todavía no estaba publicada en junio de 2026, y el propio programa lo dice.</p>
+<p><a href="https://tihupe.ee/en/3385/">Balance del primer año</a> — TI-Hüpe, 09-06-2026.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Corea del Sur: cuando el despliegue se revierte</p><div class="bloque__cuerpo"><p>El Ministerio de Educación desplegó libros de texto digitales con IA en asignaturas como matemáticas e inglés, con la promesa de personalizar el ritmo. Tras las críticas de docentes, familias e investigadores por el coste, la sobrecarga y la falta de evidencia, el parlamento aprobó en diciembre de 2025 una norma que los degradaba a "materiales educativos", lo que dejó de hacerlos obligatorios. Una auditoría estatal de diciembre de 2025 documentó además una utilización media del 8,1% y criticó que el despliegue se hiciera sin pilotaje ni recogida de opiniones previas. El resultado no es que la IA no sirva: es que una política sin evaluación se puede revertir en un curso.</p>
+<p><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8300721">Documentación</a> — KBS, 2025; <a href="https://www.asiae.co.kr/lang/print.htm?idxno=2025121614431525429&amp;lang=en">auditoría</a> — Asia Economy, 12-2025.</p></div></aside>
+<p>Dos casos más, sin bloque propio. <strong>Uruguay</strong> lleva ventaja porque tiene una agencia dedicada, Ceibal, y una cultura digital construida durante años. Su piloto "IA en Acción" (Ceibal con la OEI) diseña EscribeLab, una plataforma que acompaña la escritura en tres fases —planificación, textualización y revisión—, con formación docente, préstamo de más de 530 dispositivos e instrumentos de línea base en grupos de control y tratamiento; los resultados de aprendizaje aún no están publicados. <strong>Harvard</strong> hizo lo contrario que un proveedor: construyó su propio asistente, CS50.ai, con instrucciones para dar pistas y no soluciones, y en el curso 2025-2026 mantiene una política restrictiva: no se permite IA generativa externa, solo las herramientas del curso. Sin datos públicos de mejora de notas; sí una lección de diseño y gobernanza.</p>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El orden importa más que la herramienta</p><div class="bloque__cuerpo"><p>Todos los casos que funcionan comparten la misma secuencia: problema, formación, comunidad, uso, evaluación. Los que fracasan invierten dos pasos: compran o despliegan antes de definir y antes de formar. Si solo puedes copiar una cosa de este módulo, copia el orden.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un colegio de Infantil y Primaria de una línea, en seis semanas, copiando el orden de Estonia</p><div class="bloque__cuerpo"><p>Semana 1: el claustro identifica tres problemas reales (no tres herramientas). Semana 2: formación común de dos horas sobre qué es y qué no es un modelo, con datos y riesgos. Semanas 3-4: cada ciclo elige un uso pequeño y lo prueba con un producto del alumno. Semana 5: puesta en común de lo que funcionó y de lo que no, con evidencias. Semana 6: decisión escrita sobre qué se mantiene, qué se ajusta y qué se retira. No se ha comprado nada todavía; se ha construido criterio y se ha generado la primera evidencia interna.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Ficha de transferencia de un caso</p><div class="bloque__cuerpo"><p>Duración: 20-25 minutos.</p>
+<ol>
+<li>Elige un caso de esta lección o de la página <a href="proyectos.html">Proyectos reales</a>.</li>
+<li>Rellena una ficha de siete líneas: problema que resolvía, población, producto final, herramientas, formación previa, datos que publica y coste declarado.</li>
+<li>Marca qué es copiable en tu centro y qué depende de condiciones que no tienes.</li>
+<li>Escribe la primera acción que harías el lunes y la que no harías hasta tener datos.</li>
+</ol>
+<p>Entregable: la ficha de siete líneas y dos acciones. Si no puedes rellenar la columna de datos, escribe "sin dato" y anota qué habría que medir.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Enamorarse del caso y no del problema</p><div class="bloque__cuerpo"><p>Copiar el proyecto de otro centro sin su problema es como copiar una receta sin tener los ingredientes. Peque Fotos funciona porque el equipo partió de un diagnóstico y tenía un producto final claro; si tu centro no tiene el mismo problema, la misma actividad será un taller vistoso sin aprendizaje. Empieza por el problema y elige después el caso que más se le parezca.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> escribe en una hoja los tres problemas que más duelen en tu ciclo o departamento sin nombrar ninguna herramienta (por ejemplo: "las adaptaciones para el alumnado con TEA de 2º de Primaria nos llevan una tarde por semana"). Es la semana 1 del ejemplo, hecha por ti.</p>
+<p><strong>Esta semana:</strong> lleva esa lista a la próxima reunión de ciclo, de departamento o de equipo docente de FP y pide que cada persona marque el problema que priorizaría. Anota cuál gana y qué caso de la página <a href="proyectos.html">Proyectos reales</a> se le parece más.</p>
+<p><strong>Para pensar:</strong> ¿qué proyecto has admirado por su producto visible sin saber si tenía evaluación detrás? ¿Qué depende hoy solo de ti en tu centro y desaparecería con tu traslado?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://tihupe.ee/en/3385/">AI Leap: balance del primer año</a> — TI-Hüpe, 2026.</li>
+<li><a href="https://intef.es/experiencias_edu/peque-fotos%f0%9f%8f%86/">Peque Fotos, Experiencias Educativas Inspiradoras</a> — INTEF, 2025.</li>
+<li><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8300721">Corea del Sur: libros digitales rebajados a material educativo</a> — KBS, 2025.</li>
+<li><a href="https://oei.int/oficinas/uruguay/noticias/ia-en-accion-continua-avanzando-en-uruguay-con-nuevas-instancias-de-implementacion-y-formacion-docente/">IA en Acción en Uruguay</a> — OEI, 2026.</li>
+<li><a href="https://news.harvard.edu/gazette/story/2026/09/taming-the-duck-for-starters/">Taming the Duck: cómo Harvard ajustó CS50.ai</a> — Harvard Gazette, 2026.</li>
+<li><a href="https://www.nber.org/papers/w35620">One Click Away: Khanmigo</a> — NBER, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-8-2" data-leccion="leccion-8-2" data-numero="8.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 8.2</p><h2>Plan de IA de centro</h2><button type="button" class="check" data-progreso="modulo-08#leccion-8-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En la mayoría de los centros la IA no entra por un plan: entra por la cuenta personal de cuatro profesores, por una licencia que alguien pagó con la tarjeta del departamento y por un grupo de WhatsApp donde se cuelgan pantallazos de exámenes corregidos. Cuando llega la primera queja de una familia o la primera petición de la inspección, nadie sabe quién decidió qué. Un plan de centro no es burocracia: es la diferencia entre un centro que controla sus decisiones y uno que las descubre por sorpresa.</p>
+<h3>Gobernanza mínima: cuatro piezas</h3>
+<p>No necesitas un departamento de IA. Necesitas cuatro piezas que funcionen con el equipo que ya tienes.</p>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Quién</th>
+<th>Qué hace</th>
+<th>Evidencia que deja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable de IA del centro</td>
+<td>Dirección o coordinación TIC, con nombre y apellidos</td>
+<td>Canaliza decisiones, firma el registro, escala al DPO y a inspección</td>
+<td>Nombramiento y acta</td>
+</tr>
+<tr>
+<td>Comisión de IA</td>
+<td>Dirección, coordinación TIC, jefatura de estudios, orientación y una persona del claustro</td>
+<td>Prioriza usos, revisa riesgos, aprueba pilotos</td>
+<td>Acta de reunión trimestral</td>
+</tr>
+<tr>
+<td>Registro de herramientas</td>
+<td>El responsable, con apoyo de la comisión</td>
+<td>Nombre, finalidad, datos, contrato, responsable, fecha de revisión</td>
+<td>Tabla viva, versionada</td>
+</tr>
+<tr>
+<td>Canal de dudas e incidentes</td>
+<td>Una persona y un correo</td>
+<td>Responde en plazo, registra incidentes</td>
+<td>Registro de consultas e incidentes</td>
+</tr>
+</tbody>
+</table>
+<p>La cuarta pieza es la que más falta en los centros y la que más problemas evita. Si un docente no sabe a quién preguntar antes de pegar un examen con nombres, lo pegará. Si sabe que hay un canal con respuesta en 48 horas, lo consultará.</p>
+<h3>Inventario y análisis de riesgos</h3>
+<p>Antes de aprobar ningún uso, el centro inventaría lo que ya se está usando, aunque sea con cuentas personales. Sin inventario no hay política: hay deseos.</p>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Datos implicados</th>
+<th>Riesgo principal</th>
+<th>Decisión posible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preparar materiales y exámenes sin datos de alumnos</td>
+<td>Ninguno personal</td>
+<td>Calidad y derechos de autor</td>
+<td>Permitido con revisión docente</td>
+</tr>
+<tr>
+<td>Corregir producciones con rúbrica</td>
+<td>Textos de alumnos, posibles datos identificativos</td>
+<td>RGPD: subida de datos personales, transferencia internacional</td>
+<td>Permitido solo anonimizado y con herramienta aprobada</td>
+</tr>
+<tr>
+<td>Analizar resultados de una prueba</td>
+<td>Datos académicos y de salud si hay adaptaciones</td>
+<td>Datos de categorías especiales, reidentificación</td>
+<td>Prohibido fuera de herramientas del centro con contrato</td>
+</tr>
+<tr>
+<td>Generar imágenes o voces para materiales</td>
+<td>Imagen o voz de menores</td>
+<td>Derechos de imagen y voz, suplantación</td>
+<td>Solo con autorización y etiquetado de contenido sintético</td>
+</tr>
+<tr>
+<td>Sistema que condiciona evaluación o acceso</td>
+<td>Datos de trayectoria educativa</td>
+<td>Alto riesgo del anexo III del AI Act</td>
+<td>Exige requisitos y, desde 2027, FRIA</td>
+</tr>
+<tr>
+<td>Agentes con acceso a plataformas del centro</td>
+<td>Credenciales y datos de alumnado</td>
+<td>Autonomía, exfiltración, errores compuestos</td>
+<td>Prohibido sin supervisión humana y mínimo privilegio</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Una profesora de 1º de Bachillerato corrige los comentarios de texto pegándolos en su cuenta gratuita de un chatbot. "Tranquilos", dice, "borro el nombre de la cabecera". ¿Basta con eso para que el uso sea correcto según la tabla?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No. La fila "Corregir producciones con rúbrica" exige dos condiciones: anonimizar y usar una herramienta aprobada. Borrar la cabecera no anonimiza si el texto menciona la familia, el barrio o una situación de salud, y una cuenta personal gratuita no es una herramienta aprobada con contrato de datos. Por eso el inventario y el canal de dudas van antes que la política: casi nadie lo hace con mala intención, lo hace porque nadie le dijo dónde preguntar.</p></details></div></aside>
+<h3>Fases: de 30 días a dos años</h3>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Qué se hace</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-30 días</td>
+<td>Inventario, responsable, registro y canal de dudas</td>
+<td>Registro de herramientas y nombramiento</td>
+</tr>
+<tr>
+<td>30-90 días</td>
+<td>Política de uso aceptable, formación común y primer piloto</td>
+<td>Anexo de una página al Plan Digital de Centro</td>
+</tr>
+<tr>
+<td>6 meses</td>
+<td>Dos o tres usos consolidados, indicadores y revisión de riesgos</td>
+<td>Informe trimestral y decisión sobre compras</td>
+</tr>
+<tr>
+<td>2 años</td>
+<td>Formación por niveles, evaluación de impacto y actualización normativa</td>
+<td>Plan revisado, con altas y bajas de herramientas</td>
+</tr>
+</tbody>
+</table>
+<p>El Plan Digital de Centro es el paraguas natural: la política de IA puede ser un anexo suyo, aprobado por el consejo escolar, con fecha de revisión. Si tu centro está en la Comunitat Valenciana, el canal formal para validar herramientas es Appsedu; si no, el equivalente autonómico.</p>
+<h3>Qué contiene el plan de una página</h3>
+<ul>
+<li><strong>Finalidad:</strong> para qué usamos IA y para qué no (tres líneas).</li>
+<li><strong>Alcance:</strong> quién puede usar qué y con qué datos.</li>
+<li><strong>Gobernanza:</strong> responsable, comisión, registro y canal.</li>
+<li><strong>Datos:</strong> base jurídica, anonimización, herramientas con contrato, prohibiciones.</li>
+<li><strong>Evaluación:</strong> cómo se usa la IA en evaluación y quién decide la nota.</li>
+<li><strong>Transparencia:</strong> cómo se informa al alumnado y a las familias y cómo se declara el uso.</li>
+<li><strong>Formación:</strong> itinerario del claustro y horas.</li>
+<li><strong>Pilotos:</strong> qué se prueba, con qué indicadores y cuándo se decide.</li>
+<li><strong>Presupuesto:</strong> licencias, formación y tiempo.</li>
+<li><strong>Revisión:</strong> fecha y responsable de actualizarla.</li>
+</ul>
+<p>Como referencia, el modelo de declaración de uso de IA de la Guía del INTEF v2.0 (septiembre de 2026) y los marcos de UNESCO son buenas plantillas para las secciones de transparencia y formación.</p>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">legal Fechas que no puedes confundir</p><div class="bloque__cuerpo"><p>A 28 de octubre de 2026: desde el 2 de febrero de 2025 están vigentes las prohibiciones del artículo 5 y la obligación de alfabetización en IA del artículo 4 del Reglamento (UE) 2024/1689. Desde el 2 de agosto de 2026 se aplican las obligaciones de transparencia para sistemas nuevos, con plazo puente hasta el 2 de diciembre de 2026 para los que ya estaban comercializados antes de esa fecha. El Reglamento (UE) 2026/1744, en vigor desde el 27 de julio de 2026, retrasa las obligaciones de alto riesgo del anexo III —donde está la educación— al 2 de diciembre de 2027. La evaluación de impacto en derechos fundamentales (FRIA, artículo 27) será exigible a los centros públicos que desplieguen sistemas de alto riesgo desde esa fecha. El proyecto de ley español de IA sigue en tramitación: no lo cites como ley vigente. Y el RGPD no se ha aplazado: es el riesgo que ya tienes hoy.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">El centro no es &quot;proveedor&quot;, es responsable del despliegue</p><div class="bloque__cuerpo"><p>El AI Act diferencia entre quien desarrolla y pone en el mercado un sistema (proveedor) y quien lo usa en su actividad (responsable del despliegue). Tu centro no fabrica IA, pero sí decide qué sistema usa, para qué y con qué datos; por eso asume obligaciones de transparencia, supervisión humana y, en alto riesgo, FRIA. La consecuencia práctica es que la política no puede ser un documento genérico: tiene que nombrar cada uso y cada herramienta.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El plan de un colegio de Primaria de dos líneas</p><div class="bloque__cuerpo"><p>Un colegio público de Primaria con 36 docentes quiere pasar de usos sueltos a un plan. En 30 días: la dirección nombra responsable a la coordinadora TIC, se hace un inventario y se descubre que hay 14 cuentas gratuitas y dos licencias pagadas sin contrato de datos. En 60 días: se aprueba una política de una página, se prohíben las cuentas personales con datos de alumnos y se habilita un canal de dudas. En 90 días: formación común de dos horas, un piloto en Lengua de 4º con feedback y otro en Matemáticas de 6º con generación de variantes, ambos con línea base y criterios de decisión. En seis meses: se presentan los dos informes al claustro y se decide mantener uno, ajustar otro y no comprar nada más hasta el curso siguiente. Lo relevante no es el documento: es que cada paso deja un acta y un responsable.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Redacta el anexo de una página</p><div class="bloque__cuerpo"><p>Duración: 25-30 minutos.</p>
+<ol>
+<li>Copia las diez secciones del plan en una tabla de dos columnas: sección y contenido.</li>
+<li>Rellena finalidad, alcance, gobernanza y datos con la situación real de tu centro.</li>
+<li>Elige un piloto y escribe sus indicadores y su criterio de retirada.</li>
+<li>Marca con rojo lo que no puedes responder sin consultar al DPO, a dirección o a inspección.</li>
+</ol>
+<p>Entregable: una página más un anexo de registro de herramientas con cinco filas. Es el documento que llevarías a la primera reunión de la comisión.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Comprar licencias antes de la política</p><div class="bloque__cuerpo"><p>Una licencia institucional sin política de uso es un riesgo con factura: no define quién puede usarla, con qué datos ni con qué finalidad. El orden correcto es inventario, política, formación y después compra. Si la compra llega antes, la política se convierte en un trámite para justificar lo ya decidido.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Política de uso aceptable de IA del centro</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Redacta una política de uso aceptable de IA para un centro educativo, en una página y con estas secciones: finalidad; usos permitidos; usos que requieren aprobación; usos prohibidos; datos y protección; evaluación y autoría; transparencia con familias; formación; registro de herramientas; revisión y responsable. Contexto: {etapa y titularidad}, {n.º de docentes}, {herramientas que ya se usan}. Marco de referencia: RGPD, AI Act (prohibiciones y transparencia ya vigentes, alto riesgo en 2027) y guía del INTEF v2.0. Tono claro, sin jerga legal innecesaria. Si falta un dato, marca [completar]. Termina con un checklist de diez preguntas para el docente.</code></pre></div>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La política no prohíbe: decide y registra</p><div class="bloque__cuerpo"><p>Una política que solo dice "no" no se cumple: se esquiva con cuentas personales. Una política útil distingue usos permitidos, usos con condiciones y usos prohibidos, y deja registro de cada decisión. El objetivo no es controlar al profesorado, es que el centro pueda responder de lo que hace.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> haz tu propio inventario: anota cada herramienta de IA que has usado este mes, con qué cuenta (personal o del centro) y qué datos le diste. Marca en rojo las filas que la tabla de riesgos no te permitiría.</p>
+<p><strong>Esta semana:</strong> pregunta a dirección quién es el responsable de IA y cuál es el canal de dudas. Si no existen, propón en la CCP o en la reunión de coordinación (en un CEIP, en un IES o en un centro de FP) arrancar la fase de 0-30 días con tu inventario como primer ejemplo.</p>
+<p><strong>Para pensar:</strong> ¿qué dato de alumnado has pegado alguna vez en una herramienta sin pensarlo dos veces? Si tu centro aprobara mañana la política de una página, ¿qué uso tuyo pasaría de "permitido" a "condicionado"?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">Reglamento (UE) 2024/1689 (AI Act)</a> — EUR-Lex.</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">Reglamento (UE) 2026/1744, Ómnibus de IA</a> — EUR-Lex, 24-07-2026.</li>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 08-09-2026.</li>
+<li><a href="https://www.aepd.es/guias/orientaciones-ia-agentica.pdf">Orientaciones sobre IA agéntica y protección de datos</a> — AEPD, 2026.</li>
+<li><a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">Decreto 96/2026: texto completo</a> — INAP, 2026.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-8-3" data-leccion="leccion-8-3" data-numero="8.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 8.3</p><h2>Liderazgo y formación docente</h2><button type="button" class="check" data-progreso="modulo-08#leccion-8-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Recuerda la última formación de dos horas con demos: todo el mundo salió entusiasmado y el lunes nadie hizo nada distinto en su aula. Un plan de IA impecable no sirve si el claustro lo vive como una imposición, y la formación es el punto donde se gana o se pierde la implantación: no por el número de horas, sino por si cambia lo que ocurre el lunes en el aula. Y ahí hay una mala noticia y una buena. La mala: lo que acabas de recordar no fue mala suerte, porque una charla de dos horas con una demo no cambia la práctica. La buena: hay formatos baratos y probados que sí lo hacen, y no requieren consultoría externa.</p>
+<h3>Cómo aprende un claustro</h3>
+<p>La evidencia sobre desarrollo profesional es bastante consistente: funcionan los programas que construyen conocimiento, motivan, desarrollan técnicas concretas y ayudan a que se arraiguen en la práctica. No funcionan los eventos aislados sin seguimiento. Traducido a un centro:</p>
+<table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Para qué sirve</th>
+<th>Límite</th>
+<th>Coste en tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micro-formación de 20 minutos en claustro</td>
+<td>Introducir un uso concreto y un criterio</td>
+<td>Sin práctica posterior se olvida</td>
+<td>Bajo</td>
+</tr>
+<tr>
+<td>Comunidad de práctica (grupo de 4-8 docentes)</td>
+<td>Resolver problemas reales y compartir materiales</td>
+<td>Necesita moderación y calendario</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>Parejas de observación (mentoring)</td>
+<td>Cambiar la práctica del que menos experiencia tiene</td>
+<td>Requiere confianza y acuerdos</td>
+<td>Medio</td>
+</tr>
+<tr>
+<td>Curso con tarea aplicada</td>
+<td>Aprender un flujo completo con entregable</td>
+<td>Sin tarea real, se queda en teoría</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td>Autoformación con una entrada diaria</td>
+<td>Bajar la barrera inicial</td>
+<td>No sustituye la práctica guiada</td>
+<td>Muy bajo</td>
+</tr>
+</tbody>
+</table>
+<p>Los casos reales confirman el patrón. En Estonia, aproximadamente dos tercios de los centros pusieron en marcha comunidades profesionales de aprendizaje y el propio programa señala que el cambio más importante fue que los claustros empezaron a discutir para qué sirven los deberes, el feedback y la evaluación. En la Universitat Politècnica de València llevan desde octubre de 2021 con un programa propio: 27 cursos, 424 horas y más de 2.500 matrículas de profesorado, sin tocar los planes de estudio hasta tener al claustro formado. En la UOC, la formación que mejoró la conciencia crítica combinó información clara con debate guiado, no una demo.</p>
+<h3>Itinerarios por perfil</h3>
+<p>No todo el claustro necesita lo mismo. Un itinerario por niveles evita dos errores: aburrir al que ya sabe y perder al que empieza.</p>
+<table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Punto de partida</th>
+<th>Trimestre 1</th>
+<th>Trimestre 2</th>
+<th>Trimestre 3</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Novel</td>
+<td>No usa IA o solo el chat</td>
+<td>Formación común: qué es, qué no es, datos y límites</td>
+<td>Un flujo propio (materiales o comunicación)</td>
+<td>Un segundo flujo con revisión</td>
+<td>Dos flujos documentados</td>
+</tr>
+<tr>
+<td>Intermedio</td>
+<td>Usa IA sin criterio estable</td>
+<td>Auditoría de sus prompts y materiales</td>
+<td>Evaluación y feedback con rúbrica</td>
+<td>Un piloto con línea base</td>
+<td>Un piloto informado</td>
+</tr>
+<tr>
+<td>Avanzado</td>
+<td>Diseña, comparte y forma</td>
+<td>Asistente con documentos propios</td>
+<td>Automatización sin datos sensibles</td>
+<td>Formación a otros</td>
+<td>Un asistente validado y una sesión impartida</td>
+</tr>
+<tr>
+<td>Dirección y coordinación</td>
+<td>Decide y responde</td>
+<td>Registro de herramientas y política</td>
+<td>Plan de formación y pilotos</td>
+<td>Evaluación de impacto y compras</td>
+<td>Plan aprobado y revisado</td>
+</tr>
+</tbody>
+</table>
+<p>El Marco de Referencia de la Competencia Digital Docente (MRCDD) da cobertura institucional a este itinerario, y el marco de competencias en IA para docentes de UNESCO ofrece una progresión útil: adquirir, profundizar y crear, con 15 competencias en cinco dimensiones (mentalidad centrada en el ser humano, ética, fundamentos y aplicaciones, pedagogía y desarrollo profesional).</p>
+<h3>Resistencias legítimas y cómo abordarlas</h3>
+<p>No toda resistencia es tecnofobia. Hay objeciones que tienen razón y merecen respuesta, no superación.</p>
+<table>
+<thead>
+<tr>
+<th>Objeción</th>
+<th>Por qué es legítima</th>
+<th>Qué ofrecer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"No tengo tiempo"</td>
+<td>La formación suele sumarse al trabajo, no sustituirlo</td>
+<td>Micro-formación en horario de claustro y tareas aplicadas al aula</td>
+</tr>
+<tr>
+<td>"No quiero que mis datos acaben quién sabe dónde"</td>
+<td>Los contratos no siempre están claros</td>
+<td>Registro de herramientas, canal de dudas y política escrita</td>
+</tr>
+<tr>
+<td>"¿Me van a evaluar con una máquina?"</td>
+<td>Es una amenaza real a la autonomía profesional</td>
+<td>Decisión docente y supervisión humana por escrito</td>
+</tr>
+<tr>
+<td>"Mis alumnos ya no piensan"</td>
+<td>La evidencia sobre dependencia existe, aunque sea emergente</td>
+<td>Diseño con fricción: pensar antes de consultar, explicar después</td>
+</tr>
+<tr>
+<td>"Es otra moda que pasará"</td>
+<td>El sector tiene mucho humo y poca evaluación</td>
+<td>Datos del piloto propio y criterios de retirada</td>
+</tr>
+<tr>
+<td>"No hay dispositivos suficientes"</td>
+<td>Es un límite material real</td>
+<td>Alternativas sin dispositivo y uso del equipamiento del centro</td>
+</tr>
+<tr>
+<td>"Esto no está en mis condiciones de trabajo"</td>
+<td>La carga y las condiciones son negociables</td>
+<td>Acuerdos claros, voluntariedad en la experimentación y reconocimiento</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>"El profesor de Física y Química que en cada claustro repite 'no quiero que mis datos ni los de mis alumnos acaben quién sabe dónde' está frenando la implantación, y lo mejor es convencerle con una buena demo."</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. Su objeción es legítima: los contratos no siempre están claros. Una demo no responde a esa duda; un registro de herramientas, un canal de dudas y una política escrita sí. Bien escuchado, ese compañero te está haciendo la auditoría de datos gratis, y suele convertirse en el aliado más exigente del plan.</p></details></div></aside>
+<h3>Indicadores de formación que no son asistencia</h3>
+<p>La asistencia mide presencia, no aprendizaje ni cambio. Estos indicadores son más incómodos y más útiles:</p>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Cómo se mide</th>
+<th>Meta realista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docentes con un flujo integrado en su programación</td>
+<td>Revisión de programaciones y muestreo</td>
+<td>Un tercio del claustro el primer curso</td>
+</tr>
+<tr>
+<td>Pilotos con línea base y criterios</td>
+<td>Registro de la comisión</td>
+<td>Uno por ciclo o departamento</td>
+</tr>
+<tr>
+<td>Uso real de la herramienta</td>
+<td>Registro de sesiones, no autoinforme</td>
+<td>Depende del uso previsto</td>
+</tr>
+<tr>
+<td>Tiempo ahorrado</td>
+<td>Cronometraje de una tarea antes y después</td>
+<td>Medido en una tarea concreta</td>
+</tr>
+<tr>
+<td>Calidad de materiales</td>
+<td>Muestra revisada contra rúbrica</td>
+<td>Sin errores factuales ni datos filtrados</td>
+</tr>
+<tr>
+<td>Incidencias de datos</td>
+<td>Registro del canal</td>
+<td>Cero subidas con datos identificables</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">10 horas para 82.000 docentes</p><div class="bloque__cuerpo"><p>La Comunitat Valenciana ha articulado su estrategia de IA en torno a una macroformación de 10 horas dirigida a 82.000 docentes, concebida como una alfabetización común, más formación por etapas, equipos directivos, FP y un CEFIRE específico de IA y Pensamiento Computacional. La cifra es la que comunica la propia Conselleria en octubre de 2026; los resultados de aprendizaje del plan no están publicados. Como dato de diseño es potente: una base común y corta para todos, antes de la especialización.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Formación con marco, no con catálogo</p><div class="bloque__cuerpo"><p>El MRCDD, el marco de UNESCO y la Guía del INTEF v2.0 comparten una idea: la competencia en IA no es saber usar herramientas, es saber decidir cuándo, para qué y bajo qué condiciones. Por eso una formación que solo enseña las cinco herramientas de moda deja al claustro indefenso en cuanto cambian las herramientas. La formación útil enseña criterios que sobreviven a la próxima actualización.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Micro-formación de 20 minutos que sí funciona</p><div class="bloque__cuerpo"><p>Formato probado en claustro: 5 minutos para un problema real (por ejemplo, "tardo 40 minutos en adaptar un examen para un alumno con dislexia"); 7 minutos para mostrar un flujo concreto en directo, con errores incluidos; 5 minutos para que cada docente lo pruebe con un material suyo; 3 minutos para acordar qué se prueba esta semana y dónde se pregunta. Sin diapositivas corporativas y sin promesas. Al final hay un entregable por persona y una fecha de revisión. La formación no termina al salir de la sala: termina cuando alguien vuelve con lo que probó.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña tu itinerario de tres trimestres</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Clasifica a tu claustro en tres perfiles (novel, intermedio, avanzado) sin poner nombres: porcentajes aproximados.</li>
+<li>Elige un formato por perfil y un entregable por trimestre.</li>
+<li>Define dos indicadores que no sean asistencia y cómo los vas a recoger.</li>
+<li>Anticipa las dos resistencias más probables y escribe la respuesta.</li>
+</ol>
+<p>Entregable: una tabla de tres trimestres por perfil, con formatos, entregables e indicadores. Si no cabe en una página, recorta: el plan que no se lee no se ejecuta.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Formar con demos de herramientas</p><div class="bloque__cuerpo"><p>La demo genera entusiasmo y no genera práctica. El docente sale pensando "qué bonito" y al lunes no sabe qué hacer distinto. La formación útil empieza por un problema del claustro, muestra un flujo concreto, exige una prueba pequeña y vuelve a reunirse para revisar lo que pasó. Si una formación no tiene una tarea entre sesiones, es un espectáculo, no formación.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> cuenta en la sala de profesores un flujo que te funcione (por ejemplo, cómo generas tres variantes de un problema de Matemáticas de 3º de ESO) e incluye el error que te dio la IA la última vez. Contar el fallo es lo que hace creíble el resto.</p>
+<p><strong>Esta semana:</strong> prepara una micro-formación de 20 minutos con la estructura 5-7-5-3 para tu próxima reunión de ciclo o departamento, a partir de un problema real del grupo (adaptar un texto de Ciencias Sociales de 5º de Primaria para un alumno con dislexia, preparar un caso práctico de un módulo de FP). Fija ya la fecha de revisión.</p>
+<p><strong>Para pensar:</strong> ¿en qué perfil del itinerario estás hoy y qué evidencia de logro te falta para pasar al siguiente? De tus propias resistencias a la IA, ¿cuál es legítima y cuál es comodidad?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/effective-professional-development">Effective Professional Development</a> — Education Endowment Foundation, guía con mecanismos de formación eficaz.</li>
+<li><a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/implementation">A School's Guide to Implementation</a> — EEF, implantación como proceso.</li>
+<li><a href="https://doi.org/10.54675/ZJTE2084">AI competency framework for teachers</a> — UNESCO, 2024.</li>
+<li><a href="https://comunica.gva.es/es/detalle?id=415733735&amp;site=373430869">Educación presenta su estrategia para formar a 82.000 docentes en IA</a> — Generalitat Valenciana, 02-10-2026.</li>
+<li><a href="https://www.uoc.edu/es/news/2025/formacion-en-ia-favorece-su-uso-critico">La formación en IA favorece un uso más crítico</a> — UOC, 2025.</li>
+<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-8042">Marco de Referencia de la Competencia Digital Docente</a> — BOE, 2022.</li>
+</ul></section>
+<section class="leccion" id="leccion-8-4" data-leccion="leccion-8-4" data-numero="8.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 8.4</p><h2>Ética aplicada y decisiones difíciles</h2><button type="button" class="check" data-progreso="modulo-08#leccion-8-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Las decisiones éticas no llegan con un dilema de manual: llegan un martes por la tarde, cuando un proveedor ofrece una demo gratis, una familia pide explicaciones por una foto generada y un compañero pregunta si puede usar un detector. En esos momentos no hay tiempo para leer un tratado: hay que decidir, documentar y poder explicarlo. Esta lección te da un marco de seis pasos y ocho dilemas con decisiones razonadas para que no improvises los próximos.</p>
+<h3>El marco de decisión en seis pasos</h3>
+<p>El orden importa: primero lo legal, después lo pedagógico, después los datos. Si empiezas por la herramienta, ya has perdido.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Pregunta</th>
+<th>Qué produce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Legal</td>
+<td>¿Está permitido? ¿Es alto riesgo? ¿Hay obligaciones ya vigentes?</td>
+<td>Una respuesta sí/no/condicional con norma</td>
+</tr>
+<tr>
+<td>2. Pedagógico</td>
+<td>¿Mejora el aprendizaje o solo el espectáculo? ¿Qué tarea cambia?</td>
+<td>Una justificación didáctica</td>
+</tr>
+<tr>
+<td>3. Datos</td>
+<td>¿Qué datos entran y salen? ¿Base jurídica? ¿Se pueden anonimizar?</td>
+<td>Un anexo de datos</td>
+</tr>
+<tr>
+<td>4. Equidad</td>
+<td>¿Quién gana y quién pierde? ¿Qué alternativa hay sin dispositivo o sin IA?</td>
+<td>Un análisis por subgrupos</td>
+</tr>
+<tr>
+<td>5. Transparencia</td>
+<td>¿Cómo lo sabrán el alumnado y las familias? ¿Está etiquetado?</td>
+<td>Un plan de comunicación</td>
+</tr>
+<tr>
+<td>6. Reversibilidad</td>
+<td>¿Cómo se retira si falla? ¿Qué se pierde al deshacerlo?</td>
+<td>Un plan de salida</td>
+</tr>
+</tbody>
+</table>
+<h3>Ocho dilemas reales</h3>
+<table>
+<thead>
+<tr>
+<th>Dilema</th>
+<th>Tensión</th>
+<th>Decisión razonada</th>
+<th>Base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vigilancia de exámenes con IA</td>
+<td>Seguridad del examen frente a derechos del alumnado</td>
+<td>No usar sistemas que infieran emociones o comportamiento; evaluación en presencia y con evidencias de proceso</td>
+<td>El artículo 5 del AI Act prohíbe inferir emociones en centros educativos; la vigilancia entra en alto riesgo</td>
+</tr>
+<tr>
+<td>Datos de salud o NEAE</td>
+<td>Adaptar mejor frente a categorías especiales</td>
+<td>No subirlos a herramientas externas; trabajar con seudónimos y con el equipo de orientación</td>
+<td>RGPD: categorías especiales y minimización</td>
+</tr>
+<tr>
+<td>Traducción automática para familias</td>
+<td>Inclusión frente a calidad y derechos lingüísticos</td>
+<td>Usarla como apoyo interno, revisar y no sustituir la comunicación oficial; ofrecer versión humana cuando haya decisiones importantes</td>
+<td>Transparencia y equidad</td>
+</tr>
+<tr>
+<td>Sesgos en materiales generados</td>
+<td>Rapidez frente a representación justa</td>
+<td>Revisar siempre estereotipos, roles y ejemplos; contraste con fuentes; diversidad explícita en el encargo</td>
+<td>UNESCO: sesgos y no discriminación</td>
+</tr>
+<tr>
+<td>Voces sintéticas e imágenes de menores</td>
+<td>Motivación frente a derechos de imagen y voz</td>
+<td>Autorización escrita, etiquetado de contenido sintético y prohibición de clonar la voz del alumnado</td>
+<td>LOPDGDD y derechos de imagen</td>
+</tr>
+<tr>
+<td>Regalo de licencias</td>
+<td>Oportunidad frente a conflicto de interés</td>
+<td>Aceptar solo con condiciones escritas, sin exclusividad y con piloto evaluable; registrar la decisión</td>
+<td>Transparencia y contratación</td>
+</tr>
+<tr>
+<td>Presión comercial</td>
+<td>Innovación frente a independencia</td>
+<td>No decidir en la demo; pedir datos, contrato y evaluación; comparar alternativas</td>
+<td>Gobernanza</td>
+</tr>
+<tr>
+<td>Alumnado vulnerable y brecha</td>
+<td>Acceso frente a exposición</td>
+<td>Alternativa sin IA, sin dispositivo personal si no procede, y no etiquetar al alumnado por su uso</td>
+<td>Equidad y segunda brecha digital</td>
+</tr>
+</tbody>
+</table>
+<p>Ninguna de estas decisiones se toma "porque la IA es buena" ni "porque la IA es mala". Se toman con el marco y se documentan para que otra persona pueda revisarlas.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Qué falla en esta propuesta?</p><div class="bloque__cuerpo"><p>El profesor de Música de 2º de ESO quiere que cada grupo produzca para el festival de fin de curso una canción cantada con la voz clonada de un compañero. "Es motivador y las familias lo van a adorar". Pasa la propuesta por el marco de seis pasos. ¿Qué decides?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No se clona la voz del alumnado: la tabla lo marca como prohibición por derechos de imagen y voz (LOPDGDD) y riesgo de suplantación (pasos 1 y 3), y una voz clonada no se "deshace" al terminar el festival (paso 6). La motivación es legítima, así que la decisión no es "no" sin más: voces sintéticas genéricas, autorización escrita si se usan otras grabaciones, contenido etiquetado como sintético y comunicación previa a las familias. El marco no prohíbe la actividad: cambia su diseño.</p></details></div></aside>
+<h3>Cómo documentar una decisión</h3>
+<p>Una ficha de decisión de una página evita discusiones meses después. Contiene: decisión, fecha y responsables; alternativas consideradas y por qué se descartaron; base legal y datos implicados; impacto en equidad y en alumnado vulnerable; cómo se comunica y a quién; cómo se revisa y cuándo; y el plan de salida. Se archiva con las actas y se revisa al trimestre. En un centro, la memoria institucional es lo que permite que la decisión no dependa de que la persona que la tomó siga en el centro.</p>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">legal Lo que ya está prohibido y lo que llega en 2027</p><div class="bloque__cuerpo"><p>El artículo 5 del AI Act, vigente desde el 2 de febrero de 2025, prohíbe entre otras prácticas la inferencia de emociones en centros educativos. La vigilancia de conducta prohibida en exámenes y la evaluación de resultados que condicionan la trayectoria educativa son supuestos de alto riesgo del anexo III: sus obligaciones se aplicarán desde el 2 de diciembre de 2027 y, desde entonces, los centros públicos que las desplieguen deberán hacer una evaluación de impacto en derechos fundamentales (FRIA, artículo 27). Esto no significa que hasta 2027 se pueda hacer cualquier cosa: el RGPD y la normativa educativa llevan años aplicándose, y la transparencia del artículo 50 ya está vigente para sistemas nuevos. Cuando una decisión no esté clara, la respuesta profesional es consultar al DPO o a la inspección antes de implantar.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">La ética no es una opinión: es una decisión documentada</p><div class="bloque__cuerpo"><p>Dos centros pueden decidir distinto sobre el mismo uso y los dos tener razón, si las circunstancias son distintas. Lo que no es aceptable es no decidir y que la decisión la tome la herramienta por defecto. Documentar no burocratiza: permite revisar, corregir y proteger a las personas que decidieron.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un centro recibe una propuesta de vigilancia de exámenes</p><div class="bloque__cuerpo"><p>Una empresa ofrece a un centro de FP con ciclos en modalidad a distancia una plataforma que "garantiza la integridad" de los exámenes online con reconocimiento facial y análisis del comportamiento. El equipo directivo aplica el marco: (1) legal: la vigilancia en exámenes figura en el anexo III y el análisis de emociones está prohibido en educación; (2) pedagógico: el problema real es que la evaluación actual se puede hacer con IA, no que el alumnado haga trampas; (3) datos: biometría de menores, categorías especiales y transferencia internacional; (4) equidad: penaliza a quien tiene peor cámara, peor conexión o condiciones de casa; (5) transparencia: habría que informar y aun así sería difícil justificarlo; (6) reversibilidad: si el sistema falla, se pierde el examen y la confianza. Decisión: no contratar, rediseñar la evaluación con defensa oral y evidencias de proceso. Queda documentada con las seis preguntas y las alternativas.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Resuelve un dilema con el marco de seis pasos</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Elige uno de los ocho dilemas o uno real de tu centro.</li>
+<li>Responde por escrito a los seis pasos, con "sin dato" donde no tengas información.</li>
+<li>Escribe la decisión en una frase, con las alternativas descartadas.</li>
+<li>Añade cómo la comunicarías a familias y a claustro, y cuándo la revisarías.</li>
+</ol>
+<p>Entregable: la ficha de una página con los seis pasos y la decisión. Si no puedes describir el plan de salida, la decisión no está terminada.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Decidir por miedo o por moda</p><div class="bloque__cuerpo"><p>"No usamos IA por si acaso" y "usamos todo lo que salga" son la misma decisión: no decidir. Las dos dejan al centro sin criterio y a los docentes solos con sus cuentas personales. La alternativa es incómoda y profesional: caso por caso, con marco, con evidencia y con revisión. No hace falta ser experto en tecnología para decidir bien: hace falta saber qué preguntar.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> piensa en la última decisión sobre IA que se tomó en tu centro (o que tomaste tú) sin dejar rastro y escríbela en tres líneas: qué se decidió, cuándo y quién. Es el primer borrador de una ficha de decisión.</p>
+<p><strong>Esta semana:</strong> aplica solo el paso 4 (equidad) a una actividad con IA que tengas prevista, por ejemplo una tarea de pronunciación en Inglés de 6º de Primaria con una app: ¿quién no tiene dispositivo o conexión en casa y cuál es su alternativa? Escribe la alternativa antes de lanzar la actividad.</p>
+<p><strong>Para pensar:</strong> ¿qué decisión sobre IA has tomado por miedo o por moda, y cómo la reformularías con los seis pasos? ¿Qué anotarías en tu portafolio como plan de salida de tu ecosistema de aula si algo fallara?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">Reglamento (UE) 2024/1689 (AI Act)</a> — EUR-Lex.</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">Reglamento (UE) 2026/1744 (Ómnibus de IA)</a> — EUR-Lex, 2026.</li>
+<li><a href="https://www.aepd.es/guias/orientaciones-ia-agentica.pdf">Orientaciones sobre IA agéntica y protección de datos</a> — AEPD, 2026.</li>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 2026.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">Decreto 96/2026: texto completo</a> — INAP, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-8-5" data-leccion="leccion-8-5" data-numero="8.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 8.5</p><h2>Tendencias 2026-2028 y hoja de ruta personal</h2><button type="button" class="check" data-progreso="modulo-08#leccion-8-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Cada lunes te llega otro boletín con "diez herramientas de IA que no puedes perderte" y otra captura al grupo del claustro con el modelo que lo cambia todo. El sector cambia cada mes y los cursos cada trimestre: si intentas seguir cada novedad, acabas agotado y sin criterio; si no sigues ninguna, descubres los cambios cuando te afectan. La salida es un mapa pequeño con seis tendencias que sí importan en educación, una lista de lo que puedes ignorar sin culpa y un plan de 90 días que puedas ejecutar sin pedir permiso a nadie.</p>
+<h3>Qué vigilar hasta 2028</h3>
+<table>
+<thead>
+<tr>
+<th>Tendencia</th>
+<th>Señal de 2026</th>
+<th>Qué preparar</th>
+<th>Qué no hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agentes dentro de suites y plataformas</td>
+<td>Protocolos de conexión de herramientas como MCP (estándar abierto desde noviembre de 2024) y agentes en las suites educativas</td>
+<td>Permisos, mínimo privilegio, supervisión humana y registro de acciones</td>
+<td>Dejar un agente con acceso a datos de alumnado sin control</td>
+</tr>
+<tr>
+<td>Modelos pequeños y locales</td>
+<td>Centros que ejecutan modelos abiertos en servidores propios, como el IES Dr. Lluís Simarro de Xàtiva con Gemma y Qwen</td>
+<td>Infraestructura, mantenimiento y criterios de privacidad</td>
+<td>Comprar hardware sin plan de uso ni soporte</td>
+</tr>
+<tr>
+<td>Evaluación auténtica</td>
+<td>Declaraciones de uso de IA, defensa oral y evidencias de proceso en lugar de detectores</td>
+<td>Rúbricas de proceso y tareas con contexto local</td>
+<td>Sancionar con un detector</td>
+</tr>
+<tr>
+<td>Marcos regulatorios</td>
+<td>AI Act con alto riesgo educativo en diciembre de 2027; FRIA; proyecto de ley español en tramitación; recomendación del Consejo de Europa de septiembre de 2026</td>
+<td>Calendario legal y documentación de decisiones</td>
+<td>Tratar como vigente lo que aún está en tramitación</td>
+</tr>
+<tr>
+<td>Coste energético y sostenibilidad</td>
+<td>La AIE calcula que un centro de datos típico de IA consume tanta electricidad como 100.000 hogares, y los mayores en construcción, veinte veces más</td>
+<td>Criterios de uso eficiente y de coste real</td>
+<td>Prometer "IA para todo" sin contar el coste</td>
+</tr>
+<tr>
+<td>Evidencia acumulada</td>
+<td>Ensayos independientes como el de Khanmigo; estudios de impacto nacionales pendientes, como el de Estonia con Tartu y Stanford</td>
+<td>Leer resultados nuevos y revisar decisiones</td>
+<td>Cambiar de estrategia con cada titular</td>
+</tr>
+</tbody>
+</table>
+<p>Hay dos tendencias que conviene mirar con lupa y escepticismo a la vez: los agentes y la evaluación automática. Los agentes prometen devolver horas, y los primeros datos serios de IA agéntica en educación todavía son escasos; los sistemas de evaluación automática pueden ser de alto riesgo y afectar a la trayectoria del alumno. En ambos casos, la pregunta profesional no es "¿mola?", sino "¿qué decide el sistema, con qué datos y quién responde si se equivoca?".</p>
+<h3>Qué ignorar con criterio</h3>
+<ul>
+<li>Los rankings de herramientas sin metodología y sin fecha.</li>
+<li>Las promesas de "personalización total" sin estudio independiente.</li>
+<li>Las cifras de precisión de detectores sin muestra ni condiciones.</li>
+<li>Los cursos que enseñan prompts secretos o "el truco que nadie te cuenta".</li>
+<li>Los productos que solo se demuestran en ferias y no se pueden pilotar.</li>
+<li>Las noticias sobre modelos que no llegan a la escuela en el curso en que se publican.</li>
+</ul>
+<p>No es desprecio a la innovación: es gestión de la atención. Cada hora que pasas leyendo titulares es una hora que no pasas probando algo pequeño en tu aula.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Esta semana tienes una sola hora para ponerte al día. En tu bandeja hay tres cosas: (a) un ranking de "las 50 mejores IA para docentes", sin fecha ni metodología; (b) el lanzamiento de un modelo nuevo que bate récords en pruebas técnicas; (c) la publicación de un estudio de impacto independiente, como el que preparan Tartu y Stanford sobre Estonia. ¿A cuál dedicas la hora?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>A la (c). Es la tendencia "evidencia acumulada": puede obligarte a revisar decisiones reales. La (a) está en la lista de lo que puedes ignorar sin culpa, y la (b) también, mientras ese modelo no llegue a la escuela este curso. Lo contraintuitivo es que la noticia más ruidosa suele ser la que menos cambia lo que harás el lunes.</p></details></div></aside>
+<h3>Hoja de ruta de 90 días para cuatro perfiles</h3>
+<table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Días 1-30</th>
+<th>Días 31-60</th>
+<th>Días 61-90</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docente de aula</td>
+<td>Un flujo propio (materiales o comunicación)</td>
+<td>Un uso con alumnado sin datos identificables</td>
+<td>Evaluar el uso con tres criterios</td>
+<td>Dos flujos documentados</td>
+</tr>
+<tr>
+<td>Coordinador TIC</td>
+<td>Inventario y registro de herramientas</td>
+<td>Política de una página y canal de dudas</td>
+<td>Formación común de dos horas</td>
+<td>Registro y política aprobados</td>
+</tr>
+<tr>
+<td>Jefe de estudios</td>
+<td>Revisión de evaluación y autoría</td>
+<td>Protocolo de integridad con evidencias de proceso</td>
+<td>Formación al claustro sobre evaluación auténtica</td>
+<td>Protocolo y sesión formativa</td>
+</tr>
+<tr>
+<td>Formador o asesor</td>
+<td>Mapa de necesidades por perfil</td>
+<td>Itinerario de tres trimestres</td>
+<td>Una micro-formación piloto con evaluación</td>
+<td>Itinerario y sesión evaluada</td>
+</tr>
+</tbody>
+</table>
+<h3>Mantenerse al día sin ahogarse</h3>
+<p>Un sistema sostenible son cinco fuentes de referencia y una hora a la semana: el informe anual AI Index de Stanford, las publicaciones de la OCDE y la UNESCO, la web del INTEF y la oferta del CEFIRE o de tu administración. Añade una comunidad de práctica real —no un grupo de 500 personas— y una revisión trimestral de tus decisiones. Las certificaciones de proveedores pueden ayudar a acreditar formación, pero no sustituyen a la evidencia ni a la práctica en el aula: úsalas como complemento, no como plan.</p>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Un centro de datos típico de IA consume como 100.000 hogares</p><div class="bloque__cuerpo"><p>La Agencia Internacional de la Energía (IEA) estima en su informe <em>Energy and AI</em> (abril de 2025) que un centro de datos típico dedicado a IA consume tanta electricidad como 100.000 hogares, y que los mayores que están en construcción consumirán veinte veces más. No es un argumento contra la IA: es un recordatorio de que cada promesa de "gratis e ilimitado" tiene un coste material que alguien paga.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El plan de 90 días de una coordinadora TIC</p><div class="bloque__cuerpo"><p>Días 1-30: inventario de herramientas y cuentas, con datos de uso y contratos; nombramiento del responsable; canal de dudas. Días 31-60: política de una página con usos permitidos, condicionados y prohibidos; plantilla de declaración de uso; revisión de dos herramientas con el DPO. Días 61-90: formación común de dos horas, dos pilotos por ciclo con línea base y criterios, y presentación al claustro de lo aprendido, incluido lo que no funcionó. Al final del trimestre, el centro tiene un registro, una política aprobada y dos informes de piloto. No ha comprado nada todavía; si compra, sabrá por qué.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Escribe tu plan de 90 días</p><div class="bloque__cuerpo"><p>Duración: 20-25 minutos.</p>
+<ol>
+<li>Identifica tu perfil (docente, coordinador TIC, jefe de estudios, formador).</li>
+<li>Copia la fila correspondiente de la tabla y ajústala a tu centro y a tu calendario.</li>
+<li>Añade un entregable verificable por cada mes: un documento, una formación o un piloto con datos.</li>
+<li>Escribe el día concreto de revisión y con quién lo compartes.</li>
+</ol>
+<p>Entregable: un calendario de 90 días con tres hitos y un responsable. Si no cabe en una pantalla, no es un plan: es una intención.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Hacer un plan a tres años que nadie va a leer</p><div class="bloque__cuerpo"><p>La planificación estratégica a tres años suena seria y suele acabar en un cajón. En un campo que cambia cada trimestre, el horizonte útil es de 90 días: un problema, un uso, una evidencia, una decisión. Los planes largos se reservan para la política de centro y el presupuesto; la práctica se planifica en ciclos cortos y se revisa con datos.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Seguir la actualidad sin ansiedad</p><div class="bloque__cuerpo"><p>No necesitas enterarte de cada lanzamiento el día que ocurre. Necesitas una revisión mensual de fuentes fiables y una revisión trimestral de decisiones. Si una novedad no cambia lo que haces, no era importante. Si cambia algo que haces, ya la habrás encontrado en la revisión. La fecha de cierre de datos de este curso es el 28 de octubre de 2026: todo lo que leas después de esa fecha puede haber cambiado, y comprobarlo forma parte del trabajo.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Plan personal de 90 días</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor de formación de un centro educativo. Mi perfil es {docente de aula / coordinador TIC / jefe de estudios / formador} y mi contexto es {etapa, centro, experiencia con IA, tiempo disponible}.
+
+Diseña un plan de 90 días con tres hitos mensuales, cada uno con: objetivo, acción concreta, entregable verificable, tiempo estimado y riesgo principal. Condiciones: nada de compras antes de la evaluación; incluir una acción con alumnado sin datos identificables; incluir una fuente de evidencia para revisar el plan. Formato: tabla de 3 filas y una lista final de 5 decisiones que debo tomar al terminar. Si falta un dato, pregúntamelo antes de inventarlo.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> date de baja de un boletín o silencia un grupo que solo te trae titulares, y reserva en tu calendario una hora fija a la semana para tus fuentes de referencia.</p>
+<p><strong>Esta semana:</strong> elige tus cinco fuentes y tu comunidad de práctica real: por ejemplo, la oferta del CEFIRE de tu zona y dos o tres docentes de otros centros que den tu misma materia (Educación Física en Primaria, un módulo de FP sanitaria, Lengua en Bachillerato). Escríbeles y fijad la primera revisión trimestral.</p>
+<p><strong>Para pensar:</strong> ¿qué novedad de los últimos meses te generó ansiedad y al final no cambió nada de lo que haces? ¿Qué hito de tu plan de 90 días te cuesta más comprometer con una fecha concreta, y por qué?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">The 2026 AI Index Report</a> — Stanford HAI, 2026.</li>
+<li><a href="https://www.iea.org/reports/energy-and-ai">Energy and AI</a> — Agencia Internacional de la Energía, 10-04-2025.</li>
+<li><a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a> — Anthropic, 2024.</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">Reglamento (UE) 2026/1744 (Ómnibus de IA)</a> — EUR-Lex, 2026.</li>
+<li><a href="https://www.aepd.es/guias/orientaciones-ia-agentica.pdf">Orientaciones sobre IA agéntica y protección de datos</a> — AEPD, 2026.</li>
+<li><a href="https://www.unesco.org/en/articles/what-you-need-know-about-unescos-new-ai-competency-frameworks-students-and-teachers">Qué necesitas saber sobre los marcos de competencia en IA de UNESCO</a> — UNESCO, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-8-6" data-leccion="leccion-8-6" data-numero="8.6"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 8.6</p><h2>Proyecto final: tu ecosistema de aula con IA</h2><button type="button" class="check" data-progreso="modulo-08#leccion-8-6" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>¿Cuántas formaciones has terminado con un certificado en la mano y ningún cambio en tu aula el lunes siguiente? Un curso sobre IA que termina con un examen de definiciones no cambia nada. Este termina con un artefacto: tu ecosistema de aula, es decir, un conjunto pequeño y documentado de herramientas, flujos, decisiones de datos y evaluación que puedes poner en marcha el próximo lunes y explicar a tu claustro en cinco minutos. No es un proyecto de fin de máster: es una pieza de trabajo profesional con criterios de aceptación claros.</p>
+<h3>El brief del proyecto final</h3>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Qué se entrega</th>
+<th>Criterio de aceptación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema real</td>
+<td>Una página: contexto, grupo, problema, evidencia de que existe</td>
+<td>El problema se puede observar y medir, no es "usar IA"</td>
+</tr>
+<tr>
+<td>Tres herramientas como máximo</td>
+<td>Ficha de cada una: para qué, datos, coste, alternativa</td>
+<td>Ninguna es imprescindible para el aprendizaje; hay plan B sin IA</td>
+</tr>
+<tr>
+<td>Una automatización</td>
+<td>Flujo de 3 pasos: entrada, proceso, salida, con control humano</td>
+<td>Se puede explicar en un diagrama y probar con datos ficticios</td>
+</tr>
+<tr>
+<td>Una política de datos</td>
+<td>Anexo de una página: qué datos, base jurídica, anonimización, quién accede</td>
+<td>Cero datos identificables en herramientas externas</td>
+</tr>
+<tr>
+<td>Un plan de evaluación</td>
+<td>Indicadores, línea base, criterios de decisión</td>
+<td>Incluye un criterio de retirada escrito antes de empezar</td>
+</tr>
+<tr>
+<td>Una declaración de uso</td>
+<td>Texto de 80-120 palabras para alumnado y familias</td>
+<td>Se entiende sin jerga y dice la verdad sobre lo que hace la IA</td>
+</tr>
+</tbody>
+</table>
+<p>El proyecto no se evalúa por la sofisticación técnica: se evalúa por la coherencia entre problema, diseño, datos y evaluación. Un proyecto con una sola herramienta y una evaluación honesta vale más que uno con diez herramientas y una demo.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Qué es un proyecto mínimo viable</p><div class="bloque__cuerpo"><p>No necesitas un curso entero. Un proyecto mínimo viable se hace en dos o tres semanas: un problema acotado, un flujo probado con dos o tres alumnos o con una clase, una hoja de datos y una revisión. Si tu proyecto necesita una licencia nueva, una integración con el LMS y una reunión con la consejería antes de empezar, no es mínimo: es un plan de centro. Empieza por lo que puedes hacer tú.</p></div></aside>
+
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Un profesor de 1º de FP Básica escribe en la primera fila del brief: "Problema: usar IA para motivar al alumnado del taller". ¿Pasa el criterio de aceptación? Si no, ¿cómo lo reescribirías?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No pasa: el criterio exige un problema que se pueda observar y medir, y "usar IA" es una solución, no un problema. Una versión aceptable describe lo que ocurre sin nombrar la herramienta, por ejemplo: "buena parte del grupo no entrega las fichas de taller a tiempo y no sé en qué paso se atasca", con el registro de entregas como evidencia. Solo después se decide si la IA tiene algo que aportar, y puede que la respuesta sea que no.</p></details></div></aside>
+<h3>Dos ejemplos completos</h3>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Primaria: adaptar tareas de Educación Física sin datos personales</p><div class="bloque__cuerpo"><p>Contexto: 6º de Primaria, 25 alumnos, tres niveles de competencia motriz y un alumno con movilidad reducida. Problema: preparar una misma tarea de lanzamientos en tres niveles y comunicar el progreso sin exponer datos del alumnado le cuesta al docente más tiempo que dar la sesión.</p>
+<p>Herramientas (tres): un asistente general para generar variantes de la tarea y rúbricas; un generador de imágenes para la señalética de las estaciones; una hoja de cálculo para registrar observaciones con códigos, no con nombres. Automatización de tres pasos: plantilla de prompt con contexto del grupo → generación de tres variantes con material y criterios → revisión del especialista y ajuste. Política de datos: nunca se suben nombres, diagnósticos ni fotos; el grupo se describe con códigos; la herramienta no tiene historial activado y se usa con cuenta del centro. Evaluación: tiempo de preparación antes y después; calidad de las adaptaciones revisadas por orientación con una lista de comprobación; percepción del alumnado con tres preguntas; equidad: existe la misma tarea en versión sin dispositivo. Criterio de retirada: si el tiempo no baja o la calidad de las adaptaciones empeora, se vuelve al formato anterior.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Secundaria: feedback de ensayos y defensa oral en 3º de ESO</p><div class="bloque__cuerpo"><p>Contexto: 3º de ESO, Historia, cuatro grupos de 28 alumnos. Problema: el feedback escrito de los ensayos llega tarde y el alumnado lo lee poco; además, la IA permite producir un texto sin aprender.</p>
+<p>Herramientas (tres): un asistente con rúbrica para generar comentarios sobre textos anonimizados; un cuaderno de fuentes para que el alumnado consulte documentos del tema; una rúbrica común en hoja de cálculo para registrar niveles por criterio. Automatización de tres pasos: textos anonimizados en lotes de cinco → comentarios con cita literal del criterio → revisión docente y comentario final de tres líneas. Política de datos: textos sin nombres, sin imágenes y con código de alumno; declaración de uso firmada por el alumnado y explicada a las familias; prohibido subir exámenes con datos identificativos. Evaluación: calidad del ensayo final con rúbrica y doble corrector ciego; defensa oral de tres minutos; borradores como evidencia de proceso; encuesta de carga; criterio de retirada: si la mejora no se mantiene en la tarea sin IA o si el tiempo de revisión aumenta, se retira el flujo automático.</p></div></aside>
+<h3>Cómo se relaciona con la rúbrica del curso</h3>
+<p>La rúbrica del proyecto final (al final de este módulo) tiene cinco criterios: pertinencia del problema, selección de herramientas y datos, calidad del flujo y de la automatización, evaluación del impacto y ética y transparencia. Se puntúa sobre evidencias: el documento del proyecto, el diagrama del flujo, el anexo de datos, la tabla de indicadores y la declaración de uso. No hay puntos por originalidad ni por número de herramientas; hay puntos por coherencia y por honestidad.</p>
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Escribe la ficha de tu proyecto final</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige un problema real de tu aula que puedas observar esta semana.</li>
+<li>Completa las seis filas del brief con una frase por celda.</li>
+<li>Dibuja el flujo de tu automatización en tres cajas: entrada, proceso, salida, y marca dónde hay control humano.</li>
+<li>Escribe el criterio de retirada y el plan B sin IA.</li>
+</ol>
+<p>Entregable: una página de proyecto más el diagrama del flujo. Si no puedes escribir el plan B, el proyecto no está listo: busca una versión más pequeña.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Un proyecto con doce herramientas</p><div class="bloque__cuerpo"><p>El error clásico del proyecto final es querer meter todo lo aprendido: un asistente, tres generadores, dos cuadernos, un agente y una plataforma. Ese proyecto no se implanta: se abandona en octubre. La restricción de tres herramientas no es una limitación del curso, es una decisión de diseño: cuanto menos superficie, menos datos expuestos, menos formación y más probabilidades de que el flujo se use de verdad. Si dudas, quita una herramienta.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> escribe el problema de tu proyecto final en una sola frase que no contenga la palabra "IA" y léesela a alguien que no sea docente. Si lo entiende y lo puede imaginar en un aula, la primera fila del brief está lista.</p>
+<p><strong>Esta semana:</strong> haz una prueba en seco de tu automatización con datos ficticios (cinco textos inventados de 3º de ESO, un grupo de Educación Física de 6º descrito solo con códigos) y anota cada punto en el que tuviste que corregir a la herramienta. Después ensaya la defensa de cinco minutos con un compañero o compañera.</p>
+<p><strong>Para pensar:</strong> si tuvieras que quitar una de tus tres herramientas, ¿cuál sería y qué perderías de verdad? ¿Qué pieza de tu portafolio muestra mejor cuánto ha cambiado tu práctica desde el problema que formulaste en el módulo 0?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 2026.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://arxiv.org/abs/2410.03017">Tutor CoPilot</a> — ejemplo de flujo con supervisión humana.</li>
+<li><a href="https://www.nber.org/papers/w35620">One Click Away: Khanmigo</a> — ejemplo de por qué hay que medir el uso real.</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">Reglamento (UE) 2024/1689 (AI Act)</a> — EUR-Lex.</li>
+<li><a href="proyectos.html">Proyectos reales</a> — página del curso con los casos filtrables.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-7"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li>Más de cuarenta proyectos documentados comparten un patrón: formar antes de abrir, integrar la ayuda en la tarea, poner la IA del lado del adulto, formar con debate, una plataforma y un problema que ya duele.</li>
+<li>El plan de IA de centro cabe en una página más anexos: gobernanza, registro de herramientas, canal de dudas, inventario de riesgos, formación, pilotos, indicadores y revisión.</li>
+<li>Las obligaciones legales no esperan a 2027: las prohibiciones y la alfabetización en IA están vigentes desde febrero de 2025 y la transparencia desde agosto de 2026; el alto riesgo del anexo III llega el 2 de diciembre de 2027.</li>
+<li>La formación cambia la práctica cuando incluye tarea aplicada, comunidad y seguimiento. La asistencia no es un indicador de nada.</li>
+<li>Los dilemas éticos se resuelven con un marco de seis pasos y una ficha de decisión. Lo que no se documenta no se puede revisar, y lo que no se revisa acaba decidiéndolo la herramienta.</li>
+<li>Un ecosistema de aula es pequeño a propósito: tres herramientas, un flujo, una política de datos y una evaluación honesta. Cuanto menos superficie, más probabilidades de que funcione.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He leído al menos tres proyectos completos y he rellenado la ficha de transferencia de uno.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo el inventario de herramientas y cuentas que se usan en mi centro, con datos y responsables.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Hay un responsable de IA y un canal de dudas con plazo de respuesta.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>La política de uso aceptable cabe en una página y distingue permitido, condicionado y prohibido.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>El registro de herramientas tiene fecha de revisión y una persona asignada.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo un itinerario de formación por perfiles con entregables, no solo horas.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He documentado una decisión ética con el marco de seis pasos y su plan de salida.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He escrito mi plan de 90 días con tres hitos y un responsable.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>La ficha de mi proyecto final incluye problema, tres herramientas, flujo, datos y evaluación.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>La rúbrica del proyecto está revisada y el criterio de retirada está escrito antes de empezar.</li>
+</ul>
+<h3>Cierre del curso</h3>
+<p>Al terminar estos nueve módulos tienes algo más que un catálogo de herramientas: tienes un método. Sabes explicar cómo funciona un modelo sin fórmulas, qué obliga la ley y qué no, cómo se escribe un prompt que devuelve trabajo utilizable, qué herramienta elegir y cuándo no elegir ninguna, qué es un agente y qué riesgos añade, cómo rediseñar tareas y evaluación, cómo leer la evidencia y cómo montar un plan de centro con gobernanza. Y tienes el artefacto que lo demuestra: tu ecosistema de aula, con sus datos, su evaluación y su declaración de uso.</p>
+<h3>Puente: lo que empieza al cerrar el curso</h3>
+<p>Aquí no hay módulo siguiente, y esa es la tensión que queda abierta: dentro de 90 días, ¿tu ecosistema de aula estará funcionando con datos o será otra carpeta bien ordenada en tu ordenador? La respuesta no está en otro curso. Está en ejecutar el plan de 90 días de la lección 8.5, con una persona del centro como testigo y una fecha de revisión en el calendario. Cuando llegue ese día, vuelve a hacer el autodiagnóstico de la lección 0.2 y compáralo con el que hiciste al empezar: lo que haya subido es lo que has aprendido; lo que no, tu próximo ciclo de 90 días. Y vuelve a este material cuando cambie algo: un modelo, una norma, una evidencia nueva. La fecha de cierre de datos de esta edición es el 28 de octubre de 2026; a partir de ahí, la actualización es parte del trabajo profesional. La <a href="evaluacion.html">Evaluación final</a> del curso recoge el examen y la rúbrica del proyecto; el <a href="radar.html">Radar de novedades</a> y la <a href="biblioteca-prompts.html">Biblioteca de prompts</a> están para el día a día.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-8"><h2>Reto de transferencia</h2><p>Ensamblas las piezas que construiste en los módulos 0 a 7 y las defiendes. Este reto es el proyecto final: deja de ser un ejercicio suelto y pasa a ser la integración de tu portafolio.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 8 · Tu ecosistema de aula ensamblado y defendido</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> el documento del proyecto final (4-6 páginas + anexo de datos) y una defensa de 5 minutos (vídeo o síncrona).</p>
+<p><strong>Cómo se hace:</strong> 1) Junta los artefactos 0-7 en el orden del brief de la lección 8.6. 2) Redacta el documento con el guion problema → stack → evidencia → riesgos → siguiente paso. 3) Graba o prepara la defensa de 5 minutos. 4) Pásalo por el marco de seis pasos de la lección 8.4 para resolver sus dilemas. 5) Somételo a la rúbrica (nivel 3+ en los cinco criterios).</p>
+<p><strong>Pruébalo en tu aula:</strong> la defensa ante un par (compañero o formador) cuenta como evidencia de validación externa.</p>
+<p><strong>Criterio de logro:</strong> nivel 3+ en los cinco criterios de la rúbrica oficial, evaluado por al menos un par.</p>
+<p><strong>Reflexión para el portafolio:</strong> repite el autodiagnóstico de la lección 0.2 y compara con el del módulo 0. ¿Qué competencia UNESCO subió más? ¿qué pieza del ecosistema es la más sólida y cuál la más débil?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-9"><h2>Evaluación del módulo</h2><p>Este módulo se evalúa por el proyecto final y por las evidencias de proceso: el plan de 90 días, la ficha de transferencia de un caso, la ficha de decisión ética y el borrador del plan de centro. El quiz comprueba decisiones: qué se hace primero, qué fecha es cuál, qué se copia de un proyecto y qué no. El proyecto final se puntúa con la rúbrica de cinco criterios y cuatro niveles que aparece al final de este archivo.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m08" data-total="8"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+<section class="seccion" id="sec-proyecto-final-tu-ecosistema-de-aula-con-10"><h2>Proyecto final: tu ecosistema de aula con IA</h2><h3>Qué tienes que entregar</h3>
+<p>Un documento de 4 a 6 páginas más un anexo de una página. El documento incluye: (1) problema y contexto; (2) ficha de las herramientas, con un máximo de tres; (3) diagrama del flujo de automatización con el punto de control humano; (4) tabla de indicadores con línea base y criterios de decisión; (5) declaración de uso de IA para alumnado y familias; (6) plan B sin IA. El anexo es la política de datos: qué datos se tratan, con qué base jurídica, cómo se anonimizan, quién accede y cómo se elimina al terminar.</p>
+<h3>Condiciones</h3>
+<ul>
+<li>El problema debe existir antes del proyecto y describirse con evidencia observable.</li>
+<li>Las herramientas no pueden exigir datos identificativos del alumnado para funcionar.</li>
+<li>La evaluación debe incluir una medida de aprendizaje y una de proceso; la satisfacción sola no vale.</li>
+<li>El criterio de retirada se escribe antes de empezar y no se cambia después de ver los datos.</li>
+<li>Si el proyecto implica alto riesgo del anexo III, debe indicar cómo se documentará y cuándo se hará la FRIA.</li>
+</ul>
+<h3>Rúbrica de evaluación del proyecto final</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Inicial (1)</th>
+<th>En desarrollo (2)</th>
+<th>Competente (3)</th>
+<th>Excelente (4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pertinencia del problema</td>
+<td>El problema no se concreta o es "usar IA"</td>
+<td>Problema descrito sin evidencia ni grupo definido</td>
+<td>Problema observable con contexto, grupo y evidencia</td>
+<td>Problema acotado, con línea base y decisión asociada</td>
+</tr>
+<tr>
+<td>Selección de herramientas y datos</td>
+<td>Más de tres herramientas o uso de datos personales sin control</td>
+<td>Herramientas adecuadas, pero sin contrato ni anonimización clara</td>
+<td>Tres o menos, con ficha de datos, coste y alternativa</td>
+<td>Selección justificada, con plan B sin IA y cero datos identificables</td>
+</tr>
+<tr>
+<td>Flujo y automatización</td>
+<td>No hay flujo o no se puede reproducir</td>
+<td>Flujo descrito sin control humano explícito</td>
+<td>Flujo de tres pasos con entrada, proceso, salida y revisión</td>
+<td>Flujo probado con datos ficticios, registrado y con límites de uso</td>
+</tr>
+<tr>
+<td>Evaluación del impacto</td>
+<td>No hay indicadores o se mide solo satisfacción</td>
+<td>Indicadores sin línea base ni criterio de decisión</td>
+<td>Indicadores de aprendizaje y proceso, con línea base</td>
+<td>Diseño cuasi-experimental honesto, con criterio de retirada y subgrupos de equidad</td>
+</tr>
+<tr>
+<td>Ética, transparencia y viabilidad</td>
+<td>No hay declaración de uso ni previsión de riesgos</td>
+<td>Declaración genérica y riesgos sin documentar</td>
+<td>Declaración clara, decisión documentada y riesgos identificados</td>
+<td>Marco de seis pasos aplicado, comunicación a familias y plan de revisión trimestral</td>
+</tr>
+</tbody>
+</table>
+<h3>Cómo se puntúa</h3>
+<p>Cada criterio se puntúa de 1 a 4. La nota final sobre 20 se traduce así: 5-8, inicial; 9-12, en desarrollo; 13-16, competente; 17-20, excelente. Para superar el proyecto hay que obtener al menos 2 en todos los criterios; un proyecto brillante en cuatro criterios y con datos personales en el quinto no se aprueba. La nota no premia la originalidad ni el número de herramientas: premia la coherencia entre problema, diseño, datos y evaluación.</p>
+<h3>Dónde entregarlo</h3>
+<p>La entrega se hace en la plataforma del curso, en la sección de la <a href="evaluacion.html">Evaluación final</a>, junto con el cuestionario final. Se recomienda escribir el documento antes de hacer el examen: el proyecto es la parte del curso que se queda contigo.</p></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-07.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">La evidencia: qué funciona, qué es humo y cómo saberlo</span></a><a class="paginacion__enlace paginacion__enlace--der" href="catalogo-herramientas.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Catálogo de herramientas de IA para docentes</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

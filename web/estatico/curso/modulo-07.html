@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. La evidencia: qué funciona, qué es humo y cómo saberlo · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Leer estudios con criterio, distinguir evidencia sólida de marketing y diseñar un piloto pequeño que puedas evaluar en tu aula.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 7</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 7 · Intermedio · 5 h</p><h1>La evidencia: qué funciona, qué es humo y cómo saberlo</h1><p class="cabecera-pagina__desc">Leer estudios con criterio, distinguir evidencia sólida de marketing y diseñar un piloto pequeño que puedas evaluar en tu aula.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Leer un estudio de IA educativa y extraer muestra, diseño, resultado y límites en menos de quince minutos.</li><li>Clasificar la evidencia disponible en sólida, emergente o anecdótica, con cifras y matices.</li><li>Refutar los diez mitos más frecuentes con argumentos y fuentes, no con opiniones.</li><li>Diseñar un piloto evaluable de seis a ocho semanas con indicadores, línea base y criterios de decisión.</li><li>Investigar y citar con IA manteniendo la transparencia y la protección de datos del alumnado.</li></ul><div class="cabecera-pagina__meta"><span class="chip">5 lecciones</span><span class="chip">10578 palabras</span><span class="chip">Test de 8 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-7-1" data-toc="leccion-7-1"><span class="toc__num">7.1</span>Cómo leer un estudio de IA educativa en 15 minutos</a></li><li><a href="#leccion-7-2" data-toc="leccion-7-2"><span class="toc__num">7.2</span>Qué dice la evidencia 2024-2026</a></li><li><a href="#leccion-7-3" data-toc="leccion-7-3"><span class="toc__num">7.3</span>Mitos, humo y fracasos documentados</a></li><li><a href="#leccion-7-4" data-toc="leccion-7-4"><span class="toc__num">7.4</span>Evaluar el impacto en tu aula</a></li><li><a href="#leccion-7-5" data-toc="leccion-7-5"><span class="toc__num">7.5</span>Investigar con IA de forma ética</a></li><li><a href="#sec-cierre-del-modulo-6" data-toc="sec-cierre-del-modulo-6"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-7" data-toc="sec-reto-de-transferencia-7"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-8" data-toc="sec-evaluacion-del-modulo-8"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-07"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 5 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Cada septiembre llega la misma escena a los claustros: alguien presenta una herramienta con una diapositiva que dice "mejora el aprendizaje un 30%" y nadie sabe de dónde sale el dato. A veces viene de un estudio real con 200 estudiantes de otra etapa, otra materia y otra cultura; a veces viene de la nota de prensa de la empresa que vende la herramienta. La diferencia entre las dos no es académica: es la diferencia entre tomar una decisión profesional y comprar una promesa.</p>
+<p>Este módulo existe para eso. No vas a aprender a hacer investigación educativa ni a manejar estadística inferencial. Vas a aprender lo que sí necesita un docente o un equipo directivo: leer un resumen en quince minutos, saber qué puede concluir y qué no, reconocer tres niveles de evidencia, detectar los diez mitos que se repiten y diseñar un piloto pequeño que te diga si algo funciona en tu centro antes de comprar o escalar. La regla es simple: sin datos propios, una herramienta es una hipótesis; con datos propios, es una decisión.</p>
+<p>Las cinco lecciones van de menos a más compromiso. En 7.1 aprendes a leer: tipos de estudio, tamaños de efecto, señales de alarma, con un ejercicio guiado sobre un ensayo real. En 7.2 revisas qué dice la evidencia de 2024 a 2026 con cifras y matices: tutoría, feedback, motivación, carga cognitiva, equidad y necesidades de apoyo. En 7.3 desmontas los diez mitos y ves fracasos documentados, porque también se aprende de lo que se desplegó sin evaluación y se revertió. En 7.4 diseñas tu piloto con indicadores, línea base y ética de evaluación. En 7.5 cierras con la parte que casi nadie enseña: investigar con IA, citar con transparencia y no poner en riesgo datos del alumnado.</p>
+<p>Al final del módulo tendrás tres artefactos: una tabla de evidencia con las cifras que importan y su letra pequeña, una refutación corta de los mitos que oigas en tu centro y el diseño de un piloto con criterios de éxito definidos antes de empezar. Los datos que no existan se dirán como se dicen en la profesión: "sin dato". Y cuando no haya evidencia, se escribirá que no la hay. Ese es el nivel de honestidad que este curso te pide y el que te dará autoridad cuando hables con familias, inspección o proveedores.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>IA para el desarrollo profesional</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a>, en nivel <strong>Profundizar</strong>. Aquí significa que usas la IA para aprender, investigar y mejorar tu práctica con evidencia, no solo para producir materiales: es tu herramienta de crecimiento profesional continuo.</p></div></aside></section>
+<section class="leccion" id="leccion-7-1" data-leccion="leccion-7-1" data-numero="7.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 7.1</p><h2>Cómo leer un estudio de IA educativa en 15 minutos</h2><button type="button" class="check" data-progreso="modulo-07#leccion-7-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En el último claustro, en una jornada del CEFIRE o en el correo de una editorial, alguien te ha enseñado una diapositiva con la frase "los estudios demuestran". Detrás puede haber un ensayo aleatorizado de dos años en 18 escuelas o una encuesta de satisfacción a 40 asistentes a un webinar, y los dos se presentan igual. Aprender a distinguirlos en quince minutos es la diferencia entre adoptar algo con criterio y adoptarlo porque lo dijo alguien con micrófono.</p>
+<h3>Cuatro preguntas antes de mirar la conclusión</h3>
+<p>Todo estudio sobre IA educativa se puede interrogar con la misma secuencia. Si no respondes a las cuatro, no has leído: has ojeado.</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Qué buscar</th>
+<th>Respuesta floja</th>
+<th>Respuesta sólida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Quién?</td>
+<td>Muestra, etapa, materia, país, tamaño</td>
+<td>"Estudiantes" sin más</td>
+<td>"900 tutores y 1.800 alumnos de 9 escuelas de EE. UU., matemáticas, 3º a 8º"</td>
+</tr>
+<tr>
+<td>¿Comparado con qué?</td>
+<td>Grupo control y práctica habitual</td>
+<td>"Antes y después"</td>
+<td>"Aleatorizado frente a la práctica habitual del centro, que ya incluía otras herramientas digitales"</td>
+</tr>
+<tr>
+<td>¿Qué mide?</td>
+<td>Prueba, tarea, autoinforme</td>
+<td>"Satisfacción" o "percepción de aprendizaje"</td>
+<td>"Prueba estandarizada NWEA MAP, no autoinforme"</td>
+</tr>
+<tr>
+<td>¿Cuánto dura?</td>
+<td>Días, semanas, cursos</td>
+<td>"Una sesión"</td>
+<td>"Dos cursos escolares"</td>
+</tr>
+</tbody>
+</table>
+<p>Las cuatro preguntas destapan el error más común: comparar una intervención de tres días con un curso entero. Un estudio de tres días mide lo que ocurre cuando todo es nuevo; un curso mide lo que queda.</p>
+<h3>El tamaño de efecto, sin fórmulas</h3>
+<p>El tamaño de efecto compara la diferencia entre dos grupos en unidades de desviación típica. Se escribe <code>g</code> o <code>d</code> y se lee así: 0,2 es pequeño, 0,5 es medio y 0,8 es grande, según la convención de Cohen. No necesitas calcularlo; necesitas saber qué significa en tu contexto.</p>
+<table>
+<thead>
+<tr>
+<th>Cifra</th>
+<th>De dónde sale</th>
+<th>Qué significa de verdad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>g = 0,68</td>
+<td>Meta-análisis de 34 estudios experimentales (Ma y Zhong, 2025)</td>
+<td>Efecto medio en estudios cortos y controlados, con pruebas alineadas con lo practicado</td>
+</tr>
+<tr>
+<td>0,63</td>
+<td>Ensayo con 194 universitarios en Harvard (Kestin et al., 2025)</td>
+<td>Tutor diseñado durante meses con la pedagogía del curso, no un chatbot genérico</td>
+</tr>
+<tr>
+<td>0,06-0,08 DT por curso</td>
+<td>Ensayo de dos años con Khanmigo en 18 escuelas (NBER, 2026)</td>
+<td>El dato más realista en contexto escolar; 0,14 con participación plena</td>
+</tr>
+<tr>
+<td>17% peor</td>
+<td>Experimento de campo con casi 1.000 alumnos de secundaria (PNAS, 2025)</td>
+<td>Al retirar el acceso sin protección, los estudiantes rindieron peor que quienes nunca lo tuvieron</td>
+</tr>
+</tbody>
+</table>
+<p>La comparación entre la primera fila y la tercera es el corazón de este módulo. No significa que el meta-análisis esté mal: significa que agrega estudios de días, en condiciones controladas, y eso no se puede leer como "en mi aula subirá 0,68". La pregunta profesional no es "¿funciona la IA?", sino "¿qué diseño, durante cuánto tiempo y con qué evaluación?".</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Qué falla en este estudio?</p><div class="bloque__cuerpo"><p>Una empresa publica: "Tras tres sesiones con nuestro tutor de IA, el alumnado de 2º de ESO mejoró un 25% su nota en la prueba final del tema". La prueba la diseñó el propio tutor con preguntas parecidas a las practicadas y no hubo grupo de comparación. ¿Cuántas de las cuatro preguntas suspende?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Las cuatro, o casi. No hay control (es un "antes y después"), dura tres sesiones (mide la novedad, no lo que queda) y la medida está alineada con lo practicado, así que mide rendimiento inmediato, no aprendizaje. Además, "un 25% de nota" no es un tamaño de efecto: sin desviación típica ni comparación no puedes situarlo junto al 0,06-0,08 de un ensayo escolar real.</p></details></div></aside>
+<h3>Seis señales de alarma</h3>
+<table>
+<thead>
+<tr>
+<th>Señal</th>
+<th>Por qué importa</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muestra pequeña y sin grupo control</td>
+<td>No permite atribuir el cambio a la herramienta</td>
+<td>Buscar si hay otro estudio con diseño experimental</td>
+</tr>
+<tr>
+<td>Resultado autoinformado</td>
+<td>Mide percepción, no aprendizaje</td>
+<td>Pedir prueba objetiva o evidencia de producto</td>
+</tr>
+<tr>
+<td>Solo resultados positivos y "significativos"</td>
+<td>Publicación selectiva: los nulos se publican menos</td>
+<td>Buscar revisiones sistemáticas, no estudios sueltos</td>
+</tr>
+<tr>
+<td>Conflicto de interés no declarado</td>
+<td>Proveedor que evalúa su producto</td>
+<td>Comprobar financiación y quién diseñó el estudio</td>
+</tr>
+<tr>
+<td>Preprint con nota de prensa</td>
+<td>No ha pasado revisión por pares</td>
+<td>Leer el preprint como hipótesis, no como conclusión</td>
+</tr>
+<tr>
+<td>Cifra redonda y épica ("el doble", "el 99%")</td>
+<td>Suele venir de marketing, no de literatura independiente</td>
+<td>Buscar la fuente primaria; si no existe, no es un dato</td>
+</tr>
+</tbody>
+</table>
+<p>Hay un caso útil para entender la última fila: en 2025, un meta-análisis muy citado sobre ChatGPT y rendimiento recibió una crítica pública por errores de extracción de datos e inconsistencias analíticas. Es decir, incluso los resúmenes de resúmenes se equivocan. La lección no es "no te fíes de nada", sino "comprueba siempre la cadena": estudio, revisión, titular.</p>
+<h3>Ejercicio guiado: el ensayo de Khanmigo</h3>
+<p>Lee este resumen como si fuera el que te enseña un proveedor y responde a las cuatro preguntas:</p>
+<blockquote>
+<p>Ensayo aleatorizado por grupos durante dos cursos en 18 escuelas intermedias de Tennessee. El alumnado asignado usó Khan Academy con el tutor Khanmigo, configurado para dar pistas y no respuestas, durante las sesiones diarias de refuerzo de matemáticas. El programa sube 1,3 percentiles nacionales por trimestre, unas 0,06 a 0,08 desviaciones típicas por curso; el efecto de un curso completo de participación activa llega a 0,14. Los investigadores señalan que los estudiantes usaron el tutor con poca frecuencia: el 96% lo probó al menos una vez, pero el estudiante mediano solo le escribió un tercio de los días de práctica y solo en el 17% de las sesiones en las que cometió un error (NBER, 2026).</p>
+</blockquote>
+<p>Ahora responde: (1) muestra y contexto; (2) control; (3) medida; (4) duración; (5) mecanismo que explican los autores; (6) límite principal. Si detectas que el límite no es el modelo sino la participación, acabas de leer un estudio como un profesional.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Un resumen no es el estudio</p><div class="bloque__cuerpo"><p>El resumen puede omitir el grupo de comparación, la medida exacta o los conflictos de interés. En este caso el propio estudio advierte de que la intervención se aplicó sobre un programa de refuerzo que ya existía y que el grupo control también tenía herramientas digitales. Los matices suelen estar en el apartado de límites, que es el que casi nadie lee y el que evita las conclusiones heroicas.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Dos titulares con el mismo dato</p><div class="bloque__cuerpo"><p>Un blog de una empresa puede escribir "la tutoría con IA mejora el aprendizaje", citando el 0,45 de un experimento en la India. Otro medio puede escribir "la tutoría con IA apenas mejora las notas", citando el 0,06-0,08 del ensayo de Tennessee. Los dos titulares son ciertos y los dos son incompletos: el 0,45 compara con menos recursos y no está verificado de forma independiente; el 0,06-0,08 compara con un centro que ya usaba varias herramientas digitales. La diferencia no es el producto: es el contrafactual.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Lee un resumen en quince minutos</p><div class="bloque__cuerpo"><p>Duración: 15-20 minutos.</p>
+<ol>
+<li>Elige un estudio real de 2024-2026 sobre IA y aprendizaje (puedes empezar por los de la sección "Fuentes y lecturas").</li>
+<li>Rellena una ficha de seis líneas: muestra, control, medida, duración, efecto y límite.</li>
+<li>Marca cada respuesta con una etiqueta: "confirmado en el resumen", "deducido" o "no consta".</li>
+<li>Escribe una frase de titular que sea cierta y que incluya el límite.</li>
+</ol>
+<p>Entregable: la ficha y el titular. Si tu titular no cabe en las redes porque incluye matices, ya has entendido el problema del hype.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir &quot;estadísticamente significativo&quot; con &quot;relevante para mi aula&quot;</p><div class="bloque__cuerpo"><p>Un efecto de 0,05 puede ser estadísticamente significativo con una muestra grande y no cambiar nada en tu clase. Al revés: un efecto de 0,6 en una muestra pequeña puede no ser significativo y aun así merecer atención. La pregunta que decide es: ¿el tamaño y la duración justifican el coste en tiempo, formación y datos? Si la respuesta es "no", no importa el valor de p.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La evidencia no dice sí o no; dice para quién, cuánto y durante cuánto tiempo</p><div class="bloque__cuerpo"><p>Cuando alguien te pida una postura binaria sobre IA en el aula, devuelve la pregunta completa. Esa respuesta incómoda es la que sostiene una decisión profesional y la que distingue a un docente informado de un altavoz de titulares.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> recupera el último titular o diapositiva sobre IA que te llegó (un correo de una editorial, un mensaje del grupo de claustro, una noticia) y pásale las cuatro preguntas. Anota cuáles no puedes responder con lo que te dieron.</p>
+<p><strong>Esta semana:</strong> busca un estudio que toque tu problema de aula del módulo 0 (por ejemplo, feedback escrito en Lengua de 1º de ESO o lectura en 2º de Primaria) y localiza su apartado de límites. Escribe en una frase qué no puede concluir sobre tu grupo.</p>
+<p><strong>Para pensar:</strong> ¿qué decisión de aula has tomado este curso apoyándote en un titular que nunca comprobaste? ¿Qué anotarías en tu portafolio sobre la distancia entre g = 0,68 y 0,06-0,08, y sobre cómo cambia tu forma de escuchar a un proveedor?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.nber.org/papers/w35620">One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment</a> — Oreopoulos y Low, NBER WP 35620, 2026.</li>
+<li><a href="https://doi.org/10.1038/s41598-025-97652-6">AI tutoring outperforms in-class active learning</a> — Kestin et al., Scientific Reports, 2025.</li>
+<li><a href="https://eric.ed.gov/?id=EJ1484315">A meta-analysis of the impact of generative AI on learning outcomes</a> — Ma y Zhong, Journal of Computer Assisted Learning, 2025.</li>
+<li><a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning: evidence from high school mathematics</a> — Bastani et al., PNAS, 2025.</li>
+<li><a href="https://doi.org/10.31234/osf.io/wgu56_v1">Substantial errors invalidate the conclusion from Wang and Fan (2025) about ChatGPT and learning outcomes</a> — crítica metodológica, PsyArXiv, 2025.</li>
+<li><a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_940e0dd8.html">OECD Digital Education Outlook 2026</a> — OCDE, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-7-2" data-leccion="leccion-7-2" data-numero="7.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 7.2</p><h2>Qué dice la evidencia 2024-2026</h2><button type="button" class="check" data-progreso="modulo-07#leccion-7-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En la misma semana te llegan a la sala de profesores dos noticias: una dice que la IA duplica el aprendizaje y otra que lo destruye. Con la IA pasa lo que con los suplementos: hay estudios para todos los gustos, y si te quedas con el que confirma lo que ya pensabas, no estás usando evidencia: estás usando munición. Esta lección te da el mapa real: qué está demostrado, con qué fuerza, con qué límites y qué sigue siendo una incógnita.</p>
+<h3>Tres niveles de evidencia</h3>
+<p>Antes de las cifras, el vocabulario. No todo lo que se publica pesa igual, y decirlo no es escepticismo: es higiene profesional.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué es</th>
+<th>Ejemplos 2024-2026</th>
+<th>Qué puedes afirmar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sólida</td>
+<td>Ensayos aleatorizados y revisiones sistemáticas, con medidas objetivas</td>
+<td>Khanmigo (NBER, 2026); Tutor CoPilot (2024); Kestin (2025); Edo State (2025)</td>
+<td>"En este contexto y con este diseño, el efecto fue X"</td>
+</tr>
+<tr>
+<td>Emergente</td>
+<td>Preprints, laboratorio, muestras pequeñas, mecanismos</td>
+<td>MIT Media Lab sobre carga cognitiva (n=54); estudios de offloading</td>
+<td>"Hay señales que justifican precaución y más investigación"</td>
+</tr>
+<tr>
+<td>Anécdota</td>
+<td>Blogs, redes, notas de prensa, casos sueltos sin medida</td>
+<td>"En mi clase funcionó"; demo de proveedor</td>
+<td>"Es una hipótesis que merece comprobarse, no un dato"</td>
+</tr>
+</tbody>
+</table>
+<h3>Lo que sabemos, con cifras y con letra pequeña</h3>
+<table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Fuerza</th>
+<th>Matiz que no puedes omitir</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La tutoría con IA produce mejoras, pero modestas en contexto real</td>
+<td>Sólida</td>
+<td>0,06-0,08 DT por curso en 18 escuelas; el efecto se parece al de Khan Academy sin IA; el problema fue el uso, no el modelo</td>
+<td>NBER, 2026</td>
+</tr>
+<tr>
+<td>Un tutor diseñado con la pedagogía del curso puede superar a la clase activa</td>
+<td>Sólida</td>
+<td>Estudio con 194 universitarios de Harvard, tutor construido durante meses; no es un chatbot genérico</td>
+<td>Scientific Reports, 2025</td>
+</tr>
+<tr>
+<td>La IA como copiloto del adulto mejora el dominio del alumno</td>
+<td>Sólida</td>
+<td>+4 puntos porcentuales; +9 con tutores peor valorados; 20 dólares por tutor al año</td>
+<td>Tutor CoPilot, 2024</td>
+</tr>
+<tr>
+<td>Los meta-análisis dan efectos medios-altos</td>
+<td>Sólida en magnitud, débil en transferencia</td>
+<td>g = 0,68; 34 estudios, la mayoría cortos y con pruebas alineadas a lo practicado</td>
+<td>Ma y Zhong, 2025</td>
+</tr>
+<tr>
+<td>Otros meta-análisis llegan a cifras distintas</td>
+<td>Sólida</td>
+<td>Entre 0,46 y 0,86 según etapa y medida: la horquilla es enorme y depende del diseño</td>
+<td>JCAL 2026; JECR 2025; HSSC 2026</td>
+</tr>
+<tr>
+<td>La ventaja desaparece o se invierte al retirar la herramienta sin protección</td>
+<td>Sólida en un experimento</td>
+<td>Casi 1.000 alumnos de secundaria: +48% con ChatGPT libre, pero 17% peor después sin acceso; el tutor con salvaguardas lo mitigó</td>
+<td>PNAS, 2025</td>
+</tr>
+<tr>
+<td>La IA puede aumentar la motivación y el compromiso</td>
+<td>Emergente</td>
+<td>Efectos pequeños y compatibles con el efecto novedad; suelen medirse con autoinformes</td>
+<td>Kestin; meta-análisis de motivación, 2025</td>
+</tr>
+<tr>
+<td>El uso intensivo puede reducir la regulación del propio aprendizaje</td>
+<td>Emergente</td>
+<td>117 universitarios: mejor ensayo a corto plazo, sin mejora en conocimiento ni transferencia; "pereza metacognitiva"</td>
+<td>BJET, 2024</td>
+</tr>
+<tr>
+<td>La creatividad individual sube y la diversidad colectiva baja</td>
+<td>Sólida en un experimento</td>
+<td>Historias más creativas, pero más parecidas entre sí: riesgo de homogeneizar el aula</td>
+<td>Science Advances, 2024</td>
+</tr>
+<tr>
+<td>Los detectores no son fiables para sancionar</td>
+<td>Sólida</td>
+<td>12 herramientas y 2 sistemas comerciales: inexactos, sesgados hacia "humano" y peores con texto ofuscado; sesgo contra escritura no nativa y neurodivergente</td>
+<td>Weber-Wulff, 2023; Liang, 2023</td>
+</tr>
+<tr>
+<td>La adopción docente es mayoritaria y la formación escasa</td>
+<td>Sólida para describir</td>
+<td>59% de docentes K-12 en EE. UU. (Gallup, 2026); 58% en matemáticas y ciencias (RAND, 2026); 37% en secundaria OCDE y 72% preocupado por integridad (TALIS, 2024)</td>
+<td>Gallup; RAND; OCDE</td>
+</tr>
+<tr>
+<td>La equidad depende del modo de uso, no solo del acceso</td>
+<td>Emergente</td>
+<td>OCDE habla de "segunda brecha digital": quien tiene buenos hábitos aprovecha más la IA; sin mediación, amplía diferencias</td>
+<td>OCDE, 2026</td>
+</tr>
+</tbody>
+</table>
+<h3>La advertencia que ordena todo lo anterior</h3>
+<p>La OCDE lo formuló mejor que nadie en su <em>Digital Education Outlook 2026</em>: la IA generativa puede mejorar el rendimiento inmediato sin garantizar aprendizaje duradero. Al retirar la herramienta, la ventaja desaparece o se invierte. Es la diferencia entre rendimiento y aprendizaje, y es la clave para leer cualquier estudio: si la prueba se parece mucho a lo que la herramienta acaba de practicar, el efecto está inflado.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Una profesora de Matemáticas de 1º de Bachillerato deja ChatGPT de acceso libre durante las prácticas de un tema. Las notas de los ejercicios suben mucho. Después llega el examen, sin acceso a la herramienta. ¿Qué es lo más probable? (a) Ese grupo rinde mejor que otro que nunca usó IA; (b) rinde igual; (c) rinde peor.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>La (c). En el experimento de PNAS con casi 1.000 alumnos de secundaria, el acceso libre mejoró un 48% el rendimiento durante la práctica, pero al retirarlo esos estudiantes rindieron un 17% peor que quienes nunca lo tuvieron. El tutor con salvaguardas mitigó el problema. Es la distinción que ordena esta lección: rendimiento de hoy no es aprendizaje de mañana, y la protección está en el diseño de la tarea.</p></details></div></aside>
+<h3>Lo que aún no sabemos</h3>
+<ul>
+<li>No hay estudios de retención a tres o cinco años. Cualquier promesa a largo plazo es especulación.</li>
+<li>No sabemos si los efectos se mantienen al retirar la herramienta en condiciones normales de aula.</li>
+<li>No hay evidencia sólida sobre agentes autónomos trabajando con menores.</li>
+<li>Sabemos poco del efecto neto sobre la carga de trabajo docente: las encuestas miden percepción, no horas.</li>
+<li>En NEAE la señal es positiva pero heterogénea y con muestras pequeñas: mucha promesa, poca evidencia consolidada.</li>
+</ul>
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Tutor CoPilot: la IA que ayuda al que enseña</p><div class="bloque__cuerpo"><p>Investigadores de Stanford probaron un copiloto que sugiere al tutor, en tiempo real, cómo responder al alumno. Ensayo aleatorizado con 900 tutores y 1.800 estudiantes de nueve escuelas. Resultado: los alumnos de tutores con copiloto tuvieron 4 puntos porcentuales más de probabilidad de dominar el tema (del 62% al 66%) y hasta 9 puntos más cuando el tutor estaba peor valorado. Coste estimado: 20 dólares por tutor y año. El análisis de más de 550.000 mensajes mostró que los tutores con copiloto hacían más preguntas guía y daban menos la respuesta. Es el mejor argumento para usar la IA del lado del adulto.</p>
+<p><a href="https://arxiv.org/abs/2410.03017">Documentación y resultados</a> — arXiv 2410.03017, 2024.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Khanmigo: el ensayo que bajó el hype</p><div class="bloque__cuerpo"><p>El ensayo independiente de dos años en 18 escuelas de Tennessee es el mejor ejemplo de por qué hay que leer el diseño. Efecto global de 0,06 desviaciones típicas, 0,14 en quien participó de forma sostenida, y una explicación incómoda: el alumnado apenas usaba el tutor. El 96% lo probó, pero el estudiante mediano le escribió un tercio de los días y solo en el 17% de las sesiones con error. La lección no es "Khanmigo no funciona": es que la ayuda que hay que abrir por iniciativa propia casi no se usa.</p>
+<p><a href="https://www.nber.org/papers/w35620">Documentación y resultados</a> — NBER WP 35620, 2026.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El informe honesto para el claustro</p><div class="bloque__cuerpo"><p>"Tenemos evidencia sólida de que la IA puede mejorar resultados a corto plazo en condiciones controladas (meta-análisis con g = 0,68), y evidencia sólida también de que en un curso real el efecto es pequeño (0,06-0,08 desviaciones típicas) y depende de que el alumnado use la herramienta. Lo que funciona mejor es usarla para preparar, adaptar y dar feedback, no para sustituir la explicación. No tenemos datos de retención a largo plazo. Propongo un piloto de seis semanas con línea base y criterios de decisión antes de comprar nada."</p>
+<p>Cinco frases, dos cifras, tres límites y una propuesta. Eso es un argumento profesional; lo demás es una opinión con gráfico.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Construye tu tabla de evidencia</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Elige cinco afirmaciones que hayas oído en tu centro o en redes sobre IA y aprendizaje.</li>
+<li>Clasifica cada una en sólida, emergente o anécdota y busca la fuente primaria.</li>
+<li>Rellena una tabla con cuatro columnas: afirmación, nivel de evidencia, cifra disponible, matiz obligatorio.</li>
+<li>Marca con "sin dato" las que no tengan fuente verificable. No las borres: son las más útiles.</li>
+</ol>
+<p>Entregable: la tabla de cinco filas. Guárdala: será tu filtro para el resto del curso y para las conversaciones con proveedores.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Convertir el meta-análisis en argumento de venta</p><div class="bloque__cuerpo"><p>"Hay un meta-análisis que demuestra que la IA mejora el aprendizaje" es una frase cierta y engañosa, porque omite duración, medida y contexto. El error no es citar la cifra: es no citar su letra pequeña. Si defiendes una compra con g = 0,68, un compañero informado te preguntará por qué el ensayo más realista da 0,06-0,08. Tendrás que tener la respuesta preparada.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Tabla de evidencia sobre una afirmación</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como revisor metodológico de investigación educativa. Voy a darte una afirmación sobre IA y aprendizaje: {afirmación}.
+
+Tarea: localiza la evidencia empírica que la sostiene o la contradice (estudios, meta-análisis y ensayos de 2023-2026) y devuelve una tabla con: afirmación, tipo de estudio, muestra y contexto, resultado con cifra, límites, nivel de evidencia (sólida/emergente/anécdota) y fuente con URL.
+
+Reglas: no inventes estudios ni cifras; si no encuentras evidencia, escribe &quot;sin dato&quot; y explica qué haría falta para comprobarlo. No afirmes causalidad donde el diseño no la permite.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> elige una frase sobre IA que hayas dicho tú en una tutoría, en una reunión con familias o en el claustro, y clasifícala con la tabla de tres niveles. Si es anécdota, reescríbela como hipótesis.</p>
+<p><strong>Esta semana:</strong> localiza en la tabla de hallazgos la fila que más afecta a tu problema de aula del módulo 0 (en FP, quizá la de regulación del propio aprendizaje; en Inglés de 4º de ESO, la de creatividad y homogeneización) y llévala a tu reunión de ciclo o departamento con su matiz obligatorio.</p>
+<p><strong>Para pensar:</strong> ¿qué uso de IA en tu aula mejora el rendimiento de hoy sin que sepas si deja algo consolidado? ¿Qué "sin dato" de esta lección te incomoda más, y qué anotarías en tu portafolio sobre cómo vas a convivir con esa incertidumbre?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.nber.org/papers/w35620">One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment</a> — NBER, 2026.</li>
+<li><a href="https://arxiv.org/abs/2410.03017">Tutor CoPilot: A Human-AI Approach for Scaling Real-Time Expertise</a> — Wang et al., 2024.</li>
+<li><a href="https://eric.ed.gov/?id=EJ1484315">A meta-analysis of the impact of generative AI on learning outcomes</a> — Ma y Zhong, JCAL, 2025.</li>
+<li><a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_940e0dd8.html">OECD Digital Education Outlook 2026</a> — OCDE, 2026.</li>
+<li><a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a> — PNAS, 2025.</li>
+<li><a href="https://doi.org/10.1111/bjet.13544">Beware of metacognitive laziness</a> — Fan et al., BJET, 2024.</li>
+</ul></section>
+<section class="leccion" id="leccion-7-3" data-leccion="leccion-7-3" data-numero="7.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 7.3</p><h2>Mitos, humo y fracasos documentados</h2><button type="button" class="check" data-progreso="modulo-07#leccion-7-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>"Los chavales ya saben usarla, son nativos digitales", suelta alguien en el claustro, y nadie sabe qué contestar sin parecer un aguafiestas. En tu centro conviven compañeros que usan IA con criterio, otros que desconfían y algunos que repiten frases de un anuncio; tú no necesitas ganar discusiones, necesitas que las decisiones se tomen con datos. Los mitos no son mentiras completas: son verdades a medias con mucha difusión. Esta lección te da las diez refutaciones que más se repiten y tres fracasos documentados para que puedas decir "esto ya pasó" sin sonar a agorero.</p>
+<h3>Los diez mitos, uno por uno</h3>
+<table>
+<thead>
+<tr>
+<th>Mito</th>
+<th>Qué se sabe</th>
+<th>Cómo responder sin pelear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"La IA sustituye al profesor"</td>
+<td>No hay ningún caso documentado. Los programas que funcionan ponen la IA del lado del adulto o incrustan su pedagogía</td>
+<td>"Tutor CoPilot mejora al tutor, sobre todo al novel; no lo reemplaza. Lo que sí hace es cambiar qué tarea hace el profesor"</td>
+</tr>
+<tr>
+<td>"Detecta el 99% de los trabajos con IA"</td>
+<td>Ningún estudio independiente sostiene esa cifra. Weber-Wulff probó 12 herramientas y 2 sistemas comerciales: inexactos, sesgados y débiles con texto ofuscado</td>
+<td>"Si el detector fuera una prueba, podrías sancionar con él. No lo es: genera falsos positivos con sesgo"</td>
+</tr>
+<tr>
+<td>"Personaliza sola"</td>
+<td>La personalización existe, pero depende de la calidad del diseño y del uso real. En Khanmigo el efecto fue pequeño porque el alumnado no abría el tutor</td>
+<td>"Personalizar no es mejorar. Necesitamos ver si el alumno usa lo que se le ofrece"</td>
+</tr>
+<tr>
+<td>"Aprende de tus alumnos"</td>
+<td>Un modelo no aprende de tu aula por defecto. Solo memoriza durante una conversación o si el proveedor entrena con los datos, cosa que debe estar declarada</td>
+<td>"¿Está en el contrato que entrene con nuestros datos? Si no lo dice, es que no"</td>
+</tr>
+<tr>
+<td>"Elimina el esfuerzo"</td>
+<td>La evidencia apunta a lo contrario: el trabajo cognitivo que se externaliza no se consolida. El estudio del MIT lo sugiere con muestras pequeñas; el de PNAS muestra que sin protección el rendimiento durante la práctica no se traslada</td>
+<td>"El atajo sirve para el ejercicio de hoy; la pregunta es qué queda la semana que viene"</td>
+</tr>
+<tr>
+<td>"Es neutra"</td>
+<td>Los modelos aprenden de datos con sesgos y los detectores penalizan la escritura no nativa o neurodivergente. La neutralidad no está en el modelo: se construye con el diseño</td>
+<td>"¿Qué pasa si se lo damos al alumno que escribe distinto? Ese es el test de equidad"</td>
+</tr>
+<tr>
+<td>"Todo es gratis"</td>
+<td>Las versiones gratuitas existen; lo que no es gratis es la formación, el soporte, el tiempo y, sobre todo, el coste de los datos. En Estonia el piloto nacional costó 4 millones de euros</td>
+<td>"Gratis es una modalidad de precio, no un modelo de responsabilidad"</td>
+</tr>
+<tr>
+<td>"Los nativos digitales ya saben"</td>
+<td>Usar no es saber usar. Antes del programa, entre el 64% y el 90% del alumnado estonio ya usaba IA comercial, a menudo para terminar tareas rápido</td>
+<td>"Ya la usan. Lo que no sabemos es si la usan para aprender"</td>
+</tr>
+<tr>
+<td>"Más herramientas = mejor aprendizaje"</td>
+<td>La OCDE y la UNESCO insisten en lo contrario cuando falta mediación: la diferencia está en el uso y el acompañamiento, no en el catálogo</td>
+<td>"¿Cuántas herramientas usa tu claustro cada semana? ¿Cuántas están integradas en la tarea?"</td>
+</tr>
+<tr>
+<td>"La IA acabará con los deberes"</td>
+<td>No hay dato que sostenga el pronóstico. Lo que sí hay es un cambio en qué debe evaluarse: proceso, defensa oral, contextualización</td>
+<td>"Los deberes no desaparecen: cambian. Lo que no puede seguir es pedir productos que la IA produce en 20 segundos"</td>
+</tr>
+</tbody>
+</table>
+<h3>Tres fracasos documentados</h3>
+<p>Los fracasos no son excepciones raras: son el patrón cuando se compra antes de definir, se despliega antes de formar o se mide después con una nota de prensa.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Qué pasó</th>
+<th>Qué enseña</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Los Ángeles: el chatbot "Ed"</td>
+<td>Contrato de 6 millones de dólares con AllHere, lanzado en 2024 con promesas de tutoría y orientación. El distrito lo retiró dos meses después; la empresa colapsó y el contrato quedó en el centro de una investigación federal en 2026</td>
+<td>Un producto vistoso sin evidencia de eficacia y sin transparencia en el contrato es un riesgo político, no un proyecto educativo</td>
+</tr>
+<tr>
+<td>Corea del Sur: libros digitales con IA</td>
+<td>Despliegue nacional presentado como obligatorio. Una auditoría estatal documentó en diciembre de 2025 una utilización media del 8,1% y criticó que se hiciera sin pilotaje ni recogida de opiniones; el parlamento los degradó a "materiales educativos"</td>
+<td>La política educativa sin evaluación se revierte: un recurso obligatorio que no usa el profesorado termina siendo un problema político</td>
+</tr>
+<tr>
+<td>Detectores de IA</td>
+<td>Herramientas vendidas como solución a la integridad académica. Los estudios independientes muestran falsos positivos con sesgo contra alumnado multilingüe, neurodivergente y con discapacidad</td>
+<td>Sancionar con una probabilidad no es justicia: es un riesgo jurídico y ético</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">El caso &quot;Ed&quot; de Los Ángeles: 6 millones y dos meses</p><div class="bloque__cuerpo"><p>El distrito escolar de Los Ángeles lanzó en 2024 un chatbot llamado "Ed" con un contrato de unos 6 millones de dólares, presentado como "amigo educativo" para orientar al alumnado y ayudar con tareas. El distrito lo retiró en junio de 2024, dos meses después. La empresa proveedora colapsó y en febrero de 2026 el contrato estaba en el centro de una investigación federal. La descripción periodística coincide con un patrón conocido: producto lanzado con fanfarria, sin evidencia de eficacia y sin transparencia en el proceso de contratación. Para un centro, la lección es operable: antes de firmar, pregunta por el piloto, la evaluación y la salida.</p>
+<p><a href="https://nypost.com/2026/02/26/us-news/6m-allhere-ai-chatbot-in-carvalho-federal-probe-promised-to-teach-algebra-steer-kids-to-college/">Documentación</a> — New York Post, 2026; <a href="https://www.dailybreeze.com/2026/02/26/what-to-know-about-lausds-allhere-contract-following-federal-searches/">seguimiento local</a> — Daily Breeze, 2026.</p></div></aside>
+
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>"Si la herramienta es gratuita y el alumnado de 4º de ESO ya la usa en casa, el centro puede adoptarla sin coste y sin formación."</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso por partida doble. Gratis es una modalidad de precio: la formación, el soporte, el tiempo y los datos sí cuestan (el piloto nacional de Estonia costó 4 millones de euros). Y que la usen no significa que la usen para aprender: entre el 64% y el 90% del alumnado estonio ya usaba IA comercial antes del programa, a menudo para terminar tareas rápido. Los dos mitos juntos son la receta de los tres fracasos de la tabla: desplegar sin formar y sin evaluar.</p></details></div></aside>
+<h3>Por qué se difunden los mitos</h3>
+<p>No es solo culpa de los vendedores. Hay cuatro motores que conviene reconocer. El primero es el incentivo comercial: un informe que dice "efecto modesto" no vende licencias. El segundo es el sesgo de publicación: los resultados nulos no salen en prensa. El tercero es la ansiedad docente: cuando el cambio es rápido, la promesa de un atajo es un alivio. Y el cuarto es el efecto demostración: una herramienta funciona espectacularmente en una sesión preparada y confundimos la demo con el curso entero.</p>
+<h3>Cómo responder en sesenta segundos</h3>
+<p>No intentes refutar a quien cree el mito. Pide la cadena, propone el dato y acaba con una prueba pequeña:</p>
+<ol>
+<li>"¿Cuál es la fuente primaria del dato? ¿La has leído o la has leído en un informe de la empresa?".</li>
+<li>"¿Con qué se comparó? ¿Cuánto duró? ¿Cómo se midió?".</li>
+<li>"Propongo probarlo seis semanas en dos grupos, con línea base y criterios de decisión escritos antes de empezar".</li>
+</ol>
+<p>Esa tercera frase desactiva casi todas las discusiones: nadie puede negarse a comprobar algo en su propio centro sin revelar que no le interesaba tanto.</p>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Un detector de IA no es una prueba</p><div class="bloque__cuerpo"><p>Si alguna vez te planteas usar un detector para una sanción disciplinaria, para y consulta. Los falsos positivos se concentran en alumnado neurodivergente, multilingüe y con discapacidad, y sancionar con una puntuación automática puede vulnerar derechos de defensa y la normativa de protección de datos. La decisión debe ser humana, motivada, con audiencia al alumno y basada en evidencias de proceso: borradores, versiones, defensa oral. El detector es, como mucho, una señal que abre una conversación.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">La editorial que promete milagros en el claustro</p><div class="bloque__cuerpo"><p>En el claustro de un instituto, un comercial presenta una plataforma de Matemáticas para 1º y 2º de ESO y dice: "nuestro sistema detecta el nivel exacto de cada alumno y adapta el contenido en tiempo real". Tres preguntas y una salida: (1) "¿Ese diagnóstico es un sistema de alto riesgo según el anexo III del AI Act? Porque puede condicionar la trayectoria del alumno"; (2) "¿Puedo ver un estudio independiente con grupo control en una etapa como la mía?"; (3) "¿Qué datos se quedan ustedes y cuáles son del centro?". Si las tres respuestas son vagas, no es una compra: es una hipótesis que no está dispuesta a ser evaluada. La decisión profesional es pedir un piloto con control de datos o decir que no.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Escribe tu refutación de sesenta segundos</p><div class="bloque__cuerpo"><p>Duración: 15 minutos.</p>
+<ol>
+<li>Elige tres mitos de la tabla, preferiblemente los que hayas oído en tu centro.</li>
+<li>Escribe para cada uno una respuesta de 60 segundos con esta estructura: "El dato real es X; el matiz es Y; propongo Z".</li>
+<li>Ensaya en voz alta. Si tardas más de un minuto, recorta.</li>
+<li>Marca en cada respuesta qué fuente usarías si te la piden.</li>
+</ol>
+<p>Entregable: tres respuestas de 60 segundos. Guárdalas en tus notas de claustro: las usarás más de lo que crees.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Despachar el mito con ironía</p><div class="bloque__cuerpo"><p>"Eso es marketing" cierra la conversación y no convence a nadie. El compañero que usó la herramienta tiene una experiencia real que le funciona; negarla es la forma más rápida de que no te escuche. La secuencia que sí funciona: reconoce el caso concreto, separa la experiencia del dato y propone comprobarlo. La autoridad no se impone con desprecio: se gana con una propuesta de prueba honesta.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> recuerda la última frase sobre IA que oíste en la sala de profesores, identifica a qué mito de la tabla corresponde y escribe la pregunta por la fuente primaria que harías la próxima vez.</p>
+<p><strong>Esta semana:</strong> cuando alguien de tu ciclo o departamento proponga adoptar una herramienta (una app de pronunciación para Inglés de 5º de Primaria, un corrector para un módulo de FP), responde con la tercera frase: "probémoslo seis semanas en dos grupos, con línea base y criterios escritos". Anota cómo reacciona el grupo.</p>
+<p><strong>Para pensar:</strong> ¿qué mito te has creído tú alguna vez, y qué lo hacía creíble? Cuando un compañero defiende una herramienta con entusiasmo, ¿sueles refutar o sueles proponer una prueba?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.1007/s40979-023-00146-z">Testing of detection tools for AI-generated text</a> — Weber-Wulff et al., 2023.</li>
+<li><a href="https://doi.org/10.1016/j.patter.2023.100779">GPT detectors are biased against non-native English writers</a> — Liang et al., Patterns, 2023.</li>
+<li><a href="https://zenodo.org/records/15814284">Detector Disparities</a> — informe sobre sesgo de detectores, 2025.</li>
+<li><a href="https://nypost.com/2026/02/26/us-news/6m-allhere-ai-chatbot-in-carvalho-federal-probe-promised-to-teach-algebra-steer-kids-to-college/">El caso Ed de LAUSD: contrato y pesquisa federal</a> — New York Post, 2026.</li>
+<li><a href="https://news.kbs.co.kr/news/pc/view/view.do?ncd=8300721">Corea del Sur: libros digitales rebajados a material educativo</a> — KBS, 2025.</li>
+<li><a href="https://tihupe.ee/en/3385/">AI Leap: balance del primer año</a> — TI-Hüpe, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-7-4" data-leccion="leccion-7-4" data-numero="7.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 7.4</p><h2>Evaluar el impacto en tu aula</h2><button type="button" class="check" data-progreso="modulo-07#leccion-7-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Seguro que lo has vivido: en junio alguien cuenta que "el proyecto con la app fue genial" y en septiembre se renueva la licencia sin que nadie sepa si el alumnado aprendió más. El paso que casi ningún centro da no es probar la IA: es saber si lo que probó funcionó. Sin esa pieza, el piloto se queda en anécdota y la decisión se toma por simpatía hacia la herramienta o hacia la persona que la propuso. Un piloto evaluable no requiere estadística avanzada: requiere decidir antes qué vas a medir, con qué línea base y qué resultado te hará cambiar de opinión.</p>
+<h3>La pregunta que ordena el piloto</h3>
+<p>El error de diseño más común es empezar por la herramienta ("vamos a probar X"). Empieza por la pregunta y por la decisión que depende de ella.</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Ejemplo</th>
+<th>Decisión asociada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Mejora el producto del alumno?</td>
+<td>¿El feedback con IA mejora la calidad de los textos en 4º de Primaria?</td>
+<td>Mantener, ajustar o retirar el apoyo</td>
+</tr>
+<tr>
+<td>¿Ahorra tiempo docente sin perder calidad?</td>
+<td>¿Corregir con rúbrica asistida reduce el tiempo de corrección manteniendo la fiabilidad?</td>
+<td>Cambiar el flujo de corrección del departamento</td>
+</tr>
+<tr>
+<td>¿Reduce la carga del alumnado más vulnerable?</td>
+<td>¿La adaptación con IA ayuda a quien tiene dificultades de lectura?</td>
+<td>Priorizar la accesibilidad como uso principal</td>
+</tr>
+<tr>
+<td>¿Quién gana y quién pierde?</td>
+<td>¿El efecto es mayor en quien ya tiene hábitos de estudio?</td>
+<td>Introducir mediación o alternativa</td>
+</tr>
+</tbody>
+</table>
+<p>Una pregunta, una decisión. Si el piloto no puede cambiar nada, no es un piloto: es una actividad.</p>
+<h3>Diseño en seis pasos</h3>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué haces</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pregunta y decisión</td>
+<td>Escribes la pregunta y qué harás según el resultado</td>
+<td>Una frase y tres opciones de decisión</td>
+</tr>
+<tr>
+<td>2. Indicadores y línea base</td>
+<td>Defines dos o tres medidas y las recoges antes de empezar</td>
+<td>Tabla de indicadores con datos previos</td>
+</tr>
+<tr>
+<td>3. Comparación</td>
+<td>Decides contra qué comparas: grupo espejo, lista de espera, serie temporal</td>
+<td>Justificación de la comparación</td>
+</tr>
+<tr>
+<td>4. Duración y control de novedad</td>
+<td>Mínimo seis semanas; mides al principio, a mitad y al final</td>
+<td>Calendario del piloto</td>
+</tr>
+<tr>
+<td>5. Ética y datos</td>
+<td>Consentimiento, anonimización, alternativa sin IA, no subir datos identificables</td>
+<td>Anexo de una página</td>
+</tr>
+<tr>
+<td>6. Criterios de decisión</td>
+<td>Escribes de antemano qué resultados implican mantener, ajustar o retirar</td>
+<td>Criterios firmados antes de ver datos</td>
+</tr>
+</tbody>
+</table>
+<p>El paso 6 es el que protege la honestidad del proceso. Si decides el criterio de éxito cuando ya has visto los datos, siempre encontrarás una lectura que confirme lo que querías.</p>
+<h3>Qué medir y con qué</h3>
+<table>
+<thead>
+<tr>
+<th>Dimensión</th>
+<th>Indicador</th>
+<th>Instrumento</th>
+<th>Cuándo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aprendizaje</td>
+<td>Calidad del producto con la misma rúbrica antes y después</td>
+<td>Tarea paralela, evaluación ciega</td>
+<td>Inicio y final</td>
+</tr>
+<tr>
+<td>Aprendizaje</td>
+<td>Retención a las dos semanas</td>
+<td>Tarea de transferencia</td>
+<td>Dos semanas después</td>
+</tr>
+<tr>
+<td>Proceso</td>
+<td>Tiempo del docente, número de iteraciones, calidad del borrador</td>
+<td>Registro simple y muestras de borradores</td>
+<td>Semanal</td>
+</tr>
+<tr>
+<td>Experiencia</td>
+<td>Motivación y carga percibida</td>
+<td>Encuesta de 4 preguntas + observación</td>
+<td>Mitad y final</td>
+</tr>
+<tr>
+<td>Equidad</td>
+<td>Efecto por subgrupos: NEAE, nivel previo, acceso a dispositivo</td>
+<td>Desagregación de los indicadores</td>
+<td>Al analizar</td>
+</tr>
+<tr>
+<td>Uso real</td>
+<td>Frecuencia y tipo de uso de la herramienta</td>
+<td>Registro de sesiones, no autoinforme</td>
+<td>Semanal</td>
+</tr>
+</tbody>
+</table>
+<p>Un piloto honesto enseña también la letra pequeña: si el alumnado no usa la herramienta, el resultado no evalúa la herramienta. En el ensayo de Khanmigo, el efecto fue pequeño sobre todo porque el uso fue bajo. Medir el uso real no es un detalle técnico: es la variable que explica el resultado.</p>
+<h3>Cómo no engañarte</h3>
+<table>
+<thead>
+<tr>
+<th>Sesgo</th>
+<th>Qué es</th>
+<th>Cómo controlarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regresión a la media</td>
+<td>Quien empieza muy bajo sube aunque no hagas nada</td>
+<td>No selecciones solo al alumnado con más dificultades sin comparación</td>
+</tr>
+<tr>
+<td>Efecto novedad</td>
+<td>Todo funciona las dos primeras semanas</td>
+<td>Duración mínima de seis semanas y medida final</td>
+</tr>
+<tr>
+<td>Profecía autocumplida</td>
+<td>El evaluador sabe qué grupo mejoró y lo confirma</td>
+<td>Evaluación ciega o rúbrica con doble corrector</td>
+</tr>
+<tr>
+<td>Contaminación</td>
+<td>Los grupos hablan y se mezclan</td>
+<td>Grupos separados o diseño de lista de espera</td>
+</tr>
+<tr>
+<td>Sesgo de publicación interna</td>
+<td>Solo cuentas el resultado que te gusta</td>
+<td>Publica el informe completo, incluido lo que falló</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Qué falla en este piloto?</p><div class="bloque__cuerpo"><p>Un departamento de Tecnología prueba un tutor con IA durante tres semanas en el grupo de 2º de ESO que peores notas sacó el trimestre anterior. Al final, las notas del grupo han subido y casi todo el alumnado dice en la encuesta que le ha encantado. Conclusión del informe: "el tutor funciona". Busca al menos tres problemas.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Regresión a la media: un grupo elegido por empezar muy bajo tiende a subir aunque no hagas nada, y no hay comparación. Efecto novedad: tres semanas no llegan al mínimo de seis. Satisfacción no es impacto: "le ha encantado" mide experiencia, no aprendizaje. Y falta el indicador que explicó el resultado de Khanmigo: nadie registró cuánto se usó el tutor de verdad.</p></details></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">No necesitas un estadístico, pero sí un plan</p><div class="bloque__cuerpo"><p>Con tres indicadores, una línea base y un criterio escrito puedes tomar decisiones más defendibles que con una demo y una encuesta de satisfacción. Lo que no puedes hacer con un piloto de aula es afirmar causalidad universal: puedes decir "en este grupo, con este diseño, esto cambió". Esa prudencia no debilita el informe: lo hace creíble. Si necesitas una evaluación más robusta, busca asesoramiento externo antes de empezar, no después.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un piloto de seis semanas en 4º de Primaria</p><div class="bloque__cuerpo"><p>Problema: el alumnado de 4º escribe textos cortos y el feedback individual llega tarde. Hipótesis: el feedback asistido por IA con rúbrica, revisado por la tutora, mejora la calidad del texto y reduce el tiempo de corrección. Diseño: dos clases de 4º; en una se usa el flujo IA (borradores, rúbrica de cuatro criterios, revisión docente y comentario final del alumno) y en la otra se mantiene el flujo habitual; la tarea inicial y final es la misma, corregida con rúbrica y por dos docentes que no saben de qué grupo viene cada texto. Se recogen también el tiempo de corrección, la cantidad de borradores, la percepción del alumnado y la diferencia por nivel previo. Criterios antes de empezar: mantener si la calidad sube en la tarea final y el tiempo de corrección baja sin perder fiabilidad; ajustar si mejora la calidad pero el alumnado no entiende los comentarios; retirar si no hay diferencia o si el alumnado peor atendido empeora. Nada de esto se publica como resultado hasta tener los datos: el valor del ejemplo es el diseño, no una promesa.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña tu piloto evaluable</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Escribe la pregunta y la decisión asociada.</li>
+<li>Define tres indicadores y recoge la línea base con los datos que ya tienes (notas, tiempos, muestras de trabajo).</li>
+<li>Decide el grupo de comparación y el calendario de seis semanas.</li>
+<li>Redacta los criterios de decisión y fírmalos.</li>
+<li>Añade el anexo de datos: qué datos, con qué base jurídica, quién accede, cómo se anonimiza y qué alternativa sin IA hay.</li>
+</ol>
+<p>Entregable: dos páginas, incluidas la tabla de indicadores y los criterios de decisión. Si no puedes escribir el criterio de retirada, todavía no tienes un piloto.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Medir la satisfacción y llamarlo impacto</p><div class="bloque__cuerpo"><p>"Al alumnado le ha encantado" es una medida de satisfacción, no de aprendizaje. Es útil como dato de experiencia, pero no responde a la pregunta del piloto. El error se agrava cuando se pregunta a los alumnos justo después de la novedad: casi todo gusta. Mide aprendizaje con una tarea, proceso con registros y experiencia con una encuesta breve; y no presentes los tres como si fueran lo mismo.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El criterio de éxito se escribe antes de ver los datos</p><div class="bloque__cuerpo"><p>Un piloto con criterios previos puede fallar y aun así ser un éxito profesional: has aprendido algo con un método. Un piloto sin criterios nunca falla, porque siempre acaba justificándose. Esa es la diferencia entre evaluar y hacer teatro de evaluación.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> cronometra una tarea que tu piloto quiere mejorar (corregir cinco redacciones de 5º de Primaria, preparar una adaptación para un alumno con dislexia, revisar las memorias de prácticas de FP) y anota el tiempo con fecha. Ya tienes tu primer dato de línea base.</p>
+<p><strong>Esta semana:</strong> escribe el criterio de retirada del piloto de tu Artefacto 7 y enséñaselo a alguien de otra etapa, por ejemplo la tutora de 5 años de Infantil. Si no lo entiende sin que se lo expliques, reescríbelo hasta que sí.</p>
+<p><strong>Para pensar:</strong> ¿qué resultado te haría abandonar una herramienta que te gusta, y estarías dispuesto a firmarlo hoy? ¿Qué subgrupo de tu clase podría salir perdiendo con el piloto sin que lo notaras si no desagregas los datos?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/implementation">A School's Guide to Implementation</a> — Education Endowment Foundation, guía de implantación y evaluación de cambios.</li>
+<li><a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_940e0dd8.html">OECD Digital Education Outlook 2026</a> — OCDE, 2026.</li>
+<li><a href="https://www.nber.org/papers/w35620">One Click Away: AI Tutoring with Khanmigo</a> — NBER, 2026, ejemplo de medición del uso real.</li>
+<li><a href="https://arxiv.org/abs/2410.03017">Tutor CoPilot</a> — Wang et al., 2024, diseño con grupo de control y subgrupos.</li>
+<li><a href="https://www.aepd.es/guias/orientaciones-ia-agentica.pdf">Orientaciones sobre IA agéntica y protección de datos</a> — AEPD, 2026.</li>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-7-5" data-leccion="leccion-7-5" data-numero="7.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 7.5</p><h2>Investigar con IA de forma ética</h2><button type="button" class="check" data-progreso="modulo-07#leccion-7-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Imagina que presentas tu proyecto de aula en unas jornadas y alguien del público busca una de tus referencias: no existe. Cada vez más docentes hacen investigación pequeña (una memoria de innovación, un artículo, un proyecto que se publica) y la IA acelera la búsqueda y la redacción. Ahí empieza el problema: un modelo puede inventar una cita con formato perfecto, y una cita inventada en un artículo docente no es un error menor, es una pérdida de credibilidad que tarda años en repararse. Esta lección te da el protocolo para usar IA en investigación sin fabricar, sin ocultar y sin exponer datos del alumnado.</p>
+<h3>Qué puede y qué no puede hacer la IA en una revisión</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Para qué sirve</th>
+<th>Límite real</th>
+<th>Control humano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buscar estudios</td>
+<td>Localizar rápido candidatos y mapas de evidencia</td>
+<td>Sesgo hacia literatura en inglés y hacia lo más citado; puede mezclar temas</td>
+<td>Verificar cada candidato en su revista o en Crossref/DOI</td>
+</tr>
+<tr>
+<td>Resumir un artículo</td>
+<td>Ahorrar tiempo en la primera lectura</td>
+<td>Pierde matices, límites y tamaño de muestra</td>
+<td>Leer el resumen, los límites y las tablas del original</td>
+</tr>
+<tr>
+<td>Extraer datos a una tabla</td>
+<td>Comparar estudios de forma ordenada</td>
+<td>Errores de extracción: hay meta-análisis criticados por esto</td>
+<td>Doble extracción y muestreo de comprobación</td>
+</tr>
+<tr>
+<td>Traducir</td>
+<td>Entender un texto en otra lengua</td>
+<td>Traduce mal términos técnicos y escalas</td>
+<td>Comprobar términos con el original</td>
+</tr>
+<tr>
+<td>Redactar</td>
+<td>Pasar de esquema a borrador</td>
+<td>Estilo genérico y riesgo de autoría opaca</td>
+<td>Reescribir y declarar el uso</td>
+</tr>
+<tr>
+<td>Citar</td>
+<td>Formatear referencias</td>
+<td>Inventa DOI y autores con seguridad total</td>
+<td>Resolver cada DOI y abrir cada enlace</td>
+</tr>
+</tbody>
+</table>
+<p>La última fila es la más peligrosa y la más fácil de comprobar. Un enlace que no abre, un DOI que lleva a otro artículo o un autor que no existe son señales de alucinación bibliográfica. La comprobación tarda treinta segundos por referencia y es la diferencia entre un trabajo serio y un trabajo con trampa.</p>
+<h3>Citar con IA: transparencia y autoría</h3>
+<p>Las políticas editoriales se han movido en los últimos años en una dirección clara. Springer Nature, por ejemplo, trata la IA como tecnología de apoyo: la responsabilidad y la rendición de cuentas sobre el contenido no se delegan, la IA no puede figurar como autora y su uso debe declararse. La UNESCO, en su guía de 2023, pide transparencia, validación humana y respeto a la privacidad también en investigación. Y la lógica es la misma en cualquier revista o congreso: el lector tiene derecho a saber qué parte del trabajo se hizo con qué ayuda.</p>
+<table>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Qué se espera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarar el uso</td>
+<td>Una línea en la memoria o en el apartado de métodos: herramienta, para qué y con qué revisión</td>
+</tr>
+<tr>
+<td>Asumir la autoría</td>
+<td>Las personas firman y responden de todo el contenido, incluido lo que generó la IA</td>
+</tr>
+<tr>
+<td>Verificar citas</td>
+<td>Cada referencia comprobada en la fuente primaria; los DOI resueltos</td>
+</tr>
+<tr>
+<td>Proteger datos</td>
+<td>Nada de datos identificables del alumnado en la herramienta; consentimiento cuando proceda</td>
+</tr>
+<tr>
+<td>Mantener registro</td>
+<td>Guardar prompts, versiones y decisiones para poder reconstruir el proceso</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">La IA no es una fuente, es una herramienta</p><div class="bloque__cuerpo"><p>No se cita a ChatGPT como se cita a un autor: se describe su uso en el apartado de métodos, como se describe un programa de análisis estadístico. Citar a un chatbot como fuente es un error de categoría; citar como fuente un artículo que el chatbot ha inventado es una falta de integridad. La regla es simple: si no has abierto la fuente y comprobado que dice lo que le atribuyes, no está citada.</p></div></aside>
+
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Pides a un asistente tres referencias para el marco teórico de un proyecto sobre lectura en 3º de Primaria. Las tres traen DOI y los tres enlaces abren una página de revista. ¿Ya están verificadas?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No. Un DOI que abre solo demuestra que existe un artículo con ese identificador, no que sea el que el modelo describe: puede llevar a otro artículo, de otros autores o de otro año. Verificar es comprobar autor, título y año en la página de destino y, sobre todo, que el texto dice lo que le atribuyes. Son treinta segundos por referencia; sin ellos, la cita no está hecha.</p></details></div></aside>
+<h3>Checklist de transparencia metodológica</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He definido la pregunta y el método antes de empezar, no después de ver los resultados.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Cada cita está comprobada en la fuente primaria y el enlace abre.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Los datos del alumnado están anonimizados y no identifican a menores ni a familias.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Hay base jurídica y consentimiento informado cuando corresponde.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He documentado qué herramientas de IA he usado, para qué y con qué revisión.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He leído los límites del informe y los he incluido en la redacción.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Los resultados que no confirman mi hipótesis aparecen en el texto.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He seguido las normas de la revista o congreso sobre IA y autoría.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>La memoria distingue entre lo medido y lo interpretado.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Otra persona puede reconstruir el proceso con lo que he escrito.</li>
+</ul>
+<h3>Investigar con menores: el límite que no se negocia</h3>
+<p>Si el proyecto implica al alumnado, hay dos reglas que no dependen del tipo de estudio. La primera: no se sube a ninguna herramienta externa material identificable (nombres, imágenes, audios, informes psicopedagógicos, expedientes). La segunda: la actividad debe tener una alternativa sin IA o sin dispositivo personal. En la Comunitat Valenciana, el Decreto 96/2026 añadió una disposición que impide incorporar nuevos grupos al uso de dispositivos digitales individuales en Primaria desde el curso 2026-2027; un proyecto de investigación con IA en esa etapa debe diseñarse con dispositivos del centro y adulto que maneja la herramienta, no con móviles personales.</p>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">La memoria de un proyecto de aula con IA</p><div class="bloque__cuerpo"><p>El departamento de Lengua de un instituto investiga si el feedback asistido mejora los borradores de su alumnado de 2º de ESO. En la memoria de seis páginas incluye: pregunta y diseño; participantes y contexto, sin nombres; instrumentos y rúbrica; línea base; intervención, con el flujo exacto de prompts; resultados con dos ejemplos anonimizados; límites (un solo grupo, seis semanas, efecto novedad posible); declaración de uso de IA ("se usó un asistente para generar una primera versión del marco teórico y para formatear la bibliografía; todas las citas fueron verificadas por el equipo; los datos del alumnado nunca salieron del centro"); y anexo con el consentimiento informado de las familias. Es un trabajo modesto y publicable en unas jornadas; y, sobre todo, es verificable.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Audita la bibliografía de un texto generado</p><div class="bloque__cuerpo"><p>Duración: 20-25 minutos.</p>
+<ol>
+<li>Pide a un modelo que redacte un párrafo de marco teórico sobre un tema de tu materia e incluya tres referencias con URL o DOI.</li>
+<li>Comprueba una a una: abre el enlace, resuelve el DOI y comprueba que el autor, el título y el año existen y dicen lo que se les atribuye.</li>
+<li>Marca cada referencia como verificada, dudosa o inventada.</li>
+<li>Reescribe el párrafo con las referencias verificadas y añade la declaración de uso de IA.</li>
+</ol>
+<p>Entregable: el párrafo corregido y la tabla de auditoría con las tres referencias. Si has encontrado una inventada, no la borres: anótala como ejemplo para tu claustro.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Citar al modelo como autor o como fuente</p><div class="bloque__cuerpo"><p>"Según ChatGPT, el estudio de 2024 demuestra..." no es una cita. El modelo puede estar repitiendo un patrón, mezclando dos estudios o inventando el año. El error no se corrige añadiendo "según la IA": se corrige yendo a la fuente. Si no existe, la afirmación no entra en tu trabajo, por muy bien redactada que esté.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Declaración de uso de IA para una memoria o artículo</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Redacta la declaración de uso de inteligencia artificial para una memoria de innovación educativa, con este formato: (1) herramientas utilizadas y versión; (2) para qué se usaron (búsqueda, redacción, traducción, formateo); (3) qué revisión humana se hizo; (4) confirmación de que no se introdujeron datos personales del alumnado; (5) declaración de que la autoría y la responsabilidad son humanas. Extensión: 80-120 palabras, tono neutro, sin markdown. Si falta algún dato, deja el hueco marcado como [completar].</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre el último documento profesional que redactaste con ayuda de IA (una programación, la memoria de un proyecto, un informe para el equipo de orientación) y comprueba una sola cita o dato: abre la fuente y mira si dice lo que pone.</p>
+<p><strong>Esta semana:</strong> genera con el prompt de la lección la declaración de uso de IA para tu Artefacto 7 y pégala también en el próximo documento que entregues, por ejemplo la memoria de un proyecto de FP Dual o del plan de lectura del centro.</p>
+<p><strong>Para pensar:</strong> ¿qué parte de tus documentos profesionales no podrías reconstruir si alguien te pidiera el proceso? ¿Declararías hoy, sin incomodidad, cómo usaste la IA en tu último trabajo? Si la respuesta es no, ¿qué anotarías en tu portafolio sobre por qué?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.nature.com/nature-portfolio/editorial-policies/ai">Artificial Intelligence (AI): editorial policies</a> — Springer Nature, políticas de uso de IA en investigación, consultadas 2026.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://www.aepd.es/guias/orientaciones-ia-agentica.pdf">Orientaciones sobre IA agéntica y protección de datos</a> — AEPD, 2026.</li>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 2026.</li>
+<li><a href="https://doi.org/10.31234/osf.io/wgu56_v1">Substantial errors invalidate the conclusion from Wang and Fan (2025)</a> — ejemplo real de por qué la extracción de datos se comprueba dos veces.</li>
+<li><a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">Decreto 96/2026: modificación del Decreto 106/2022</a> — INAP, texto completo y fecha.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-6"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li>Un estudio se lee con cuatro preguntas: quién, comparado con qué, qué mide y cuánto dura. Sin ellas, el titular decide por ti.</li>
+<li>El tamaño de efecto se interpreta con su duración y su medida. Un g = 0,68 en estudios de días no es una promesa para tu aula; 0,06-0,08 desviaciones típicas en un ensayo de dos años sí es un dato realista y modesto.</li>
+<li>La distinción que ordena todo el módulo es rendimiento frente a aprendizaje: la IA puede mejorar el ejercicio de hoy sin dejar nada consolidado mañana. La protección está en el diseño de la tarea, no en la herramienta.</li>
+<li>La evidencia más fuerte está del lado del adulto: Tutor CoPilot mejora la práctica del tutor, sobre todo del novel, y cuesta 20 dólares al año. La más débil es la promesa de sustituir al docente.</li>
+<li>Los mitos se refutan con cadena de fuente, no con desprecio. Y los fracasos documentados —Los Ángeles, Corea del Sur, detectores— enseñan más que las demos.</li>
+<li>Un piloto evaluable necesita tres cosas antes de empezar: pregunta con decisión asociada, línea base y criterio de éxito escrito. Lo demás es teatro de evaluación.</li>
+</ul>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">33 de 45</p><div class="bloque__cuerpo"><p>De los 45 proyectos reales documentados en la investigación que sostiene este curso, 33 no publican datos de resultados de aprendizaje. Los que sí los tienen pasaron casi siempre por una evaluación independiente. No es un fracaso del sector: es el estado real, y es la razón por la que este módulo insiste en medir antes de escalar. Fuente: investigación de proyectos del curso, 2026, sobre 45 fichas documentadas.</p></div></aside>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo una tabla de evidencia con al menos cinco afirmaciones, su nivel (sólida, emergente, anécdota) y su matiz.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He leído un estudio real de 2024-2026 completo y he rellenado la ficha de seis líneas.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Puedo explicar en el claustro la diferencia entre g = 0,68 y 0,06-0,08 sin que nadie tenga que estudiar estadística.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo escritas mis tres refutaciones de sesenta segundos para los mitos que más oigo.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He decidido qué pregunta de evaluación me interesa de verdad este curso.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He recogido la línea base de los indicadores antes de empezar la intervención.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo un criterio de retirada escrito y firmado antes de ver los datos.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He añadido el anexo de datos del piloto: base jurídica, anonimización y alternativa sin IA.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Cada cita de mi próxima memoria está comprobada en la fuente primaria.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo una declaración de uso de IA lista para pegar en memorias y artículos.</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Ya tienes la brújula: sabes qué está demostrado, qué es humo y cómo comprobarlo en tu aula. Pero imagina que tu piloto sale bien. ¿Quién decide si se extiende al resto del centro? ¿Con qué política de datos, con qué formación para el claustro y qué respondes cuando un proveedor ofrece licencias gratis justo esa semana? Un buen piloto en un aula sin gobierno de centro se queda en anécdota con datos. El módulo 8 resuelve esa tensión y convierte tu criterio en decisiones de centro. Allí verás más de cuarenta proyectos reales, aprenderás a redactar un plan de IA en 90 días, a liderar la formación de un claustro, a resolver los ocho dilemas éticos que aparecen en cualquier centro y a trazar tu hoja de ruta hasta 2028. Y lo cerrarás con el proyecto final: tu ecosistema de aula con IA, con rúbrica de evaluación.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-7"><h2>Reto de transferencia</h2><p>Conviertes la evidencia en un plan: diseñas el piloto que medirá si tu ecosistema de aula funciona de verdad. Esta pieza alimenta directamente la evaluación del proyecto final (módulo 8).</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 7 · El piloto que medirá tu ecosistema</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> el diseño de un piloto (6-8 semanas) para medir el impacto de tu proyecto final: pregunta, indicadores, línea base, comparación, ética y criterio de parada.</p>
+<p><strong>Cómo se hace:</strong> 1) Recupera el problema de aula que formulaste en el módulo 0. 2) Define la pregunta con su decisión asociada. 3) Elige indicadores de aprendizaje, proceso, experiencia y equidad (lección 7.4). 4) Fija la línea base y el criterio de parada ANTES de empezar. 5) Añade el anexo ético (anonimización, alternativa sin IA).</p>
+<p><strong>Pruébalo en tu aula:</strong> recoge la línea base esta semana; la intervención y la medición completas van en el módulo 8.</p>
+<p><strong>Criterio de logro:</strong> el piloto incluye línea base, un indicador de equidad (quién gana y quién pierde) y una contramedida al efecto novedad (lección 7.4).</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué indicador es honesto medir con tus recursos reales? ¿qué criterio de parada te da miedo escribir y por qué? ¿qué medida de equidad vigilarás?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-8"><h2>Evaluación del módulo</h2><p>Este módulo se evalúa por evidencias de criterio, no por memorizar cifras. Cuenta que puedas explicar una cifra con su matiz, clasificar una fuente, refutar un mito sin agresividad y diseñar un piloto con criterios de decisión previos. El quiz comprueba si sabrías tomar decisiones con la evidencia en la mano; las cifras exactas se pueden consultar, el razonamiento no.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m07" data-total="8"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-06.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Metodologías: enseñar y evaluar cuando la IA lo hace todo</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-08.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Proyectos reales, gobernanza y hoja de ruta</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

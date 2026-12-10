@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de 90 días para implantar la IA en el centro · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Plan de implantación de IA en un centro educativo en 13 semanas: 3 fases, 9 sesiones de claustro, 7 plantillas, calendario, presupuesto, indicadores y evaluación. Basado en los módulos 2, 4 y 8 del curso.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-recurso pagina-plan-90-dias">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Recursos</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Plan de 90 días para implantar la IA en el centro</span></nav>
+<header class="cabecera-pagina cabecera-pagina--simple"><div class="contenedor"><p class="cabecera-pagina__kicker">Implantación · Plan de 90 días</p><h1>Plan de 90 días para implantar la IA en el centro</h1><p class="cabecera-pagina__desc">Plan de implantación de IA en un centro educativo en 13 semanas: 3 fases, 9 sesiones de claustro, 7 plantillas, calendario, presupuesto, indicadores y evaluación. Basado en los módulos 2, 4 y 8 del curso.</p></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="En esta página"><p class="toc__titulo">En esta página</p><ol class="toc__lista"><li><a href="#sec-para-que-sirve-este-plan-0">Para qué sirve este plan</a></li><li><a href="#sec-supuestos-y-datos-que-faltan-1">Supuestos y datos que faltan</a></li><li><a href="#sec-los-tres-objetivos-de-los-90-dias-2">Los tres objetivos de los 90 días</a></li><li><a href="#sec-fase-0-preparar-dos-semanas-antes-3">Fase 0 · Preparar (dos semanas antes)</a></li><li><a href="#sec-fase-1-entender-y-acordar-dias-1-30-4">Fase 1 · Entender y acordar (días 1-30)</a></li><li><a href="#sec-fase-2-probar-dias-31-60-5">Fase 2 · Probar (días 31-60)</a></li><li><a href="#sec-fase-3-evaluar-y-decidir-dias-61-90-6">Fase 3 · Evaluar y decidir (días 61-90)</a></li><li><a href="#sec-calendario-de-13-semanas-7">Calendario de 13 semanas</a></li><li><a href="#sec-roles-y-responsabilidades-8">Roles y responsabilidades</a></li><li><a href="#sec-plantillas-9">Plantillas</a></li><li><a href="#sec-presupuesto-tres-escenarios-10">Presupuesto: tres escenarios</a></li><li><a href="#sec-riesgos-y-como-mitigarlos-11">Riesgos y cómo mitigarlos</a></li><li><a href="#sec-que-no-hacer-en-estos-90-dias-12">Qué NO hacer en estos 90 días</a></li><li><a href="#sec-como-usar-el-curso-con-este-plan-13">Cómo usar el curso con este plan</a></li><li><a href="#sec-primera-semana-tres-acciones-concretas-14">Primera semana: tres acciones concretas</a></li></ol></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-para-que-sirve-este-plan-0"><h2>Para qué sirve este plan</h2><p>La mayoría de los centros no fracasan con la IA por falta de herramientas: fracasan por orden.
+Compran licencias antes de definir el problema, forman en herramientas en vez de en criterios y
+no evalúan nada hasta que la novedad se apaga.</p>
+<p>Este plan ordena los primeros 90 días de un centro de Infantil y Primaria. No es una política
+aprobada: es una propuesta para adaptar, debatir y aprobar por los cauces del centro. Está
+pensado para un centro de Primaria de la Comunitat Valenciana y sirve para cualquier centro con
+características parecidas.</p>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La regla de los 90 días</p><div class="bloque__cuerpo"><p>Primero se entiende y se acuerda (días 1-30). Después se prueba pequeño y con datos (días 31-60).
+Al final se mide y se decide, sin comprar por entusiasmo (días 61-90). En ese orden.</p></div></aside></section>
+<section class="seccion" id="sec-supuestos-y-datos-que-faltan-1"><h2>Supuestos y datos que faltan</h2><p>Este plan no inventa datos del centro. Donde falta información, se marca <strong>«completar»</strong> para que
+lo rellene la comisión antes de aprobarlo.</p>
+<table>
+<thead>
+<tr>
+<th>Dato necesario</th>
+<th>Valor</th>
+<th>Quién lo aporta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Número de docentes del claustro</td>
+<td>completar</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Unidades y etapas (Infantil / Primaria)</td>
+<td>completar</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Herramientas de IA ya en uso (aunque sea gratis)</td>
+<td>completar</td>
+<td>Inventario (plantilla B)</td>
+</tr>
+<tr>
+<td>Plan Digital de Centro actualizado</td>
+<td>completar</td>
+<td>Coordinación TIC</td>
+</tr>
+<tr>
+<td>Presupuesto anual disponible para licencias</td>
+<td>completar</td>
+<td>Dirección / secretaría</td>
+</tr>
+<tr>
+<td>Situación del centro en el canal de apps de la Conselleria (Appsedu)</td>
+<td>completar</td>
+<td>Coordinación TIC</td>
+</tr>
+<tr>
+<td>Contacto del delegado o delegada de protección de datos</td>
+<td>completar</td>
+<td>Dirección</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Datos que sí están verificados y condicionan el plan</strong> (a 28-10-2026):</p>
+<ul>
+<li>El Reglamento (UE) 2026/1744 retrasó las obligaciones de alto riesgo del anexo III (donde está
+  la educación) al <strong>2 de diciembre de 2027</strong>. Pero las prohibiciones (art. 5) y la obligación de
+  alfabetización en IA del profesorado (art. 4) <strong>ya están en vigor desde el 2 de febrero de 2025</strong>.</li>
+<li>El RGPD y la LOPDGDD se aplican desde el primer día, con o sin AI Act. En España, el
+  consentimiento propio para servicios de la sociedad de la información empieza a los <strong>14 años</strong>.</li>
+<li>La AEPD publicó orientaciones sobre <strong>IA agéntica</strong> (18-02-2026): permisos, memoria e inyección
+  de instrucciones son riesgos del centro, no del proveedor.</li>
+<li>INTEF publicó la <strong>Guía de IA en educación v2.0</strong> (08-09-2026) con un modelo de declaración de
+  uso de IA que el centro puede adaptar.</li>
+<li>En la Comunitat Valenciana, el <strong>Decreto 96/2026</strong> (DOGV 10391, 25-06-2026) añade la disposición
+  adicional sexta: <strong>no se incorporan nuevos grupos a dispositivos digitales individuales en
+  Primaria desde el curso 2026-2027</strong>. Cualquier actividad con IA en Primaria debe contar con
+  esto: no se puede diseñar como si cada alumno tuviera tableta propia.</li>
+</ul></section>
+<section class="seccion" id="sec-los-tres-objetivos-de-los-90-dias-2"><h2>Los tres objetivos de los 90 días</h2><ol>
+<li><strong>Acordar un marco común</strong> de uso de la IA (qué se puede, qué no, con qué datos) aprobado y
+   comunicado.</li>
+<li><strong>Probar tres pilotos pequeños</strong> con evaluación, no un despliegue global.</li>
+<li><strong>Dejar instalada la gobernanza</strong>: comisión, registro, canal de dudas, formación y plan para
+   el curso siguiente dentro del Plan Digital de Centro.</li>
+</ol>
+<hr /></section>
+<section class="seccion" id="sec-fase-0-preparar-dos-semanas-antes-3"><h2>Fase 0 · Preparar (dos semanas antes)</h2><p>No es una fase de claustro: es de despacho. La comisión se reúne tres veces, una hora cada vez.</p>
+<table>
+<thead>
+<tr>
+<th>Días</th>
+<th>Tarea</th>
+<th>Entregable</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-15</td>
+<td>Constituir la comisión: dirección, coordinación TIC, secretaría, 2-3 docentes de etapas distintas y una persona de apoyo externo (CEFIRE si es posible)</td>
+<td>Acta de constitución y calendario</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>-12</td>
+<td>Inventario de herramientas de IA ya usadas por cualquier docente, incluidas gratuitas</td>
+<td>Plantilla B</td>
+<td>Coordinación TIC</td>
+</tr>
+<tr>
+<td>-10</td>
+<td>Encuesta inicial al claustro (10 preguntas, 5 minutos)</td>
+<td>Plantilla A explotada</td>
+<td>Comisión</td>
+</tr>
+<tr>
+<td>-7</td>
+<td>Revisar el Plan Digital de Centro y detectar dónde encaja la IA</td>
+<td>Lista de 5 decisiones que hay que tomar</td>
+<td>Coordinación TIC</td>
+</tr>
+<tr>
+<td>-5</td>
+<td>Comprobar licencias y condiciones de las herramientas detectadas (datos, menores, entrenamiento)</td>
+<td>Semáforo permitido / condicionado / no permitido</td>
+<td>Secretaría / DPD</td>
+</tr>
+<tr>
+<td>-2</td>
+<td>Presentar el plan al claustro: 20 minutos, sin entusiasmo y sin marketing</td>
+<td>Acta con aportaciones</td>
+<td>Dirección</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">La encuesta inicial no es para evaluar a nadie</p><div class="bloque__cuerpo"><p>Pregunta por usos, dudas y miedos. Si se percibe como control, el claustro responderá lo que
+cree que debes leer y el plan nacerá ciego. Anónima y con los resultados compartidos.</p></div></aside>
+<hr /></section>
+<section class="seccion" id="sec-fase-1-entender-y-acordar-dias-1-30-4"><h2>Fase 1 · Entender y acordar (días 1-30)</h2><p>Tres sesiones de 60 minutos. La base está en el <a href="modulo-02.html">módulo 2</a> del curso; el
+<a href="modulo-01.html">módulo 1</a> es lectura previa opcional para quien quiera entender el mecanismo.</p>
+<h3>Sesión 1 · Qué es y qué no es (día 5)</h3>
+<ul>
+<li><strong>Objetivo:</strong> un lenguaje común. Distinguir IA generativa, copiloto y agente; entender por qué
+  se equivoca un modelo y qué significa «verificar».</li>
+<li><strong>Contenidos:</strong> lección <a href="modulo-01.html#leccion-1-2">1.2</a> y <a href="modulo-01.html#leccion-1-4">1.4</a>
+  como lectura previa; en la sesión, tres casos reales de alucinación y una tarea de verificación
+  en parejas con un documento del centro.</li>
+<li><strong>Entregable:</strong> acuerdos de uso provisionales (5 reglas) y lista de usos que el claustro
+  considera prioritarios.</li>
+<li><strong>Quién:</strong> coordinación TIC + un docente de cada etapa.</li>
+</ul>
+<h3>Sesión 2 · Marco legal y de datos (día 12)</h3>
+<ul>
+<li><strong>Objetivo:</strong> saber qué se puede hacer, qué exige protección de datos y qué no se debe hacer con
+  menores, sin convertirlo en una charla de abogados.</li>
+<li><strong>Contenidos:</strong> <a href="modulo-02.html#leccion-2-1">2.1 AI Act</a>, <a href="modulo-02.html#leccion-2-2">2.2 RGPD y menores</a>,
+  <a href="modulo-02.html#leccion-2-3">2.3 UNESCO</a> y <a href="modulo-02.html#leccion-2-4">2.4 España y Comunitat Valenciana</a>.
+  Casos concretos: pegar un examen con nombres, usar la foto de un alumno, grabar una tutoría.</li>
+<li><strong>Entregable:</strong> semáforo de herramientas (permitidas, condicionadas, no permitidas) y
+  configuración segura de las cuentas que ya se usan.</li>
+<li><strong>Quién:</strong> secretaría / DPD + coordinación TIC.</li>
+</ul>
+<h3>Sesión 3 · Política de uso aceptable (día 22)</h3>
+<ul>
+<li><strong>Objetivo:</strong> aprobar una política de una página que quepa en la puerta de la sala de profesores.</li>
+<li><strong>Contenidos:</strong> <a href="modulo-02.html#leccion-2-5">2.5 Política de IA del centro</a>. Se trabaja sobre la
+  plantilla C de este plan, no sobre un documento de 20 páginas.</li>
+<li><strong>Entregable:</strong> borrador de política, registro de herramientas y circuito de dudas («a quién
+  pregunto si tengo una duda»).</li>
+<li><strong>Quién:</strong> dirección + comisión.</li>
+</ul>
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Cierre de la fase 1 (30 minutos)</p><div class="bloque__cuerpo"><p>Cada docente escribe en un post-it una práctica que va a dejar de hacer, otra que va a empezar y
+una duda que tiene. Se pegan en la pared por etapas. Es el termómetro del plan y la materia prima
+de los pilotos.</p></div></aside>
+<hr /></section>
+<section class="seccion" id="sec-fase-2-probar-dias-31-60-5"><h2>Fase 2 · Probar (días 31-60)</h2><p>Tres sesiones. El núcleo está en el <a href="modulo-04.html">módulo 4</a>. La regla: <strong>tres pilotos</strong>, uno
+por ciclo o etapa, con un producto concreto y una evaluación sencilla.</p>
+<h3>Sesión 4 · Stack mínimo y flujos de trabajo (día 36)</h3>
+<ul>
+<li><strong>Objetivo:</strong> llegar a un stack de 3-4 herramientas como máximo y tres flujos: planificar,
+  evaluar y comunicar.</li>
+<li><strong>Contenidos:</strong> <a href="modulo-04.html#leccion-4-1">4.1 Elegir herramientas</a>, <a href="modulo-04.html#leccion-4-2">4.2 Suites</a>,
+  <a href="modulo-04.html#leccion-4-3">4.3 materiales</a> y <a href="modulo-04.html#leccion-4-4">4.4 evaluación</a>.
+  Taller: cada ciclo elige su flujo y lo documenta paso a paso con un documento real anonimizado.</li>
+<li><strong>Entregable:</strong> stack del centro + tres flujos escritos + coste real mensual/anual.</li>
+<li><strong>Quién:</strong> coordinación TIC + docentes con experiencia.</li>
+</ul>
+<h3>Sesión 5 · Taller de pilotos (día 45)</h3>
+<ul>
+<li><strong>Objetivo:</strong> diseñar tres pilotos evaluables, no tres demostraciones.</li>
+<li><strong>Contenidos:</strong> <a href="modulo-08.html#leccion-8-2">8.2 Plan de IA de centro</a> y plantilla D (ficha de
+  piloto). Cada piloto declara: problema, producto, datos que se recogerán, quién revisa y qué
+  hará el centro si no funciona.</li>
+<li><strong>Entregable:</strong> tres fichas de piloto firmadas por sus responsables.</li>
+<li><strong>Quién:</strong> equipos de ciclo.</li>
+</ul>
+<h3>Sesión 6 · Revisión intermedia (día 55)</h3>
+<ul>
+<li><strong>Objetivo:</strong> corregir lo que no funciona antes de que acabe el trimestre, y detectar riesgos.</li>
+<li><strong>Contenidos:</strong> puesta en común de los tres pilotos; revisión de <a href="modulo-04.html#leccion-4-5">4.5 accesibilidad</a>
+  y de los riesgos de datos; ajustes.</li>
+<li><strong>Entregable:</strong> acta de ajustes y lista de incidencias. Si hay un incidente de datos, se trata
+  como incidente, no como anécdota.</li>
+<li><strong>Quién:</strong> comisión + responsables de piloto.</li>
+</ul>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Pilotos típicos que funcionan en un CEIP</p><div class="bloque__cuerpo"><ol>
+<li><strong>Planificación:</strong> un ciclo usa un asistente para preparar una situación de aprendizaje y la
+   audita con la rúbrica del módulo 3. Producto: SdA revisada y tiempo ahorrado declarado.</li>
+<li><strong>Evaluación:</strong> otro ciclo genera un banco de ítems con criterios y revisa por muestreo antes
+   de usarlo. Producto: banco validado y registro de errores detectados.</li>
+<li><strong>Comunicación:</strong> tutorías reescriben comunicaciones a familias con una plantilla y una revisión
+   final humana. Producto: plantillas aprobadas y 3 comunicaciones reales revisadas.</li>
+</ol></div></aside>
+<hr /></section>
+<section class="seccion" id="sec-fase-3-evaluar-y-decidir-dias-61-90-6"><h2>Fase 3 · Evaluar y decidir (días 61-90)</h2><p>Tres sesiones. El marco está en el <a href="modulo-08.html">módulo 8</a>; la evidencia para leer los
+resultados, en el <a href="modulo-07.html">módulo 7</a>.</p>
+<h3>Sesión 7 · Medir de verdad (día 66)</h3>
+<ul>
+<li><strong>Objetivo:</strong> responder con datos internos, no con impresiones, a: ¿mejora algo?, ¿a costa de
+  qué?, ¿quién gana y quién pierde?</li>
+<li><strong>Contenidos:</strong> <a href="modulo-08.html#leccion-8-1">8.1 proyectos reales</a>; plantilla G de indicadores;
+  lectura de la encuesta inicial frente a la final.</li>
+<li><strong>Entregable:</strong> informe de 2 páginas con tres indicadores y tres decisiones.</li>
+<li><strong>Quién:</strong> comisión + coordinación TIC.</li>
+</ul>
+<h3>Sesión 8 · Plan de centro y curso siguiente (día 75)</h3>
+<ul>
+<li><strong>Objetivo:</strong> convertir los pilotos en decisiones estables y encajarlas en el Plan Digital de
+  Centro.</li>
+<li><strong>Contenidos:</strong> <a href="modulo-08.html#leccion-8-2">8.2 Plan de IA de centro</a>,
+  <a href="modulo-08.html#leccion-8-3">8.3 liderazgo y formación</a>,
+  <a href="modulo-08.html#leccion-8-4">8.4 dilemas éticos</a> y
+  <a href="modulo-08.html#leccion-8-5">8.5 hoja de ruta</a>.</li>
+<li><strong>Entregable:</strong> plan de continuidad: formación para el curso siguiente, presupuesto, responsables
+  y calendario de revisión trimestral.</li>
+<li><strong>Quién:</strong> dirección + comisión.</li>
+</ul>
+<h3>Sesión 9 · Rendición de cuentas al claustro (día 85)</h3>
+<ul>
+<li><strong>Objetivo:</strong> contar lo que ha funcionado, lo que no y lo que se ha decidido. Sin épica.</li>
+<li><strong>Entregable:</strong> acta con acuerdos y política de uso actualizada. Si procede, elevación al
+  Consejo Escolar por los cauces ordinarios del centro.</li>
+<li><strong>Quién:</strong> dirección.</li>
+</ul>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Lo que se evalúa no es la herramienta</p><div class="bloque__cuerpo"><p>Se evalúa si el alumnado tiene más y mejor feedback, si el profesorado recupera tiempo para
+enseñar, si las familias entienden lo que pasa y si los datos están protegidos. Una herramienta
+que no mueve ninguno de esos cuatro indicadores no merece una licencia.</p></div></aside>
+<hr /></section>
+<section class="seccion" id="sec-calendario-de-13-semanas-7"><h2>Calendario de 13 semanas</h2><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Hito</th>
+<th>Responsable</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-2</td>
+<td>Comisión constituida e inventario hecho</td>
+<td>Dirección</td>
+<td>Acta + plantilla B</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>Encuesta inicial y presentación al claustro</td>
+<td>Comisión</td>
+<td>Plantilla A + acta</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Sesión 1: lenguaje común</td>
+<td>Coordinación TIC</td>
+<td>Acuerdos de uso</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sesión 2: legal y datos</td>
+<td>Secretaría/DPD</td>
+<td>Semáforo de herramientas</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sesión 3: política de uso</td>
+<td>Dirección</td>
+<td>Borrador de política</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Aprobación provisional y comunicación</td>
+<td>Dirección</td>
+<td>Política v1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sesión 4: stack y flujos</td>
+<td>Coordinación TIC</td>
+<td>Stack + 3 flujos</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sesión 5: diseño de pilotos</td>
+<td>Equipos de ciclo</td>
+<td>3 fichas de piloto</td>
+</tr>
+<tr>
+<td>7-8</td>
+<td>Ejecución de pilotos</td>
+<td>Responsables</td>
+<td>Registro de evidencias</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Sesión 6: revisión intermedia</td>
+<td>Comisión</td>
+<td>Acta de ajustes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sesión 7: medición</td>
+<td>Comisión</td>
+<td>Informe de 2 páginas</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sesión 8: plan de continuidad</td>
+<td>Dirección</td>
+<td>Plan y presupuesto</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Sesión 9: rendición de cuentas</td>
+<td>Dirección</td>
+<td>Acta + política v2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Memoria de 90 días y calendario trimestral</td>
+<td>Dirección</td>
+<td>Memoria de 3 páginas</td>
+</tr>
+</tbody>
+</table>
+<hr /></section>
+<section class="seccion" id="sec-roles-y-responsabilidades-8"><h2>Roles y responsabilidades</h2><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Qué decide</th>
+<th>Qué no le toca</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dirección</strong></td>
+<td>Prioridades, calendario, presupuesto, aprobación y comunicación</td>
+<td>Elegir herramientas por moda o por presión comercial</td>
+</tr>
+<tr>
+<td><strong>Coordinación TIC</strong></td>
+<td>Inventario, configuraciones, formación técnica, pilotos</td>
+<td>Autorizar usos con datos de menores sin consultar</td>
+</tr>
+<tr>
+<td><strong>Secretaría / DPD</strong></td>
+<td>Base jurídica, encargados, DPIA, incidentes</td>
+<td>Decidir pedagogía</td>
+</tr>
+<tr>
+<td><strong>Tutorías y especialistas</strong></td>
+<td>Uso en el aula, evidencias de aprendizaje, feedback</td>
+<td>Subir datos identificativos a herramientas no aprobadas</td>
+</tr>
+<tr>
+<td><strong>Claustro</strong></td>
+<td>Acuerdos de uso y revisión de la política</td>
+<td>Delegar la responsabilidad profesional en la herramienta</td>
+</tr>
+<tr>
+<td><strong>Familias</strong></td>
+<td>Información y consentimiento cuando corresponda</td>
+<td>Convertirse en el único filtro ético del centro</td>
+</tr>
+<tr>
+<td><strong>CEFIRE / asesoría externa</strong></td>
+<td>Formación y contraste</td>
+<td>Sustituir la decisión del centro</td>
+</tr>
+</tbody>
+</table>
+<hr /></section>
+<section class="seccion" id="sec-plantillas-9"><h2>Plantillas</h2><h3>Plantilla A · Encuesta inicial (10 preguntas, 5 minutos, anónima)</h3>
+<ol>
+<li>¿Qué herramientas de IA has usado en los últimos tres meses? (lista abierta)</li>
+<li>¿Para qué las has usado: planificar, materiales, evaluación, comunicación, gestión?</li>
+<li>¿Cuánto tiempo calculas que te ahorran a la semana? (nada / menos de 1 h / 1-3 h / más de 3 h)</li>
+<li>¿Qué te preocupa más: errores, datos, que sustituya mi trabajo, que aumente la desigualdad, otra?</li>
+<li>¿Con qué documento del centro te gustaría que te ayudara?</li>
+<li>¿Has recibido formación sobre IA? (no / charla / curso corto / curso largo)</li>
+<li>¿Sabes qué datos no se pueden introducir nunca? (sí / no / no estoy seguro)</li>
+<li>¿Qué necesitarías para usarla con más seguridad? (respuesta abierta)</li>
+<li>¿Hay alguna práctica con IA que quieras dejar de hacer? (respuesta abierta)</li>
+<li>Del 1 al 10, ¿cuánta confianza tienes en que el centro use la IA de forma responsable?</li>
+</ol>
+<h3>Plantilla B · Inventario de herramientas</h3>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Quién la usa</th>
+<th>Uso</th>
+<th>Cuenta</th>
+<th>Datos que se introducen</th>
+<th>Coste</th>
+<th>Riesgo (bajo/medio/alto)</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Regla: si una herramienta no está en el inventario, no se usa con datos del centro.</p>
+<h3>Plantilla C · Política de uso aceptable (1 página)</h3>
+<ol>
+<li><strong>Objeto y alcance.</strong> A quién afecta y desde cuándo.</li>
+<li><strong>Principio general.</strong> La IA apoya; la decisión pedagógica y la evaluación son del docente.</li>
+<li><strong>Usos permitidos.</strong> Planificación, materiales, adaptación, comunicación sin datos personales.</li>
+<li><strong>Usos condicionados.</strong> Datos de alumnado solo con herramientas aprobadas y datos minimizados.</li>
+<li><strong>Usos prohibidos.</strong> Datos identificativos en cuentas personales; decisiones automáticas de
+   calificación o admisión; vigilancia no informada.</li>
+<li><strong>Datos personales.</strong> Qué se puede introducir, qué no, y cómo anonimizar.</li>
+<li><strong>Transparencia.</strong> Cómo se declara el uso de IA en materiales y trabajos (modelo INTEF v2.0).</li>
+<li><strong>Evaluación.</strong> La IA no decide notas; los detectores no son prueba.</li>
+<li><strong>Responsables.</strong> Comisión, coordinación TIC, DPD y canal de dudas.</li>
+<li><strong>Registro.</strong> Inventario de herramientas y registro de decisiones.</li>
+<li><strong>Formación.</strong> Obligación de alfabetización (art. 4 AI Act) y plan anual.</li>
+<li><strong>Revisión.</strong> Cada trimestre, o antes si cambia la normativa.</li>
+</ol>
+<h3>Plantilla D · Ficha de piloto (1 página)</h3>
+<ul>
+<li><strong>Problema concreto:</strong> ¿qué tarea cuesta tiempo o calidad?</li>
+<li><strong>Producto final:</strong> ¿qué se obtiene y quién lo usa?</li>
+<li><strong>Herramientas:</strong> máximo 3, con coste y condición de datos.</li>
+<li><strong>Datos:</strong> qué se introduce, cómo se anonimiza, quién revisa.</li>
+<li><strong>Control humano:</strong> qué revisa una persona siempre, antes de usar la salida.</li>
+<li><strong>Indicadores:</strong> tiempo, calidad, satisfacción, equidad, incidentes.</li>
+<li><strong>Criterio de parada:</strong> si pasa X, se detiene el piloto.</li>
+<li><strong>Responsable y fechas:</strong> una persona, un inicio y un fin.</li>
+</ul>
+<h3>Plantilla E · Registro de decisiones</h3>
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Decisión</th>
+<th>Motivo</th>
+<th>Alternativas descartadas</th>
+<th>Quién decide</th>
+<th>Revisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Plantilla F · Comunicación a familias (modelo breve)</h3>
+<blockquote>
+<p>Asunto: Uso de inteligencia artificial en el centro</p>
+<p>Estimadas familias: este curso estamos formándonos y probando usos de IA para preparar
+materiales, adaptar tareas y mejorar el feedback. La IA no decide notas ni sustituye al
+profesorado. No introducimos datos identificativos de vuestros hijos e hijas en herramientas no
+aprobadas por el centro. Tenéis a disposición la política de uso en secretaría y el canal de
+dudas del centro. Cualquier cambio importante se comunicará por los canales habituales.</p>
+</blockquote>
+<h3>Plantilla G · Indicadores de los 90 días</h3>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Cómo se mide</th>
+<th>Línea base</th>
+<th>Objetivo</th>
+<th>Quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo de preparación</td>
+<td>Encuesta antes/después</td>
+<td>completar</td>
+<td>−20 % autoinformado</td>
+<td>Comisión</td>
+</tr>
+<tr>
+<td>Docentes que usan con criterio</td>
+<td>Observación + encuesta</td>
+<td>completar</td>
+<td>60 % del claustro</td>
+<td>Coordinación TIC</td>
+</tr>
+<tr>
+<td>Calidad de materiales</td>
+<td>Revisión por muestreo</td>
+<td>completar</td>
+<td>0 errores graves</td>
+<td>Equipos de ciclo</td>
+</tr>
+<tr>
+<td>Feedback al alumnado</td>
+<td>Muestra de producciones</td>
+<td>completar</td>
+<td>1 comentario accionable más por tarea</td>
+<td>Tutorías</td>
+</tr>
+<tr>
+<td>Incidentes de datos</td>
+<td>Registro</td>
+<td>0</td>
+<td>0</td>
+<td>DPD</td>
+</tr>
+<tr>
+<td>Satisfacción del claustro</td>
+<td>Encuesta final</td>
+<td>completar</td>
+<td>≥ 7/10</td>
+<td>Dirección</td>
+</tr>
+</tbody>
+</table>
+<p>Sin línea base no hay evaluación: si el centro no mide antes, solo tendrá opiniones. Los valores
+marcados como «completar» los fija la comisión en la fase 0.</p>
+<hr /></section>
+<section class="seccion" id="sec-presupuesto-tres-escenarios-10"><h2>Presupuesto: tres escenarios</h2><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Qué incluye</th>
+<th>Coste orientativo</th>
+<th>Cuándo tiene sentido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0 €</strong></td>
+<td>Modelos gratuitos, herramientas freemium, modelos locales en equipos del centro</td>
+<td>0 € de licencias</td>
+<td>Primera fase y centros con presupuesto ajustado</td>
+</tr>
+<tr>
+<td><strong>Selectivo</strong></td>
+<td>3-5 licencias docentes para el equipo motor y las tutorías</td>
+<td>Estimación: 300-1.200 €/año</td>
+<td>Cuando los pilotos demuestran ahorro de tiempo</td>
+</tr>
+<tr>
+<td><strong>Institucional</strong></td>
+<td>Suite educativa con IA integrada para todo el claustro</td>
+<td>Consultar con la administración y el proveedor</td>
+<td>Cuando el centro depende de una suite y hay soporte</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">No compres en los primeros 30 días</p><div class="bloque__cuerpo"><p>Antes de pagar una licencia, exige: condiciones de datos por escrito, precio anual frente a
+mensual, opción de exportar, y una prueba de 30 días con datos anonimizados. El precio de una
+herramienta no es el número del escaparate: es el número del escaparate más la formación, el
+tiempo de aprendizaje y la dependencia.</p></div></aside>
+<hr /></section>
+<section class="seccion" id="sec-riesgos-y-como-mitigarlos-11"><h2>Riesgos y cómo mitigarlos</h2><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Señal de alarma</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comprar antes de definir el problema</td>
+<td>La primera reunión es sobre licencias</td>
+<td>Fase 0 y pilotos antes de cualquier compra</td>
+</tr>
+<tr>
+<td>Datos de menores en cuentas personales</td>
+<td>Docentes pegan exámenes con nombres</td>
+<td>Semáforo de herramientas + anonimización + formación</td>
+</tr>
+<tr>
+<td>Sobrecarga del profesorado</td>
+<td>«Otra cosa más» en cada claustro</td>
+<td>9 sesiones, no 30; micro-formación y pilotos pequeños</td>
+</tr>
+<tr>
+<td>Desigualdad entre docentes y aulas</td>
+<td>Solo dos personas usan IA</td>
+<td>Parejas de apoyo, formación entre iguales, tiempo reconocido</td>
+</tr>
+<tr>
+<td>Dependencia de un proveedor</td>
+<td>Todo el centro depende de una cuenta</td>
+<td>Criterio de exportación y plan B con alternativa gratuita o local</td>
+</tr>
+<tr>
+<td>Incidencia de datos</td>
+<td>Un correo con borradores sensibles</td>
+<td>Protocolo de incidentes y comunicación al DPD</td>
+</tr>
+<tr>
+<td>Novedad que se apaga</td>
+<td>Uso cae tras el primer mes</td>
+<td>Medir, revisar cada trimestre y dejar de hacer lo que no aporta</td>
+</tr>
+<tr>
+<td>Presión comercial</td>
+<td>Demos que prometen «personalización total»</td>
+<td>Módulo 7 del curso y criterios de evidencia</td>
+</tr>
+</tbody>
+</table>
+<hr /></section>
+<section class="seccion" id="sec-que-no-hacer-en-estos-90-dias-12"><h2>Qué NO hacer en estos 90 días</h2><ul>
+<li>No desplegar una herramienta en todas las aulas antes de un piloto.</li>
+<li>No prohibir la IA sin cambiar las tareas de evaluación que invitan a usarla.</li>
+<li>No usar detectores con fines sancionadores.</li>
+<li>No diseñar actividades que exijan un dispositivo individual en Primaria sin contar con el
+  Decreto 96/2026 y la disposición adicional sexta.</li>
+<li>No aprobar una política copiada de otra comunidad sin revisar la normativa valenciana.</li>
+<li>No convertir las 9 sesiones en charlas: cada sesión termina con un entregable.</li>
+<li>No dejar el plan en manos de una sola persona: si se va, el plan se va.</li>
+</ul>
+<hr /></section>
+<section class="seccion" id="sec-como-usar-el-curso-con-este-plan-13"><h2>Cómo usar el curso con este plan</h2><table>
+<thead>
+<tr>
+<th>Sesión</th>
+<th>Módulos y lecciones del curso</th>
+<th>Tiempo de lectura previa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fase 1 · Sesiones 1-3</td>
+<td><a href="modulo-01.html#leccion-1-2">1.2</a>, <a href="modulo-01.html#leccion-1-4">1.4</a>, <a href="modulo-02.html">Módulo 2 completo</a></td>
+<td>2-3 horas</td>
+</tr>
+<tr>
+<td>Fase 2 · Sesiones 4-6</td>
+<td><a href="modulo-04.html">Módulo 4 completo</a> y <a href="modulo-08.html#leccion-8-2">8.2</a></td>
+<td>3-4 horas</td>
+</tr>
+<tr>
+<td>Fase 3 · Sesiones 7-9</td>
+<td><a href="modulo-08.html#leccion-8-1">8.1</a> a <a href="modulo-08.html#leccion-8-5">8.5</a> y <a href="modulo-07.html">Módulo 7</a></td>
+<td>4-5 horas</td>
+</tr>
+<tr>
+<td>Formación individual</td>
+<td>Módulos 3, 5 y 6</td>
+<td>A demanda</td>
+</tr>
+</tbody>
+</table>
+<p>Los documentos e investigaciones citados están en <a href="recursos.html">Recursos</a>. Las herramientas y
+sus límites, en el <a href="catalogo-herramientas.html">Catálogo</a>. Las novedades normativas, en el
+<a href="radar.html">Radar</a>.</p>
+<hr /></section>
+<section class="seccion" id="sec-primera-semana-tres-acciones-concretas-14"><h2>Primera semana: tres acciones concretas</h2><ol>
+<li><strong>Hoy:</strong> abre el <a href="modulo-02.html">módulo 2</a> y lee las lecciones 2.1 y 2.2. Son las que evitan
+   los problemas que no se pueden deshacer.</li>
+<li><strong>Mañana:</strong> pasa la encuesta inicial (plantilla A) al claustro. Diez preguntas, cinco minutos.</li>
+<li><strong>Esta semana:</strong> constituye la comisión y pide el inventario de herramientas (plantilla B).</li>
+</ol>
+<p>El resto viene en el calendario de arriba. No hace falta más: hace falta hacerlo en orden.</p></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="evaluacion.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Evaluación del curso</span></a><a class="paginacion__enlace paginacion__enlace--der" href="portafolio.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Portafolio de transferencia</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+</body>
+</html>

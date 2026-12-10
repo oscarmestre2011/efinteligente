@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Metodologías: enseñar y evaluar cuando la IA lo hace todo · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Marcos para integrar IA con criterio, tareas a prueba de atajos, feedback a escala, alfabetización del alumnado y el rol docente que queda.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 6</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 6 · Intermedio-Avanzado · 7 h</p><h1>Metodologías: enseñar y evaluar cuando la IA lo hace todo</h1><p class="cabecera-pagina__desc">Marcos para integrar IA con criterio, tareas a prueba de atajos, feedback a escala, alfabetización del alumnado y el rol docente que queda.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Elegir y aplicar marcos pedagógicos (TPACK, SAMR, PICRAT, DUA, Bloom) sin convertirlos en etiquetas.</li><li>Rediseñar tareas y evaluaciones que hagan visible el aprendizaje y no solo el producto.</li><li>Diseñar feedback asistido y tutoría socrática con supervisión docente.</li><li>Diseñar una secuencia de alfabetización en IA ajustada a la etapa.</li><li>Aplicar DUA con IA y definir el rol docente que queda.</li><li>Diseñar una dinámica de gamificación asistida por IA con propósito pedagógico y sin ranking público.</li></ul><div class="cabecera-pagina__meta"><span class="chip">8 lecciones</span><span class="chip">16488 palabras</span><span class="chip">Test de 9 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-6-1" data-toc="leccion-6-1"><span class="toc__num">6.1</span>Marcos para integrar IA: TPACK, SAMR, PICRAT, DUA y Bloom-IA</a></li><li><a href="#leccion-6-2" data-toc="leccion-6-2"><span class="toc__num">6.2</span>Tareas a prueba de IA y evaluación auténtica</a></li><li><a href="#leccion-6-3" data-toc="leccion-6-3"><span class="toc__num">6.3</span>Feedback a escala y tutoría socrática</a></li><li><a href="#leccion-6-4" data-toc="leccion-6-4"><span class="toc__num">6.4</span>ABP, aula invertida y aprendizaje colaborativo con IA</a></li><li><a href="#leccion-6-5" data-toc="leccion-6-5"><span class="toc__num">6.5</span>Alfabetización en IA del alumnado</a></li><li><a href="#leccion-6-6" data-toc="leccion-6-6"><span class="toc__num">6.6</span>DUA, inclusión y atención a la diversidad con IA</a></li><li><a href="#leccion-6-7" data-toc="leccion-6-7"><span class="toc__num">6.7</span>El rol del docente que queda</a></li><li><a href="#leccion-6-8" data-toc="leccion-6-8"><span class="toc__num">6.8</span>Gamificación y motivación con IA</a></li><li><a href="#sec-cierre-del-modulo-9" data-toc="sec-cierre-del-modulo-9"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-10" data-toc="sec-reto-de-transferencia-10"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-11" data-toc="sec-evaluacion-del-modulo-11"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-06"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 8 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Corriges veinticinco comentarios de texto y cinco suenan igual: mismas transiciones, mismo cierre, ni una duda. No puedes demostrar nada y tampoco puedes ponerles la nota con tranquilidad. Durante dos cursos la pregunta fue "¿cómo uso la IA para preparar clases?". Ahora la pregunta es otra y es más incómoda: si la IA puede escribir el ensayo, resolver el problema y resumir el tema, ¿qué queda por aprender y cómo se demuestra que se ha aprendido? La respuesta no está en la herramienta, está en el diseño. Una tarea mal planteada se resuelve con IA en treinta segundos; una tarea bien planteada obliga a decidir, justificar y explicar, y ahí la IA es una ayuda incómoda, no una salida.</p>
+<p>Este módulo baja de la infraestructura a la pedagogía. Empieza por los marcos que ya conoces —TPACK, SAMR, PICRAT, DUA, Bloom— y los pone a trabajar con criterio, sin convertirlos en pegatinas. Sigue con el rediseño de tareas y la evaluación auténtica: por qué prohibir no funciona, qué patrones sí resisten y cómo recoger evidencias de proceso. Después entra en el feedback y la tutoría con IA, la parte donde la evidencia es más interesante y más matizada. Más adelante aborda el aprendizaje basado en proyectos, el aula invertida y la colaboración, con la IA como miembro del equipo y no como atajo. Y cierra con la alfabetización del alumnado, la atención a la diversidad desde el DUA y el rol del docente que queda.</p>
+<p>La idea que atraviesa las ocho lecciones es la misma: la IA no enseña; el diseño de la tarea enseña. El mejor dato disponible en contexto real —el ensayo aleatorizado de dos años con Khanmigo— encontró efectos pequeños, en parte porque el alumnado usaba poco la herramienta y en parte porque la ayuda no estaba integrada en la tarea que ya estaba haciendo. El mejor resultado —Tutor CoPilot— mejoró al adulto que enseñaba, no sustituyó al alumno. Y el aviso más serio —el estudio de la Universidad de Pensilvania en escuelas de Turquía— mostró que, sin salvaguardas, la IA puede mejorar el rendimiento durante la práctica y empeorar el aprendizaje cuando se retira. Esos tres hallazgos son el esqueleto de este módulo.</p>
+<p>Ten a mano una tarea y una evaluación reales: las vas a rediseñar. Al terminar, tendrás una secuencia de alfabetización en IA para tu etapa y un plan personal de desarrollo. Antes de empezar, abre el <a href="glosario.html">Glosario</a> si algún término te frena y la página de <a href="recursos.html">Recursos</a> para las lecturas completas. Los datos y las fuentes cierran el 28 de octubre de 2026.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>Pedagogía con IA</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a>, en nivel <strong>Crear</strong>. Aquí significa que rediseñas la enseñanza y la evaluación con criterio pedagógico propio, no que aplicas recetas: tú decides qué se automatiza, qué se revaloriza y cómo se demuestra el aprendizaje.</p></div></aside></section>
+<section class="leccion" id="leccion-6-1" data-leccion="leccion-6-1" data-numero="6.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.1</p><h2>Marcos para integrar IA: TPACK, SAMR, PICRAT, DUA y Bloom-IA</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Seguro que has leído una memoria de proyecto que dice "las actividades alcanzan el nivel de redefinición" sin una sola evidencia de que el alumnado aprendiera más. Los marcos pedagógicos se usan mal con frecuencia: se convierten en etiquetas que justifican lo que ya se iba a hacer. "Es una actividad SAMR de modificación" no dice nada sobre si el alumnado aprende. Un marco sirve para tomar decisiones y para detectar lo que falta, no para puntuar la innovación de un claustro. Esta lección te da cinco marcos y, sobre todo, criterios para saber cuál usar en cada momento.</p>
+<h3>TPACK: la pregunta por el conocimiento que falta</h3>
+<p>TPACK describe tres conocimientos que se cruzan: contenido (qué enseñas), pedagogía (cómo enseñas) y tecnología (con qué). Los cruces son los que importan: conocimiento pedagógico del contenido, tecnológico del contenido y tecnológico-pedagógico. La pregunta práctica que se hace un docente con TPACK no es "¿qué app uso?", sino "¿qué conocimiento me falta para que esta idea se aprenda con esta herramienta en este grupo?" (<a href="https://tpack.org/">TPACK.org</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Conocimiento</th>
+<th>Pregunta que responde</th>
+<th>Ejemplo con IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contenido</td>
+<td>¿Qué idea quiero que aprendan?</td>
+<td>La noción de escala en Geografía</td>
+</tr>
+<tr>
+<td>Pedagógico</td>
+<td>¿Cómo se aprende esa idea?</td>
+<td>Comparar mapas de distintas escalas y justificar</td>
+</tr>
+<tr>
+<td>Tecnológico</td>
+<td>¿Qué herramienta lo hace posible?</td>
+<td>Generar mapas a partir de datos reales</td>
+</tr>
+<tr>
+<td>Pedagógico del contenido</td>
+<td>¿Cuál es la dificultad típica?</td>
+<td>Confundir escala local con global</td>
+</tr>
+<tr>
+<td>Tecnológico del contenido</td>
+<td>¿Qué representación aporta la herramienta?</td>
+<td>Superponer capas y cambiar escala en tiempo real</td>
+</tr>
+<tr>
+<td>Tecnológico-pedagógico</td>
+<td>¿Cómo cambia la actividad?</td>
+<td>El alumnado crea y compara, no solo mira</td>
+</tr>
+</tbody>
+</table>
+<p>TPACK es útil para planificar y detectar huecos: si no sabes qué dificultad típica tiene el contenido, ninguna herramienta lo arregla.</p>
+<h3>SAMR: un vocabulario, no una escala de calidad</h3>
+<p>SAMR describe cuatro grados de cambio en una tarea: sustitución, aumento, modificación y redefinición. Es útil para nombrar qué cambia, y es un mal termómetro: no hay evidencia revisada de que "redefinición" implique mejor aprendizaje. La crítica académica más citada —Hamilton, Rosenberg y Akcaoglu (2016)— señala que el modelo es genérico, no jerárquico en la práctica y que se usa para justificar tecnología en lugar de para mejorar la enseñanza (<a href="https://eric.ed.gov/?id=EJ1110736">ERIC</a>). Conclusión operativa: usa SAMR para describir, no para evaluar. Una sustitución puede ser una excelente decisión; una redefinición puede ser un espectáculo.</p>
+<h3>PICRAT: dos preguntas que sí cambian la decisión</h3>
+<p>PICRAT propone dos preguntas y una matriz de nueve casillas (<a href="https://citejournal.org/volume-20/issue-1-20/general/the-picrat-model-for-technology-integration-in-teacher-preparation/">Kimmons, Graham y West, 2020</a>):</p>
+<ol>
+<li><strong>¿Qué hace el alumnado con la tecnología?</strong> Pasivo (recibe), interactivo (explora, responde) o creativo (construye un producto propio).</li>
+<li><strong>¿Qué le pasa a mi práctica?</strong> Reemplazo (hago lo mismo con otra herramienta), amplificación (mejoro algo) o transformación (hago algo que sin la tecnología no sería posible).</li>
+</ol>
+<p>Lo importante es que PICRAT se aplica a <strong>actividades</strong>, no a docentes ni a centros. Un profesor puede tener actividades en las nueve casillas y ser un buen profesor. Y la casilla "pasivo-reemplazo" no es mala por definición: a veces es la opción eficiente.</p>
+<h3>DUA: el marco que más cambia con la IA</h3>
+<p>El Diseño Universal para el Aprendizaje parte de tres principios: ofrecer múltiples formas de <strong>implicación</strong>, de <strong>representación</strong> y de <strong>acción y expresión</strong> (<a href="https://udlguidelines.cast.org/">CAST, UDL Guidelines 3.0</a>). La IA encaja especialmente bien en el segundo y el tercero: puede generar versiones de un texto a distintos niveles, traducir, convertir a audio, ofrecer plantillas de respuesta y dar opciones de expresión (texto, voz, esquema). El riesgo es el de siempre: si la adaptación rebaja el objetivo, no es DUA, es exclusión con buena presentación. En 6.6 lo trabajamos a fondo.</p>
+<h3>Bloom-IA: qué se automatiza y qué se revaloriza</h3>
+<p>La taxonomía revisada de Bloom ordena procesos: recordar, comprender, aplicar, analizar, evaluar y crear (<a href="https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/">Vanderbilt CFT</a>). La IA ya hace bien los dos primeros niveles y parte del tercero; los tres últimos se vuelven más valiosos porque exigen criterio, contraste y decisión. Eso no significa que "recordar" sea inútil: sin conocimiento no hay pensamiento crítico. Significa que la evaluación no puede quedarse en el nivel que la máquina cubre.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué automatiza la IA</th>
+<th>Qué se revaloriza</th>
+<th>Tarea que lo demuestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordar</td>
+<td>Listas, definiciones, resúmenes</td>
+<td>Preguntar qué falta y por qué</td>
+<td>Justificar qué dato del resumen es dudoso</td>
+</tr>
+<tr>
+<td>Comprender</td>
+<td>Explicaciones, ejemplos, analogías</td>
+<td>Detectar una explicación incorrecta</td>
+<td>Corregir una explicación con fuentes</td>
+</tr>
+<tr>
+<td>Aplicar</td>
+<td>Ejercicios, variaciones</td>
+<td>Elegir qué procedimiento aplicar</td>
+<td>Resolver un caso nuevo y explicar la elección</td>
+</tr>
+<tr>
+<td>Analizar</td>
+<td>Descomponer textos o datos</td>
+<td>Comparar fuentes y encontrar el sesgo</td>
+<td>Comparar dos versiones de un mismo hecho</td>
+</tr>
+<tr>
+<td>Evaluar</td>
+<td>Generar criterios</td>
+<td>Decidir con criterios propios</td>
+<td>Evaluar el trabajo de un compañero con rúbrica</td>
+</tr>
+<tr>
+<td>Crear</td>
+<td>Borradores, variantes</td>
+<td>Autoría, voz propia, decisiones</td>
+<td>Crear un producto con memoria de proceso</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Una maestra de 4º de Primaria pedía un resumen del tema de los ecosistemas. Para que la tarea "resista la IA", la sube de nivel en Bloom: ahora pide "crea un cuento sobre un ecosistema". ¿Ha resuelto el problema?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No. La IA también genera borradores y variantes de "crear" en segundos: subir el verbo no protege la tarea. Lo que revaloriza cada nivel es la columna de la derecha: autoría con memoria de proceso, decisiones explicadas o detectar qué falla en una explicación. Incluso un "recordar" bien diseñado ("¿qué dato de este resumen es dudoso y por qué?") puede exigir más criterio que un "crear" sin proceso.</p></details></div></aside>
+<h3>La tabla que ordena el módulo</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea tradicional</th>
+<th>Versión con IA</th>
+<th>Versión con IA declarada y a prueba de atajos</th>
+<th>Competencia que se evalúa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redacción de un texto argumentativo en Lengua</td>
+<td>La IA escribe el borrador</td>
+<td>Primero escribes tú sin IA, después comparas con el borrador de la IA y explicas por escrito qué cambiaste y por qué</td>
+<td>Escritura, argumentación, autorregulación</td>
+</tr>
+<tr>
+<td>Problemas de Matemáticas en 3º ESO</td>
+<td>La IA resuelve y tú copias</td>
+<td>Resuelves sin IA; después pides a la IA una solución alternativa y justificas cuál es más eficiente</td>
+<td>Razonamiento y comunicación matemática</td>
+</tr>
+<tr>
+<td>Informe de laboratorio en Ciencias</td>
+<td>La IA redacta el informe</td>
+<td>Diseñas el experimento, recoges datos reales y defiendes oralmente las conclusiones</td>
+<td>Método científico y comunicación</td>
+</tr>
+<tr>
+<td>Comentario de texto histórico</td>
+<td>La IA da el contexto</td>
+<td>Analizas una fuente primaria con datos del aula y justificas qué aporta y qué no</td>
+<td>Pensamiento histórico y uso de fuentes</td>
+</tr>
+<tr>
+<td>Diseño de una sesión de EF</td>
+<td>La IA propone ejercicios</td>
+<td>Diseñas una sesión con una restricción real (material, espacio, inclusión) y la pruebas con el grupo</td>
+<td>Toma de decisiones motrices y didáctica</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Los marcos no son recetas ni competiciones</p><div class="bloque__cuerpo"><p>Un marco pedagógico no te dice qué hacer: te ayuda a pensar mejor. Si una actividad no funciona, ningún marco la salva; si funciona, no necesitas subirla de nivel en una tabla. Usa los marcos para preguntar, no para responder.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Una unidad de 6 sesiones con marco explícito</p><div class="bloque__cuerpo"><p>Una profesora de 2º de ESO diseña una unidad sobre el agua y el clima. Explicitación del marco: TPACK (dificultad típica: confundir ciclo local y global), PICRAT (sesión 1 pasivo-reemplazo con un vídeo; sesión 3 interactivo-amplificación con un simulador; sesión 6 creativo-transformación con un producto propio), DUA (texto en tres niveles, audio, opción de entregar en vídeo o infografía), Bloom (evaluar en la sesión 5, crear en la 6). La evaluación: un producto propio más una defensa de tres minutos en la que el alumno explica qué hizo, qué no hizo y por qué. La unidad no es "innovadora" porque use IA: es sólida porque cada decisión tiene una razón.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Audita una unidad con tres marcos</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Elige una unidad real que ya hayas impartido.</li>
+<li>Sitúa cada actividad en PICRAT (pasivo/interactivo/creativo × reemplazo/amplificación/transformación).</li>
+<li>Identifica dónde usaste IA o podrías usarla y con qué principio DUA se relaciona.</li>
+<li>Marca los niveles de Bloom que evalúas y los que no.</li>
+<li>Escribe una sola modificación para la próxima vez, justificada con un marco.</li>
+</ol>
+<p>Entregable: tabla de actividades con las tres capas y una decisión de rediseño. Si no puedes nombrar el marco que justifica la decisión, no es una decisión: es una intuición.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Rediseño de una tarea con PICRAT y DUA</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como diseñador instruccional experto en DUA y en evaluación auténtica.
+
+Tarea actual: {describe la tarea, la etapa, la materia, el grupo y el tiempo}.
+Objetivo de aprendizaje: {qué debe saber hacer el alumno}.
+
+Analiza y propón:
+1. Clasificación PICRAT de la tarea actual (qué hace el alumno y qué pasa con la práctica docente).
+2. Tres versiones de la tarea: (a) con IA como ayuda, (b) con IA declarada y a prueba de atajos, (c) sin IA. Para cada una, qué evidencia de aprendizaje produce.
+3. Opciones DUA (representación, acción y expresión, implicación) que mantengan el mismo objetivo.
+4. Una rúbrica de proceso con 3 criterios observables.
+
+Restricciones: no bajes el objetivo para simplificar; no propongas tareas que dependan de un dispositivo personal; si falta un dato, pregunta antes de inventarlo.</code></pre></div>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Usar SAMR como nota de innovación</p><div class="bloque__cuerpo"><p>El error consiste en clasificar el centro por niveles SAMR ("somos de modificación, queremos llegar a redefinición"). Eso convierte un vocabulario descriptivo en una escala de calidad que no está respaldada por la evidencia. La alternativa: usa SAMR o PICRAT para describir una actividad concreta y justifica la mejora por el aprendizaje que produce, no por el nivel que alcanza en la tabla.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El marco sirve para decidir, no para etiquetar</p><div class="bloque__cuerpo"><p>Un marco que no cambia ninguna decisión es decoración. Antes de decir "esta actividad es PICRAT creativo-transformación", explica qué has decidido distinto por aplicar el marco. Si no hay cambio, no había marco: había vocabulario.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Toma la actividad que tienes planificada para tu próxima clase (por ejemplo, el dictado de 2º de Primaria o los ejercicios de ecuaciones de 3º de ESO) y sitúala en una casilla de PICRAT y en un nivel de Bloom. Escribe en una línea si la IA podría resolverla entera y qué parte no.</p>
+<p><strong>Esta semana:</strong> Elige la tarea que ya evalúas y que usarás para tu artefacto del módulo, y escribe sus dos primeras versiones: la tradicional y la versión con IA, siguiendo la tabla que ordena el módulo. Anota qué competencia evalúa cada una.</p>
+<p><strong>Para pensar:</strong> ¿Qué marco usas de verdad cuando planificas, aunque no le pongas nombre? ¿Cuándo fue la última vez que una etiqueta de innovación te hizo cambiar una decisión de aula, y no solo su descripción?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://tpack.org/">TPACK.org</a> — Mishra y Koehler; recursos y publicaciones del marco.</li>
+<li><a href="https://citejournal.org/volume-20/issue-1-20/general/the-picrat-model-for-technology-integration-in-teacher-preparation/">The PICRAT model for technology integration in teacher preparation</a> — Kimmons, Graham y West, <em>CITE Journal</em>, 2020.</li>
+<li><a href="https://eric.ed.gov/?id=EJ1110736">The SAMR model: a critical review and suggestions for its use</a> — Hamilton, Rosenberg y Akcaoglu, <em>TechTrends</em>, 2016.</li>
+<li><a href="https://udlguidelines.cast.org/">UDL Guidelines 3.0</a> — CAST, 2024.</li>
+<li><a href="https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/">Bloom's Taxonomy</a> — Vanderbilt University, Center for Teaching.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-2" data-leccion="leccion-6-2" data-numero="6.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.2</p><h2>Tareas a prueba de IA y evaluación auténtica</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Pusiste en la rúbrica "prohibido el uso de IA" y al recoger los trabajos de casa te encuentras textos impecables que el alumno no sabe explicar. Prohibir la IA no ha funcionado en ningún sistema educativo y no va a funcionar en tu aula. Los datos de adopción estudiantil son abrumadores y el detector no es una prueba. Lo que sí funciona es rediseñar la tarea para que el aprendizaje se vea: proceso, oralidad, contexto local, decisiones justificadas. No se trata de perseguir a la IA; se trata de evaluar lo que de verdad importa.</p>
+<h3>Por qué prohibir no funciona</h3>
+<p>La encuesta de HEPI de 2026, con 1.054 universitarios británicos, encontró que el 95 % usa IA de alguna forma y el 94 % la usa para trabajos evaluados; el porcentaje que incluye texto generado directamente en el trabajo subió al 12 %, frente al 8 % de 2025 y el 3 % de 2024 (<a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">HEPI, marzo de 2026</a>). Prohibir sin cambiar la tarea traslada el uso a casa, donde no hay mediación, y amplía la brecha entre quien tiene acompañamiento y quien no.</p>
+<p>Y el detector no resuelve el problema: los estudios independientes muestran rendimiento insuficiente y falsos positivos concentrados en alumnado neurodivergente, multilingüe y con discapacidad (<a href="https://edintegrity.biomedcentral.com/articles/10.1007/s40979-023-00146-z">Weber-Wulff et al., 2023</a>; <a href="https://zenodo.org/records/15814284">Detector Disparities, 2025</a>). Un AUC alto en condiciones de laboratorio no es prueba de cargo en un expediente.</p>
+<table>
+<thead>
+<tr>
+<th>Respuesta del centro</th>
+<th>Qué ocurre</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prohibir y no cambiar nada</td>
+<td>Se usa fuera del aula; se pierde la oportunidad de enseñar criterio</td>
+<td>Rediseñar tareas y enseñar uso declarado</td>
+</tr>
+<tr>
+<td>Sancionar con detector</td>
+<td>Falsos positivos y conflicto con familias</td>
+<td>Evidencias de proceso y defensa oral</td>
+</tr>
+<tr>
+<td>Ignorar el problema</td>
+<td>Ventaja para quien ya sabe usarla; desigualdad</td>
+<td>Protocolo de uso y alternativas sin dispositivo</td>
+</tr>
+<tr>
+<td>Cambiar solo el examen</td>
+<td>El alumnado aprende a aprobar el examen, no a usar IA</td>
+<td>Rediseño de tareas + evaluación auténtica</td>
+</tr>
+</tbody>
+</table>
+<h3>Los siete patrones de rediseño</h3>
+<table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Cómo se hace</th>
+<th>Evidencia que genera</th>
+<th>Dónde encaja mejor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defensa oral</td>
+<td>3-5 minutos explicando decisiones ante preguntas</td>
+<td>Comprensión y autoría</td>
+<td>Todas las etapas y materias</td>
+</tr>
+<tr>
+<td>Portafolio de proceso</td>
+<td>Borradores, versiones, comentarios y cambios fechados</td>
+<td>Autorregulación y escritura</td>
+<td>Lengua, Ciencias, Proyectos</td>
+</tr>
+<tr>
+<td>Datos del aula</td>
+<td>El alumno recoge datos propios (medidas, encuestas, observaciones)</td>
+<td>Método y rigor</td>
+<td>Matemáticas, Ciencias, EF, Sociales</td>
+</tr>
+<tr>
+<td>Decisiones justificadas</td>
+<td>Elegir entre opciones y explicar el criterio</td>
+<td>Pensamiento crítico</td>
+<td>Historia, Ética, Tecnología</td>
+</tr>
+<tr>
+<td>Producción física</td>
+<td>Maqueta, cartel, experimento, coreografía</td>
+<td>Transferencia y trabajo manual</td>
+<td>Primaria, EF, Tecnología, Arte</td>
+</tr>
+<tr>
+<td>Trabajo de campo</td>
+<td>Observar el entorno y contrastar con fuentes</td>
+<td>Contexto local y verificación</td>
+<td>Geografía, Biología, Historia</td>
+</tr>
+<tr>
+<td>Tutoría entre iguales</td>
+<td>Un alumno enseña y otro evalúa con rúbrica</td>
+<td>Metacognición y comunicación</td>
+<td>Todas, especialmente Secundaria</td>
+</tr>
+</tbody>
+</table>
+<p>No hay que usar los siete: dos bien elegidos bastan para blindar una tarea. Lo que no vale es añadir una defensa oral de treinta segundos al final de un trabajo que sigue siendo copiable.</p>
+<h3>Ejemplos por etapa y materia</h3>
+<ul>
+<li><strong>Educación Física (Primaria).</strong> El alumnado diseña una sesión de calentamiento con una restricción real (patio pequeño, un compañero con movilidad reducida) y la dirige al grupo. La IA puede ayudar a generar variantes, pero la prueba es la sesión real y la explicación de las decisiones.</li>
+<li><strong>Lengua (Secundaria).</strong> Redacción con memoria de proceso: versión sin IA, contraste con un borrador de IA, versión final y un párrafo explicando qué cambió y por qué.</li>
+<li><strong>Matemáticas (3º ESO).</strong> El alumno resuelve sin IA, después pide una solución alternativa y justifica cuál es más eficiente. Se evalúa la justificación, no la respuesta.</li>
+<li><strong>Ciencias (Bachillerato).</strong> Informe de laboratorio con datos recogidos por el alumno y defensa de dos minutos sobre las fuentes de error.</li>
+<li><strong>Historia (4º ESO).</strong> Análisis de una fuente primaria local y comparación con lo que dice la IA; se evalúa la detección de anacronismos.</li>
+<li><strong>Idiomas (B1).</strong> Grabación de una conversación real y comentario posterior sobre los errores que la IA detectó y los que no.</li>
+</ul>
+<h3>Rúbrica de proceso y evidencias mínimas</h3>
+<p>La rúbrica de proceso no evalúa el producto final, sino cómo se llegó a él. Es la pieza que convierte una tarea en evaluación auténtica.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Nivel 1</th>
+<th>Nivel 2</th>
+<th>Nivel 3</th>
+<th>Nivel 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planificación</td>
+<td>No hay plan</td>
+<td>Plan incompleto</td>
+<td>Plan con pasos y tiempos</td>
+<td>Plan con criterios de calidad</td>
+</tr>
+<tr>
+<td>Uso de fuentes</td>
+<td>Copia sin citar</td>
+<td>Cita incompleta</td>
+<td>Cita y contrasta</td>
+<td>Evalúa la fiabilidad de la fuente</td>
+</tr>
+<tr>
+<td>Uso declarado de IA</td>
+<td>No se declara</td>
+<td>Se declara sin detalle</td>
+<td>Se declara y se explica</td>
+<td>Se explica y se valora su efecto</td>
+</tr>
+<tr>
+<td>Revisión</td>
+<td>No revisa</td>
+<td>Corrige errores</td>
+<td>Mejora con criterios</td>
+<td>Justifica los cambios y aprende de ellos</td>
+</tr>
+</tbody>
+</table>
+<h3>El protocolo IA-last</h3>
+<p>Cuando la tarea incluya IA, el orden importa más que la herramienta:</p>
+<ol>
+<li>El alumno intenta la tarea <strong>sin IA</strong> y guarda la versión.</li>
+<li>Consulta la IA con un propósito concreto (generar una alternativa, revisar una explicación, buscar un contraargumento).</li>
+<li>Escribe qué ha cambiado y por qué.</li>
+<li>La IA no ve el texto final antes que el docente.</li>
+<li>El docente evalúa el proceso con la rúbrica anterior.</li>
+</ol>
+<p>Este orden es la aplicación directa de la evidencia sobre carga cognitiva: la Universidad de Pensilvania encontró, en un experimento con casi mil alumnos de secundaria, que el acceso sin salvaguardas mejoraba un 48 % el rendimiento en la práctica y empeoraba un 17 % el examen posterior sin IA; un tutor con salvaguardas eliminaba el efecto negativo (<a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS, 2025</a>). La fricción no es un castigo: es lo que hace que el aprendizaje quede.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Un profesor de Tecnología de 2º de ESO adapta el protocolo para ganar tiempo: en el proyecto de la estructura de puente, el alumnado pide primero a la IA cinco diseños posibles, elige uno y lo justifica. "Siguen decidiendo y justificando", argumenta. ¿Qué se ha perdido?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>El paso 1: el intento sin IA. Al empezar por la IA, el alumno elige entre ideas ajenas y su justificación puede ser solo una paráfrasis de lo que leyó; no hay versión previa con la que comparar ni evidencia de qué pensaba antes. Es justo el escenario sin salvaguardas que mejoró la práctica y empeoró el examen posterior en el estudio de Bastani. Mantén el orden: primero un boceto propio, después la IA como contraste.</p></details></div></aside>
+
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">El 12 % que declara texto generado</p><div class="bloque__cuerpo"><p>El porcentaje de universitarios que reconoce incluir texto generado por IA en trabajos evaluados pasó del 3 % (2024) al 8 % (2025) y al 12 % (2026) en la encuesta de HEPI (<a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">HEPI, 2026</a>). El dato no mide fraude: mide una práctica extendida que el centro debe regular y enseñar, no solo castigar.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El examen de Historia que cambió de forma</p><div class="bloque__cuerpo"><p>Un departamento de 3º de ESO detecta que el comentario de texto se resuelve con IA. En lugar de prohibirla, rediseña la prueba: el alumnado recibe dos fuentes primarias sobre la misma cuestión, una del archivo municipal y otra generada por IA con errores deliberados; debe identificar cuál es fiable, señalar dos anacronismos y defender su decisión en tres minutos. La IA forma parte del examen como objeto de análisis, no como atajo. El departamento tarda dos tardes en preparar el material y no vuelve a corregir comentarios copiados.</p></div></aside>
+
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Legal: los detectores no son prueba</p><div class="bloque__cuerpo"><p>No sanciones a un alumno con base en un porcentaje de "texto generado por IA". Los estudios independientes muestran falsos positivos con sesgo contra alumnado neurodivergente, multilingüe y con discapacidad, y la decisión administrativa exige motivación y derecho de réplica. Si tienes una sospecha, usa evidencias de proceso —borradores, oralidad, cambios— y sigue el procedimiento del centro. La carga de la prueba no puede ser un algoritmo opaco.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Rediseña una tarea que ya usas</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige una tarea de tu próxima unidad que hoy se pueda resolver con IA en menos de cinco minutos.</li>
+<li>Aplícale dos de los siete patrones. Escribe qué evidencia nueva produce cada uno.</li>
+<li>Diseña la versión IA-last: qué hace el alumno sin IA, qué consulta después y qué escribe sobre el cambio.</li>
+<li>Redacta tres criterios de proceso observables para tu rúbrica.</li>
+<li>Comprueba: ¿podría un alumno resolver la tarea con IA sin entender nada y aprobar? Si la respuesta es sí, vuelve al paso 2.</li>
+</ol>
+<p>Entregable: la tarea rediseñada en una página, con evidencias y criterios. Es la primera pieza de tu evaluación auténtica.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Prohibir la IA y no cambiar la tarea</p><div class="bloque__cuerpo"><p>El error parece firme y es el más cómodo: se prohíbe, se avisa y se sigue evaluando lo mismo. El resultado es que el alumnado usa IA fuera del aula, el centro pierde la oportunidad de enseñar criterio y quien no tiene acceso a herramientas o a un adulto que le explique queda en desventaja. Prohibir sin rediseñar no protege el aprendizaje: lo esconde.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La evaluación auténtica no persigue a la IA: persigue el aprendizaje</p><div class="bloque__cuerpo"><p>Una tarea es auténtica cuando exige lo que la disciplina pide fuera del aula: decidir, justificar, producir, explicar. Esa tarea no necesita detectores porque el atajo no sirve para aprobarla. Diseña para que el aprendizaje sea visible y la IA deja de ser un problema de vigilancia.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Rediseño de una tarea con trazabilidad</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor de evaluación auténtica.
+
+Tarea actual: {descripción}. Etapa y materia: {datos}. Grupo: {n} alumnos, {características}. Tiempo: {sesiones}.
+
+Propón:
+1. Dos patrones de rediseño de esta lista: defensa oral, portafolio de proceso, datos del aula, decisiones justificadas, producción física, trabajo de campo, tutoría entre iguales.
+2. El protocolo IA-last adaptado a esta tarea, con los pasos que hará el alumno.
+3. Tres criterios de proceso observables con cuatro niveles.
+4. Una alternativa sin dispositivo para el alumnado que no lo tenga.
+
+Restricciones: mantén el objetivo de aprendizaje; no aumentes la carga de corrección más de un 20 %; si falta información, pregúntame antes de inventarla.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Pega en tu chatbot el enunciado literal de la próxima tarea que vas a mandar para casa (por ejemplo, la redacción de opinión de 1º de Bachillerato o la ficha de lectura de 5º de Primaria) y cronometra cuánto tarda en resolverla. Si tarda menos de cinco minutos y el resultado aprobaría, anota qué patrón de rediseño le añadirías.</p>
+<p><strong>Esta semana:</strong> Construye la tercera versión de tu tarea del artefacto, la versión a prueba de atajos: dos patrones, el protocolo IA-last y tres criterios de proceso observables. Prevé una alternativa sin dispositivo y una evidencia de proceso que recogerás en clase, no en casa.</p>
+<p><strong>Para pensar:</strong> ¿Qué tarea tuya premia hoy al alumnado que tiene en casa un adulto o una herramienta que le ayude, y qué harías para igualar ese terreno? Si sospecharas de un trabajo mañana, ¿qué evidencia de proceso tendrías para hablar con ese alumno sin acusarle?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">Student Generative AI Survey 2026</a> — HEPI y Kortext, marzo de 2026.</li>
+<li><a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a> — Bastani et al., <em>PNAS</em>, 2025.</li>
+<li><a href="https://edintegrity.biomedcentral.com/articles/10.1007/s40979-023-00146-z">Testing of detection tools for AI-generated text</a> — Weber-Wulff et al., <em>International Journal for Educational Integrity</em>, 2023.</li>
+<li><a href="https://zenodo.org/records/15814284">Detector Disparities</a> — Luke F. Roth, Zenodo, 2025.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://udlguidelines.cast.org/">UDL Guidelines 3.0</a> — CAST, 2024.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-3" data-leccion="leccion-6-3" data-numero="6.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.3</p><h2>Feedback a escala y tutoría socrática</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Pasas un domingo escribiendo comentarios en 60 redacciones y el lunes ves que la mitad del grupo solo mira la nota y guarda el papel. El feedback es la intervención con mejor relación coste-impacto de la enseñanza, y también la que más se malogra: se convierte en una nota, en un elogio vacío o en un comentario que el alumno no lee. La IA promete escalarlo, pero solo funciona si el diseño mantiene tres cosas: criterio claro, diálogo que hace pensar y revisión docente. Si falta alguna, tienes corrección automática con apariencia de enseñanza.</p>
+<h3>Qué feedback mejora el aprendizaje</h3>
+<p>La revisión clásica de Hattie y Timperley (2007) sitúa el feedback entre las influencias más potentes sobre el aprendizaje, con un tamaño medio en torno a 0,70, y advierte de que no todo feedback ayuda: depende de si responde a "¿a dónde voy?", "¿cómo voy?" y "¿qué hago ahora?" (<a href="https://doi.org/10.3102/003465430298487">Review of Educational Research</a>). El metaanálisis de Kluger y DeNisi (1996) es aún más incómoda: en más de un tercio de las intervenciones revisadas, el feedback <strong>redujo</strong> el rendimiento, sobre todo cuando apuntaba a la persona en lugar de a la tarea (<a href="https://doi.org/10.1037/0033-2909.119.2.254">Psychological Bulletin</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de feedback</th>
+<th>Ejemplo</th>
+<th>Efecto típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sobre la persona</td>
+<td>"Eres muy bueno en esto"</td>
+<td>Débil o contraproducente</td>
+</tr>
+<tr>
+<td>Sobre el resultado</td>
+<td>"8 sobre 10"</td>
+<td>Informativo, no enseña a mejorar</td>
+</tr>
+<tr>
+<td>Sobre la tarea</td>
+<td>"La tesis está en el segundo párrafo; muévela al primero"</td>
+<td>Positivo</td>
+</tr>
+<tr>
+<td>Sobre el proceso</td>
+<td>"Usaste la regla correcta, pero no comprobaste las unidades"</td>
+<td>El más potente</td>
+</tr>
+<tr>
+<td>Sobre la autorregulación</td>
+<td>"¿Cómo comprobarías tú este resultado?"</td>
+<td>Potente y duradero</td>
+</tr>
+</tbody>
+</table>
+<p>La consecuencia para el diseño con IA: pide feedback de tarea, proceso y autorregulación, y prohíbe explícitamente el elogio personal. Un chatbot al que no se le dice lo contrario tiende a felicitar; la felicitación no enseña.</p>
+<h3>Qué dice la evidencia sobre tutoría con IA</h3>
+<table>
+<thead>
+<tr>
+<th>Estudio</th>
+<th>Contexto</th>
+<th>Efecto</th>
+<th>Condición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kestin et al., <em>Scientific Reports</em>, 2025</td>
+<td>194 estudiantes de Harvard, física introductoria</td>
+<td>0,63 DT a favor del tutor IA frente a clase activa</td>
+<td>Tutor diseñado durante meses con la pedagogía del curso</td>
+</tr>
+<tr>
+<td>Tutor CoPilot, arXiv, 2024</td>
+<td>900 tutores y 1.800 estudiantes</td>
+<td>+4 p.p. de dominio; +9 p.p. con tutores peor valorados</td>
+<td>Copiloto para el adulto, sin dar la respuesta</td>
+</tr>
+<tr>
+<td>Khanmigo, NBER, 2026</td>
+<td>18 escuelas, dos cursos</td>
+<td>0,06-0,08 DT por curso; 0,14 con participación plena</td>
+<td>Uso escaso: el cuello de botella fue la participación</td>
+</tr>
+<tr>
+<td>Bastani et al., <em>PNAS</em>, 2025</td>
+<td>Casi 1.000 alumnos de secundaria, Turquía</td>
+<td>Práctica +48 %; examen sin IA −17 %</td>
+<td>Sin salvaguardas; con hints del profesor, el efecto negativo desaparecía</td>
+</tr>
+</tbody>
+</table>
+<p>La lectura conjunta es clara: la IA funciona mejor cuando <strong>aumenta la capacidad del adulto</strong> o cuando <strong>incrusta la pedagogía del curso</strong>, y funciona peor cuando sustituye al alumno o se deja abierta sin diseño. El tamaño de efecto grande de Kestin no salió del modelo: salió de meses de diseño instruccional.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>La dirección de un colegio concertado propone contratar un tutor de IA comercial para el alumnado de 5º y 6º de Primaria, y en la presentación cita el 0,63 DT del ensayo de Harvard. No habrá diseño propio: el alumnado lo usará en casa cuando quiera. ¿Qué efecto es razonable esperar?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Mucho menor, y quizá ninguno medible. El 0,63 se obtuvo con universitarios y un tutor construido durante meses con la pedagogía del curso; el caso más parecido a esta propuesta es Khanmigo, con 0,06-0,08 DT por curso y un cuello de botella en la participación. Sin diseño ni salvaguardas, el riesgo es el de Bastani: mejor práctica, peor examen. Una cifra solo vale para un contexto parecido al que la produjo.</p></details></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">El tutor de física de Harvard que se construyó desde la pedagogía</p><div class="bloque__cuerpo"><p>En un curso introductorio de física de Harvard, un equipo diseñó un tutor de IA con la secuenciación, las explicaciones y el feedback del propio curso, y lo comparó en un ensayo aleatorizado con la clase activa habitual. Participaron 194 estudiantes. El resultado: un tamaño de efecto de 0,63 desviaciones típicas a favor del tutor, con menos tiempo de tarea y mayor motivación. La clave no fue el modelo, sino haber incrustado en él la pedagogía del curso: qué preguntar, en qué orden, con qué tipo de pista y con qué criterio de corrección.</p>
+<p>Límite honesto: es un contexto universitario, con estudiantes motivados y un equipo con recursos para construir el tutor. No se copia comprando una licencia; se copia diseñando.</p>
+<p><a href="https://doi.org/10.1038/s41598-025-97652-6">Fuente: Kestin et al., <em>Scientific Reports</em>, 2025</a></p></div></aside>
+<h3>Cómo se diseña un diálogo socrático</h3>
+<p>Un diálogo socrático no es un chatbot que responde preguntas: es un sistema que <strong>devuelve preguntas</strong> hasta que el alumno construye la respuesta. Seis reglas:</p>
+<ol>
+<li><strong>No dar la solución.</strong> Nunca en el primer turno; solo pistas graduadas.</li>
+<li><strong>Pedir la razón antes que el resultado.</strong> "¿Por qué crees que es así?"</li>
+<li><strong>Ofrecer una pista por turno</strong>, no tres.</li>
+<li><strong>Pedir una comprobación.</strong> "¿Cómo sabes que eso es correcto?"</li>
+<li><strong>Admitir el "no lo sé"</strong> y ofrecer un paso más pequeño.</li>
+<li><strong>Escalar al docente</strong> cuando el alumno se bloquea dos veces seguidas.</li>
+</ol>
+<p>El prompt del sistema debe incluir la respuesta correcta o los criterios de corrección: sin ellos, el tutor inventa. Es la misma lección del experimento de Turquía: el tutor con hints del profesor eliminaba el efecto negativo; el tutor abierto, no.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Tutor socrático con pistas del profesor</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como tutor socrático de {materia} para {curso}.
+
+Problema: {enunciado}.
+Solución correcta: {solución}.
+Errores frecuentes: {lista de errores y pistas asociadas}.
+
+Reglas:
+- No des la respuesta completa en ningún turno.
+- Haz una sola pregunta por turno y espera la respuesta del alumno.
+- Si el alumno se bloquea, ofrece una pista de la lista, empezando por la más general.
+- Pide siempre una justificación: &quot;¿por qué?&quot; o &quot;¿cómo lo compruebas?&quot;.
+- Si tras dos pistas sigue bloqueado, escribe &quot;PARA: avisar al docente&quot; y resume lo intentado.
+- No elogies a la persona; comenta solo el proceso.
+- Si el alumno pide la solución, responde: &quot;te doy una pista más y lo intentamos&quot;.
+
+Formato: una pregunta o una pista por mensaje, máximo 40 palabras.</code></pre></div>
+<h3>Protocolo de feedback asistido</h3>
+<ol>
+<li><strong>Criterios antes que modelo.</strong> La rúbrica y los ejemplos están escritos y validados por el departamento.</li>
+<li><strong>Borrador de IA con cita.</strong> El sistema devuelve comentario por criterio y una cita literal del trabajo.</li>
+<li><strong>Revisión docente.</strong> El profesor lee todos los comentarios que se van a entregar y corrige tono, nivel y errores.</li>
+<li><strong>Entrega al alumno con una pregunta.</strong> El feedback termina con una acción: "reescribe el párrafo 2 aplicando esto".</li>
+<li><strong>Comprobación posterior.</strong> El alumno entrega la revisión y el docente comprueba si usó el feedback.</li>
+</ol>
+<p>El paso 5 es el que falta en la mayoría de los pilotos. Feedback que no se usa no es feedback: es una notificación.</p>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">El coste de escalar sin perder al adulto</p><div class="bloque__cuerpo"><p>Tutor CoPilot costaba unos 20 dólares por tutor y año y mejoró sobre todo a los tutores peor valorados (+9 puntos porcentuales), según el ensayo con 900 tutores y 1.800 estudiantes (<a href="https://arxiv.org/abs/2410.03017">arXiv</a>). La lección de política educativa: antes de comprar un tutor para cada alumno, considera un copiloto para cada docente o tutor. Es más barato y mejora a quien más lo necesita.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Tutoría socrática en 1º de Bachillerato</p><div class="bloque__cuerpo"><p>Un profesor de Matemáticas detecta que doce alumnos copian los ejercicios de la IA sin entenderlos. Diseña una sesión de 20 minutos: cada alumno resuelve un problema con el tutor socrático, que no da la solución y ofrece una pista por turno. El profesor recibe al final el resumen de cada diálogo: en seis casos el alumno llegó solo; en cuatro necesitó dos pistas; en dos se activó el aviso al docente. Al día siguiente, el profesor dedica la clase a los dos casos bloqueados y a los errores comunes que aparecen en los resúmenes. El tutor no sustituyó la clase: le dio al profesor un mapa de dónde intervenir.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña y prueba cinco turnos socráticos</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Elige un problema de tu materia con una respuesta verificable.</li>
+<li>Escribe el prompt del tutor con solución, tres pistas y dos errores frecuentes.</li>
+<li>Simula cinco turnos con un chatbot haciendo de alumno que se equivoca.</li>
+<li>Anota si el tutor dio la solución antes de tiempo, si hizo más de una pregunta por turno y si pidió justificación.</li>
+<li>Corrige el prompt y repite.</li>
+</ol>
+<p>Entregable: el prompt corregido y la tabla de los cinco turnos con los fallos detectados. Si el tutor dio la respuesta en el turno 2, tu alumnado la pedirá en el turno 2.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir feedback con elogio</p><div class="bloque__cuerpo"><p>"¡Muy bien!" no es feedback: es una valoración. El elogio personal, además, puede reducir el rendimiento cuando el alumnado lo interpreta como una evaluación de sí mismo. Instruye al sistema para comentar solo la tarea y el proceso, y elimina las frases de ánimo genéricas. Si quieres motivar, pregunta: "¿qué harías distinto la próxima vez?".</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El feedback que no se usa no existe</p><div class="bloque__cuerpo"><p>Un comentario sin una acción posterior es una notificación. El ciclo completo es criterio → borrador → revisión → entrega con una pregunta → comprobación de la revisión. Si tu flujo se detiene en la entrega del comentario, has automatizado la parte fácil.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Coge tres comentarios que hayas escrito en trabajos recientes y clasifícalos con la tabla: persona, resultado, tarea, proceso o autorregulación. Reescribe uno que fuera de "persona" o "resultado" para que termine con una acción ("reescribe el párrafo 2 aplicando esto").</p>
+<p><strong>Esta semana:</strong> Añade a la versión a prueba de IA de tu tarea del artefacto el paso 5 del protocolo: una comprobación posterior en la que el alumnado entregue la revisión y tú compruebes si usó el feedback. Si das Inglés en 3º de ESO, por ejemplo, puede ser una segunda versión del writing con los cambios subrayados.</p>
+<p><strong>Para pensar:</strong> ¿Qué porcentaje de tus comentarios llega a convertirse en una revisión del alumno, y cómo lo sabes? ¿Con qué alumnos tiendes a escribir más elogio y menos feedback de proceso, y qué efecto puede tener eso en ellos?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.3102/003465430298487">The Power of Feedback</a> — Hattie y Timperley, <em>Review of Educational Research</em>, 2007.</li>
+<li><a href="https://doi.org/10.1037/0033-2909.119.2.254">The effects of feedback interventions on performance</a> — Kluger y DeNisi, <em>Psychological Bulletin</em>, 1996.</li>
+<li><a href="https://doi.org/10.1038/s41598-025-97652-6">AI tutoring outperforms in-class active learning</a> — Kestin et al., <em>Scientific Reports</em>, 2025.</li>
+<li><a href="https://arxiv.org/abs/2410.03017">Tutor CoPilot</a> — Wang et al., arXiv, 2024 (v3, 2026).</li>
+<li><a href="https://www.nber.org/papers/w35620">One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment</a> — Oreopoulos y Low, NBER, 2026.</li>
+<li><a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a> — Bastani et al., <em>PNAS</em>, 2025.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-4" data-leccion="leccion-6-4" data-numero="6.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.4</p><h2>ABP, aula invertida y aprendizaje colaborativo con IA</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>El equipo presenta un póster impecable sobre energías renovables y, a la primera pregunta ("¿por qué elegisteis este dato?"), se miran entre ellos en silencio. El aprendizaje basado en proyectos es el contexto donde la IA se vuelve más tentadora y más peligrosa: un equipo puede generar un producto magnífico sin haber aprendido nada. La diferencia entre un proyecto que enseña y un proyecto que se entrega está en cómo se reparte el trabajo, cómo se declara la IA y qué se evalúa. Esta lección trata de eso: de integrar la IA como miembro del equipo con reglas, no como atajo invisible.</p>
+<h3>La IA como miembro del equipo</h3>
+<p>Un equipo de alumnos puede asignar a la IA roles concretos y evaluables. Los roles útiles son cuatro:</p>
+<table>
+<thead>
+<tr>
+<th>Rol del equipo</th>
+<th>Qué hace la IA</th>
+<th>Qué hace el alumno</th>
+<th>Evidencia que deja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documentalista</td>
+<td>Busca fuentes y las resume</td>
+<td>Selecciona y contrasta</td>
+<td>Tabla de fuentes con criterio</td>
+</tr>
+<tr>
+<td>Abogado del diablo</td>
+<td>Genera contraargumentos</td>
+<td>Decide cuáles son sólidos</td>
+<td>Lista de contraargumentos y respuesta</td>
+</tr>
+<tr>
+<td>Revisor de borradores</td>
+<td>Señala problemas de estructura y claridad</td>
+<td>Corrige y justifica</td>
+<td>Versión 1, versión 2 y comentario</td>
+</tr>
+<tr>
+<td>Generador de variantes</td>
+<td>Propone opciones de formato o ejemplos</td>
+<td>Elige con criterios</td>
+<td>Justificación de la elección</td>
+</tr>
+</tbody>
+</table>
+<p>Para que funcione, el equipo firma un <strong>acta de uso de IA</strong> de media página: qué herramienta, para qué, quién la usa, qué se declara en el producto y cómo se revisa. Sin acta, la IA se convierte en un miembro invisible que hace el trabajo y no recibe evaluación.</p>
+<h3>Aula invertida: materiales que se pueden auditar</h3>
+<p>La lógica del aula invertida es buena: el alumno recibe la explicación fuera del tiempo de clase y usa el tiempo presencial para practicar, preguntar y discutir. La IA abarata la producción de materiales, pero también produce materiales mediocres a escala. Tres criterios antes de mandar un material a casa:</p>
+<ol>
+<li><strong>Exactitud.</strong> Revisado por el docente y contrastado con el libro o la fuente oficial.</li>
+<li><strong>Alineación.</strong> Cada minuto del vídeo o del texto prepara la actividad presencial; si no se usa en clase, no sirve.</li>
+<li><strong>Accesibilidad.</strong> Subtítulos, transcripción, versión ligera, alternativa sin dispositivo.</li>
+</ol>
+<p>Dos errores frecuentes: mandar un vídeo generado de veinte minutos (nadie lo ve) y usar la clase para repetir lo que ya estaba en el vídeo. El tiempo presencial debe usarse en lo que el vídeo no puede hacer: diálogo, práctica guiada, resolución de dudas.</p>
+<h3>Un proyecto interdisciplinar de cuatro semanas</h3>
+<p>Estructura probada para 2º de ESO con tres materias (Geografía e Historia, Biología y Educación Física). El hilo conductor: cómo será nuestro barrio con dos grados más de temperatura.</p>
+<table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Hito</th>
+<th>Qué hace el alumnado</th>
+<th>Papel de la IA</th>
+<th>Evidencia evaluable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Problema y datos</td>
+<td>Recoge datos locales (temperaturas, sombras, zonas verdes, recorridos)</td>
+<td>Resume fuentes y ayuda a ordenar datos</td>
+<td>Cuaderno de datos</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Análisis</td>
+<td>Analiza los datos y detecta problemas</td>
+<td>Genera contraargumentos y variantes de gráfico</td>
+<td>Informe de análisis con fuentes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Propuesta</td>
+<td>Diseña un barrio y un circuito de actividad física adaptado</td>
+<td>Revisa claridad del borrador</td>
+<td>Boceto, memoria y acta de uso de IA</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Comunicación</td>
+<td>Presenta y defiende la propuesta</td>
+<td>Ayuda a preparar preguntas difíciles</td>
+<td>Presentación y defensa de 5 minutos</td>
+</tr>
+</tbody>
+</table>
+<p>La evaluación no se juega en el producto: se juega en el cuaderno de datos, la memoria, el acta de uso de IA y la defensa. El producto final es la excusa para aprender a argumentar con datos.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Aula invertida no es mandar vídeos</p><div class="bloque__cuerpo"><p>Invertir la clase no consiste en trasladar la explicación a casa y dejar al alumnado solo. Consiste en reservar el tiempo de clase para lo que necesita interacción y en asegurarse de que el material previo se comprende. Si no compruebas la comprensión del material al empezar la clase, has invertido la forma y no el fondo.</p></div></aside>
+<h3>Los tres riesgos que hay que nombrar</h3>
+<ul>
+<li><strong>Delegación.</strong> El equipo entrega un producto que no entiende. Se detecta con defensa oral y con preguntas del docente sobre cualquier decisión del producto.</li>
+<li><strong>Desigualdad de acceso y de uso.</strong> La OCDE lo llama "segunda brecha digital": no es solo tener el dispositivo, es el modo de uso y el acompañamiento. En Primaria, el Decreto 96/2026 limita la incorporación de nuevos grupos al uso de dispositivos digitales individuales, así que cualquier proyecto que dependa de un dispositivo personal necesita una alternativa sin pantalla (<a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">INAP</a>).</li>
+<li><strong>Pérdida de esfuerzo cognitivo.</strong> Si la IA hace la parte que produce aprendizaje (organizar, redactar, calcular), el esfuerzo desaparece. Un experimento con EEG y 54 participantes encontró señales de menor implicación y menor autoría percibida al escribir con modelos de lenguaje; es un preprint, no una condena, pero coincide con la evidencia de que el atajo sin fricción reduce el aprendizaje (<a href="https://www.media.mit.edu/publications/your-brain-on-chatgpt/">MIT Media Lab</a>). La contramedida es la fricción deliberada: escribir antes de consultar, explicar después de consultar.</li>
+</ul>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Un instituto presta un portátil a cada alumno de 1º de ESO para el proyecto trimestral de Ciencias Sociales y todos tienen acceso a la misma herramienta de IA en clase y en casa. Afirmación: "Con el mismo dispositivo y la misma herramienta para todos, el proyecto ya no genera desigualdad".</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. Eso cierra la primera brecha (el acceso), no la segunda: el modo de uso y el acompañamiento. Quien tiene en casa un adulto que le enseña a preguntar, contrastar y descartar sacará mucho más partido que quien usa la IA para copiar. Por eso el acta de uso, los roles explícitos y la defensa oral son medidas de equidad, no solo de control.</p></details></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">&quot;Un instituto, 2050&quot;: cuatro semanas, tres materias y un acta de IA</p><div class="bloque__cuerpo"><p>Un instituto convierte el cambio climático en un proyecto interdisciplinar. Los equipos recogen datos de temperatura en el patio, el barrio y las zonas verdes; analizan la distribución de sombras; diseñan una propuesta de barrio y un circuito de actividad física para todas las edades. La IA se usa como documentalista y abogada del diablo: el equipo le pide fuentes y contraargumentos, y debe registrar en el acta qué usó y qué descartó. La evaluación incluye el acta, el cuaderno de datos, la defensa y la calidad del producto. Resultado observado en el piloto: dos de los seis equipos no supieron defender una decisión del producto y tuvieron que repetir la memoria, lo que evidencia que el diseño detectó lo que un examen de contenidos no habría detectado.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña un proyecto de cuatro semanas con IA declarada</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige un tema que conecte dos materias que ya impartes o coordinas.</li>
+<li>Define el producto final y, antes, las cuatro evidencias de proceso (una por semana).</li>
+<li>Asigna a la IA los roles que el alumnado no puede hacer solo: documentalista, abogado del diablo, revisor.</li>
+<li>Diseña el acta de uso de IA: herramienta, finalidad, quién, qué se declara y cómo se revisa.</li>
+<li>Añade una alternativa sin dispositivo para cada actividad.</li>
+</ol>
+<p>Entregable: una tabla de cuatro semanas con hito, evidencia, papel de la IA y alternativa. Si el proyecto se puede resolver sin aprender, vuelve al hito 1.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Evaluar solo el producto final</p><div class="bloque__cuerpo"><p>Un producto espectacular no demuestra aprendizaje. Si la rúbrica solo mira el resultado, el equipo que delegó todo en la IA obtiene la misma nota que el que aprendió. La solución es evaluar el proceso con evidencias semanales y una defensa que pregunte por decisiones concretas: "¿por qué elegiste esta zona verde y no aquella?", "¿qué contraargumento descartaste y por qué?".</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La IA puede ser del equipo; la nota es del alumno</p><div class="bloque__cuerpo"><p>Un proyecto puede reconocer que el equipo usó IA y, a la vez, evaluar a cada alumno. Para eso hacen falta evidencias individuales: la aportación al acta, la defensa oral y, si es necesario, un diario de aprendizaje. La calificación no se reparte: se justifica.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Redacta en media página el acta de uso de IA para un proyecto que ya tengas en marcha (por ejemplo, el huerto escolar de 3º de Primaria o el plan de empresa de un ciclo de FP de Comercio): herramienta, finalidad, quién la usa, qué se declara y cómo se revisa. Llévala a clase como borrador para que el grupo la complete.</p>
+<p><strong>Esta semana:</strong> Prepara tres preguntas de defensa sobre decisiones concretas ("¿por qué este dato y no otro?", "¿qué contraargumento descartasteis?") y úsalas con un equipo. Anota qué alumno no supo responder y qué evidencia individual te faltaba: es material directo para la rúbrica de proceso de tu artefacto.</p>
+<p><strong>Para pensar:</strong> En tus proyectos, ¿quién del equipo suele hacer la parte que produce aprendizaje y quién la parte decorativa? ¿Qué alumnado de tu grupo queda en desventaja si el proyecto exige trabajar con IA en casa?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_940e0dd8.html">OECD Digital Education Outlook 2026</a> — OCDE, enero de 2026.</li>
+<li><a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">Decreto 96/2026, de 19 de junio</a> — INAP, texto completo.</li>
+<li><a href="https://udlguidelines.cast.org/">UDL Guidelines 3.0</a> — CAST, 2024.</li>
+<li><a href="https://www.media.mit.edu/publications/your-brain-on-chatgpt/">Your Brain on ChatGPT</a> — MIT Media Lab, 2025 (preprint).</li>
+<li><a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a> — Bastani et al., <em>PNAS</em>, 2025.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-5" data-leccion="leccion-6-5" data-numero="6.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.5</p><h2>Alfabetización en IA del alumnado</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Un alumno de 2º de ESO te enseña en el móvil la "respuesta de la IA" a una duda de clase como quien enseña una página del libro de texto, sin plantearse que pueda estar mal. El alumnado ya usa IA. La pregunta no es si va a usarla, sino si va a usarla con criterio. La alfabetización en IA no es un taller de herramientas ni una charla sobre riesgos: es enseñar a entender cómo funciona, a detectar cuándo falla, a decidir cuándo usarla y a responder por lo que se produce. Sin eso, la escuela compite con el atajo más rápido del móvil y pierde.</p>
+<h3>Tres marcos para no empezar de cero</h3>
+<ul>
+<li><strong>UNESCO, marco de competencias en IA para estudiantes (2024).</strong> Doce competencias en cuatro dimensiones —pensamiento centrado en la persona, ética de la IA, técnicas y aplicaciones, diseño de sistemas de IA— con tres niveles: comprender, aplicar y crear (<a href="https://doi.org/10.54675/JKJB9835">UNESCO</a>).</li>
+<li><strong>AI4K12 (Estados Unidos).</strong> Cinco grandes ideas: percepción, representación y razonamiento, aprendizaje, interacción natural e impacto social (<a href="https://ai4k12.org/">AI4K12</a>).</li>
+<li><strong>DigComp 2.2 (Unión Europea).</strong> Cinco áreas de competencia digital —información y datos, comunicación y colaboración, creación de contenido, seguridad y resolución de problemas— con actualizaciones sobre sistemas de IA (<a href="https://joint-research-centre.ec.europa.eu/digcomp/digcomp-framework_en">JRC</a>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Marco</th>
+<th>Para qué sirve</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNESCO</td>
+<td>Diseñar la progresión completa y la dimensión ética</td>
+<td>Programar la alfabetización por etapas</td>
+</tr>
+<tr>
+<td>AI4K12</td>
+<td>Explicar cómo funciona la IA sin caja negra</td>
+<td>Secuencias de Ciencias y Tecnología</td>
+</tr>
+<tr>
+<td>DigComp 2.2</td>
+<td>Conectar con la competencia digital del currículo</td>
+<td>Integrar en la programación de centro</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>edad</strong> importa: la guía de UNESCO de 2023 sitúa en 13 años el umbral orientativo para el uso directo de chatbots en el aula, con supervisión y para mayores de esa edad; por debajo, se recomienda trabajar la comprensión y la ética sin cuentas ni datos personales (<a href="https://doi.org/10.54675/EWZM9535">UNESCO</a>). Esto no prohíbe enseñar IA en Primaria: prohíbe abrir cuentas de menores sin más.</p>
+<h3>Progresión por edades</h3>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Qué debe entender</th>
+<th>Actividades típicas</th>
+<th>Qué no hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infantil</td>
+<td>Que hay máquinas que "responden" y que no todo lo que aparece en una pantalla es real</td>
+<td>Juegos de "¿esto lo ha hecho una persona o un robot?"; cuentos con imágenes y preguntas</td>
+<td>Cuentas, datos personales, voces sintéticas de menores</td>
+</tr>
+<tr>
+<td>Primaria</td>
+<td>Que la IA aprende de datos y puede equivocarse; qué es un dato personal</td>
+<td>Detectar errores de una IA con preguntas trampa; comparar dos respuestas; autoría y derecho de imagen</td>
+<td>Subir fotos o nombres; usar chatbots sin supervisión</td>
+</tr>
+<tr>
+<td>Secundaria</td>
+<td>Sesgos, datos de entrenamiento, deepfakes, autoría y uso declarado</td>
+<td>Analizar dos respuestas con sesgo; verificar un vídeo; redactar un protocolo de uso de clase</td>
+<td>Sancionar con detectores; usar IA para calificar</td>
+</tr>
+<tr>
+<td>Bachillerato</td>
+<td>Límites del modelo, impacto social y laboral, criterios de uso académico</td>
+<td>Debate con fuentes; proyecto de auditoría de una herramienta; declaración de uso en trabajos</td>
+<td>Presentar la IA como solución neutra</td>
+</tr>
+<tr>
+<td>FP</td>
+<td>Uso profesional, automatización de tareas, protección de datos de clientes</td>
+<td>Simular un flujo de trabajo del sector; analizar riesgos y responsabilidades</td>
+<td>Usar datos reales de empresas o clientes</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>En la CCP de un colegio, el coordinador de 3º de Primaria (alumnado de 8-9 años) propone: "Como no pueden usar chatbots hasta los 13, la alfabetización en IA no nos toca: que la trabajen en Secundaria". ¿Verdadero o falso que Primaria debe esperar?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. El umbral orientativo de 13 años se refiere al uso directo de chatbots con cuenta, no a aprender sobre IA. Por debajo se trabaja la comprensión y la ética sin cuentas ni datos personales: detectar errores con preguntas trampa, comparar respuestas desde la pantalla del aula, entender qué es un dato personal. Esperar a Secundaria significa que el alumnado llega usando la IA sin haber aprendido nunca a dudar de ella.</p></details></div></aside>
+<h3>Actividades concretas que funcionan</h3>
+<table>
+<thead>
+<tr>
+<th>Actividad</th>
+<th>Material</th>
+<th>Salida</th>
+<th>Cómo se evalúa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detectar alucinaciones</td>
+<td>Cinco preguntas de respuesta verificable, dos con error deliberado</td>
+<td>Tabla: respuesta, fuente, veredicto</td>
+<td>Acierta y justifica con fuente</td>
+</tr>
+<tr>
+<td>Prompts comparados</td>
+<td>Misma tarea con prompt vago y con prompt completo</td>
+<td>Dos resultados y análisis de diferencias</td>
+<td>Identifica qué cambió el contexto</td>
+</tr>
+<tr>
+<td>Ética de datos</td>
+<td>Caso: una app pide la voz del alumnado para "mejorar el servicio"</td>
+<td>Decisión argumentada y alternativa</td>
+<td>Aplica minimización y consentimiento</td>
+</tr>
+<tr>
+<td>Sesgos</td>
+<td>Dos textos o imágenes generadas sobre el mismo tema</td>
+<td>Detección de estereotipos y propuesta de corrección</td>
+<td>Nombra el sesgo con evidencia</td>
+</tr>
+<tr>
+<td>Autoría y cita</td>
+<td>Trabajo propio y borrador de IA</td>
+<td>Declaración de uso y comparación</td>
+<td>Distingue autoría de herramienta</td>
+</tr>
+<tr>
+<td>Verificación de vídeo</td>
+<td>Un deepfake y un vídeo real</td>
+<td>Ficha de verificación en cuatro pasos</td>
+<td>Aplica el método, no la intuición</td>
+</tr>
+</tbody>
+</table>
+<h3>Rúbrica de alfabetización en IA</h3>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Nivel 1</th>
+<th>Nivel 2</th>
+<th>Nivel 3</th>
+<th>Nivel 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Funcionamiento</td>
+<td>Repite definiciones</td>
+<td>Explica con un ejemplo</td>
+<td>Explica límites y errores</td>
+<td>Relaciona con datos y entrenamiento</td>
+</tr>
+<tr>
+<td>Uso crítico</td>
+<td>Acepta la primera respuesta</td>
+<td>Compara dos respuestas</td>
+<td>Verifica con fuentes</td>
+<td>Detecta manipulación y sesgo</td>
+</tr>
+<tr>
+<td>Ética y datos</td>
+<td>No distingue dato personal</td>
+<td>Identifica datos sensibles</td>
+<td>Aplica minimización</td>
+<td>Argumenta decisiones y alternativas</td>
+</tr>
+<tr>
+<td>Autoría y creación</td>
+<td>Copia sin declarar</td>
+<td>Declara el uso</td>
+<td>Justifica decisiones de autoría</td>
+<td>Crea con voz propia y criterio</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">La realidad que hay que enseñar a gestionar</p><div class="bloque__cuerpo"><p>El 95 % de los universitarios británicos encuestados usa IA de alguna forma y el 12 % reconoce incluir texto generado en trabajos evaluados (<a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">HEPI, 2026</a>). Si eso ocurre en la universidad, en Secundaria la pregunta no es si lo hacen: es si saben qué están haciendo.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">&quot;La IA se equivoca&quot;: tres sesiones en 5º de Primaria</p><div class="bloque__cuerpo"><p>Sesión 1: la clase pregunta a una IA por el río que pasa por su localidad y por un dato del colegio. La IA acierta lo general y falla lo local. El alumnado comprueba con el mapa y con una persona mayor. Conclusión: la IA no conoce su pueblo. Sesión 2: el mismo texto se pide con un prompt vago y con uno que da contexto; se comparan y se escribe una lista de "lo que hay que contarle para que ayude". Sesión 3: con fotos y dibujos, se trabaja qué es un dato personal y por qué no se comparte la cara ni la voz sin permiso. No se abre ninguna cuenta: se usa la pantalla del aula y el criterio del grupo. Evaluación: una ficha de tres preguntas y la lista de reglas de clase.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">EduCaixa: el reto del uso responsable en Primaria y Secundaria</p><div class="bloque__cuerpo"><p>EduCaixa (Fundación "la Caixa") publica un reto didáctico sobre el uso responsable de la IA generativa, con materiales para el profesorado y actividades en castellano y catalán, pensado para Primaria y Secundaria. El enfoque es útil para centros que aún no pueden dar acceso a herramientas: se trabaja el criterio —qué es la IA, qué riesgos tiene, cómo usarla— sin necesidad de cuentas ni licencias. Resultados: sin datos públicos de aprendizaje verificados; lo documentado es el diseño de la propuesta.</p>
+<p>Lección: un reto bien planteado sobre uso responsable se puede hacer sin presupuesto y sirve como puerta de entrada a la alfabetización antes de abrir herramientas.</p>
+<p><a href="https://educaixa.org/es/-/recurso-repte-l-us-responsable-de-la-ia-generativa">Fuente: EduCaixa</a></p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña tres sesiones de alfabetización para tu etapa</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige la etapa y una de las seis actividades de la tabla.</li>
+<li>Escribe el objetivo en una frase: qué sabrá hacer el alumno al final.</li>
+<li>Diseña tres sesiones: una de comprensión, una de práctica con verificación y una de aplicación o creación.</li>
+<li>Define la evidencia de cada sesión (ficha, tabla, debate, producto).</li>
+<li>Comprueba: ¿alguna sesión depende de abrir una cuenta? Si es sí, justifícalo o cambia el diseño.</li>
+</ol>
+<p>Entregable: las tres sesiones con objetivo y evidencia, y la rúbrica de cuatro criterios adaptada a la etapa.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Diseñar una actividad para detectar alucinaciones</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como diseñador de actividades de alfabetización en IA para {etapa} y {materia}.
+
+Objetivo: que el alumnado compruebe por sí mismo que un modelo puede responder con seguridad algo incorrecto.
+
+Diseña una actividad de 45 minutos con:
+1. Cinco preguntas de respuesta verificable para el alumnado: tres correctas, dos con alta probabilidad de error (datos locales, fechas recientes o cifras concretas).
+2. Una tabla de verificación: pregunta, respuesta de la IA, fuente consultada, veredicto.
+3. Tres preguntas de cierre: ¿en qué se equivocó?, ¿cómo lo supiste?, ¿qué harás la próxima vez?
+4. Una adaptación sin dispositivos: tarjetas con respuestas ya generadas.
+
+Restricciones: sin datos personales; sin cuentas de alumnado; si la actividad requiere internet, incluye alternativa.</code></pre></div>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Enseñar herramientas y llamarlo alfabetización</p><div class="bloque__cuerpo"><p>Un taller de "cómo usar ChatGPT" no alfabetiza: enseña a usar un producto que cambiará en seis meses. La alfabetización enseña lo que no cambia: cómo funciona, cómo falla, cómo se verifica, qué datos se ceden y quién responde. Herramientas concretas, las justas para practicar el criterio.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Alfabetizar es enseñar a dudar con método</p><div class="bloque__cuerpo"><p>La duda sin método es desconfianza; el método sin duda es fe. La alfabetización en IA enseña a dudar de forma productiva: buscar la fuente, comparar, comprobar, decidir y declarar. Eso sirve para la IA y para cualquier otra tecnología que llegue después.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Desde la pantalla del aula y con tu cuenta docente, haz al chatbot una pregunta sobre algo local que tu grupo conoce bien (el nombre de la plaza del barrio, el horario del polideportivo, la fiesta del pueblo) y deja que el alumnado verifique la respuesta. Sin cuentas de alumnado ni datos personales; en Infantil, conviértelo en el juego "¿esto lo ha dicho una persona o una máquina?".</p>
+<p><strong>Esta semana:</strong> Esboza las tres sesiones de alfabetización para tu etapa (comprensión, práctica con verificación, aplicación) y decide en cuál de ellas el alumnado redactará su declaración de uso de IA: será la que acompañe a la versión "con IA" de tu tarea del artefacto.</p>
+<p><strong>Para pensar:</strong> ¿Qué haces tú cuando una IA te da una respuesta que suena bien y no tienes tiempo de comprobarla, y qué modelo le estás dando a tu alumnado con eso? ¿Qué anotarías en tu portafolio sobre la regla de clase que más te costaría cumplir a ti?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.54675/JKJB9835">Marco de competencias para estudiantes en materia de IA</a> — UNESCO, 2024.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://ai4k12.org/">AI4K12</a> — cinco grandes ideas para enseñar IA en K-12.</li>
+<li><a href="https://joint-research-centre.ec.europa.eu/digcomp/digcomp-framework_en">DigComp Framework</a> — Comisión Europea, JRC.</li>
+<li><a href="https://educaixa.org/es/-/recurso-repte-l-us-responsable-de-la-ia-generativa">Reto: el uso responsable de la IA generativa</a> — EduCaixa, Fundación "la Caixa".</li>
+<li><a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">Student Generative AI Survey 2026</a> — HEPI y Kortext, marzo de 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-6" data-leccion="leccion-6-6" data-numero="6.6"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.6</p><h2>DUA, inclusión y atención a la diversidad con IA</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-6" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Tienes en el mismo grupo a una alumna recién llegada que aún no lee en castellano, a un alumno con dislexia y a dos que terminan la ficha en diez minutos, y una sola versión del material. La IA puede ser la mejor herramienta de accesibilidad que ha tenido un aula: convierte un texto en audio, lo traduce, lo simplifica, genera pictogramas y ofrece una segunda vía de expresión. También puede ser un amplificador de sesgos: etiqueta, uniformiza y decide con datos que no entiende. La diferencia entre una cosa y otra no está en la herramienta, está en el diseño DUA y en la revisión profesional.</p>
+<h3>DUA con IA: tres principios, tres usos</h3>
+<table>
+<thead>
+<tr>
+<th>Principio DUA</th>
+<th>Uso de la IA</th>
+<th>Ejemplo</th>
+<th>Riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implicación</td>
+<td>Variar el reto, el tiempo y el formato de práctica</td>
+<td>Tres versiones de la misma tarea con distinto andamiaje</td>
+<td>Que el alumno elija siempre la más fácil</td>
+</tr>
+<tr>
+<td>Representación</td>
+<td>Niveles de lectura, audio, traducción, esquemas, pictogramas</td>
+<td>Texto de Ciencias en dos niveles y en audio</td>
+<td>Simplificar hasta cambiar el objetivo</td>
+</tr>
+<tr>
+<td>Acción y expresión</td>
+<td>Plantillas, dictado por voz, guion para exponer, opción de vídeo o infografía</td>
+<td>Entregar el trabajo en texto o en grabación</td>
+<td>Que la herramienta haga la parte que se evalúa</td>
+</tr>
+</tbody>
+</table>
+<p>La regla es siempre la misma: <strong>mismo objetivo, distinto camino</strong>. Si el camino alternativo elimina la competencia que se evalúa, no es accesibilidad: es una expectativa más baja con buena presentación.</p>
+<h3>Perfiles: qué ayuda, qué no y qué datos no se tocan</h3>
+<table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Qué ayuda de verdad</th>
+<th>Límite</th>
+<th>Cuidado con los datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEA</td>
+<td>Anticipación visual, instrucciones secuenciadas, audio, tiempos flexibles</td>
+<td>No sustituir apoyos humanos ni la evaluación psicopedagógica</td>
+<td>No subir informes ni diagnósticos</td>
+</tr>
+<tr>
+<td>Dislexia</td>
+<td>Tipografía limpia, audio, texto troceado, dictado por voz</td>
+<td>No infantilizar el contenido ni bajar el nivel conceptual</td>
+<td>No etiquetar en documentos compartidos</td>
+</tr>
+<tr>
+<td>Incorporación tardía</td>
+<td>Traducción, glosarios visuales, nivelación de contenidos</td>
+<td>La traducción no enseña por sí sola; hace falta mediación</td>
+<td>No usar la lengua materna como etiqueta</td>
+</tr>
+<tr>
+<td>Altas capacidades</td>
+<td>Ampliación con retos abiertos, contraargumentos, proyectos</td>
+<td>No convertir la IA en "más deberes"</td>
+<td>No usar el rendimiento para etiquetar</td>
+</tr>
+<tr>
+<td>Vulnerabilidad socioeconómica</td>
+<td>Alternativas sin dispositivo, material impreso, acceso en el centro</td>
+<td>No exigir cuentas personales ni móvil propio</td>
+<td>No registrar quién tiene o no tiene dispositivo</td>
+</tr>
+</tbody>
+</table>
+<h3>Qué dice la evidencia</h3>
+<p>Los metaanálisis sobre IA y alumnado con necesidades específicas muestran señales positivas sobre todo en apoyos a la comunicación, la lectura y la secuenciación, pero con alta heterogeneidad, muestras pequeñas y mucha variación en los apoyos. En autismo hay una revisión con 38 estudios que apunta mejoras en habilidades sociales y emocionales, con resultados desiguales (<a href="https://www.tandfonline.com/doi/abs/10.1080/20473869.2025.2511661"><em>International Journal of Developmental Disabilities</em>, 2025</a>). En discapacidad, los estudios disponibles son prometedores y metodológicamente limitados (<a href="https://www.sciencedirect.com/science/article/abs/pii/S1041608026000105">ScienceDirect, 2026</a>). Conclusión honesta: es una línea emergente con potencial real y riesgo de sobreventa. No hay evidencia para sustituir apoyos humanos.</p>
+<h3>Flujo de adaptación en seis pasos</h3>
+<ol>
+<li><strong>Define la barrera</strong>, no el diagnóstico: "el texto tiene 800 palabras y conceptos encadenados" o "la tarea exige copiar del encerado".</li>
+<li><strong>Elige la representación</strong>: versión reducida, audio, esquema, glosario visual.</li>
+<li><strong>Elige la expresión</strong>: texto, voz, plantilla, presentación oral.</li>
+<li><strong>Genera las variantes</strong> con la IA y revisa que mantengan el objetivo y los criterios.</li>
+<li><strong>Comprueba accesibilidad</strong>: contraste, tipografía, subtítulos, tiempo y alternativa sin dispositivo.</li>
+<li><strong>Documenta</strong> qué adaptaste, por qué y con qué criterio; guarda la decisión, no el diagnóstico.</li>
+</ol>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Una maestra de Pedagogía Terapéutica escribe este arranque de prompt para adaptar una ficha de Matemáticas de 2º de Primaria: "Alumno de 7 años con TEA y TDAH según el informe del equipo de orientación que te adjunto; adapta la ficha para él". ¿Qué cambiarías antes de pulsar enviar?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Todo el arranque. Sobran el diagnóstico y el informe (datos de salud, categoría especial) y, además, no le dicen a la IA qué hacer: el diagnóstico no describe la barrera. Reescríbelo con descriptores funcionales: "necesita instrucciones de un solo paso, anticipación visual de la secuencia y pocas operaciones por página; el objetivo sigue siendo sumar con llevadas". Mejor resultado y ningún dato sensible fuera del centro.</p></details></div></aside>
+
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Datos de salud y necesidades: categoría especial</p><div class="bloque__cuerpo"><p>Los informes psicopedagógicos, los diagnósticos y los datos de salud son categorías especiales de datos (art. 9 RGPD). No los subas a un chatbot, ni siquiera "para que adapte mejor". Trabaja con descriptores funcionales anonimizados ("necesita instrucciones de dos pasos", "lee con dificultad los textos largos") y guarda la información sensible en el expediente del centro, no en el chat. La AEPD recuerda que el tratamiento de datos de menores exige base jurídica, minimización y transparencia (<a href="https://www.aepd.es/preguntas-frecuentes/10-menores-y-educacion/FAQ-1002-se-puede-recabar-y-tratar-datos-personales-de-menores">AEPD</a>). En Primaria, además, el Decreto 96/2026 limita la incorporación de nuevos grupos al uso de dispositivos digitales individuales: cualquier adaptación debe poder hacerse también sin pantalla (<a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">INAP</a>).</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un examen de Ciencias Naturales adaptado sin bajar el nivel</p><div class="bloque__cuerpo"><p>Un alumno con dislexia y otro con dificultades de atención sostenida afrontan el mismo examen de 3º de ESO sobre ecosistemas. Adaptación: preguntas troceadas en una sola idea cada una, tipografía sin adornos, espacio para responder, glosario de cinco términos al margen y opción de responder una de las preguntas en audio. La IA ayuda a generar las dos versiones y a revisar la longitud de las frases, pero el profesor comprueba que las preguntas siguen evaluando los mismos criterios y que no se ha colado una pista en la versión adaptada. Resultado: dos alumnos que en el examen anterior dejaron preguntas en blanco responden a todas. El objetivo no cambió; el acceso, sí.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Adaptación de contenidos para alumnado NEAE (Universidad de Alicante)</p><div class="bloque__cuerpo"><p>Un trabajo de la Universidad de Alicante documenta un procedimiento para adaptar contenidos curriculares con IA generativa a alumnado con necesidades específicas de apoyo educativo, partiendo de las necesidades del alumnado y de los criterios de accesibilidad que debe cumplir el material. No es un ensayo de resultados: es un diseño y una aplicación documentada, con el acompañamiento pedagógico como condición.</p>
+<p>Lección: adaptar un examen o un texto para un alumno con NEAE es una de las tareas donde la IA ahorra más tiempo al especialista, siempre que la revisión final sea humana y que la adaptación mantenga el objetivo de aprendizaje.</p>
+<p><a href="https://rua.ua.es/dspace/bitstream/10045/154725/1/Adaptacion_de_contenidos_para_alumnado_NEAE_me_Prieto_Martin_Buitrago_Alvaro.pdf">Fuente: Repositorio Institucional de la Universidad de Alicante</a></p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Audita y adapta un material real</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Coge un material que uses la próxima semana (ficha, examen, texto).</li>
+<li>Escribe la barrera principal para un alumno concreto que tengas en mente, sin usar su diagnóstico.</li>
+<li>Genera con IA dos adaptaciones: una de representación y otra de expresión.</li>
+<li>Revisa que mantengan el objetivo y los criterios; elimina cualquier pista añadida.</li>
+<li>Comprueba la alternativa sin dispositivo y anota qué falta.</li>
+</ol>
+<p>Entregable: material adaptado, nota de una línea con la barrera y el criterio, y lista de comprobación de accesibilidad. Nada del diagnóstico del alumno sale del centro.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Adaptar el texto y no la tarea</p><div class="bloque__cuerpo"><p>El error más común es simplificar el texto y dejar la misma tarea, o al revés: cambiar la tarea y mantener un texto inaccesible. El DUA adapta el acceso y la expresión, no el objetivo. Si el alumno acaba haciendo algo más fácil que sus compañeros, no has adaptado: has rebajado. La pregunta de control es: ¿esta adaptación permite demostrar la misma competencia?</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Mantener el objetivo, cambiar el camino</p><div class="bloque__cuerpo"><p>La accesibilidad no consiste en pedir menos, sino en permitir demostrar lo mismo por otra vía. La IA multiplica las vías; el docente decide cuál es legítima y revisa que ninguna elimine el aprendizaje. Esa es la línea entre inclusión y expectativa rebajada.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Escoge el material de tu próxima sesión (por ejemplo, la ficha de vocabulario de Inglés de 4º de Primaria o las instrucciones del circuito de Educación Física) y escribe en una línea su barrera principal, sin nombrar a ningún alumno ni diagnóstico. Pide a tu chatbot una versión de representación (audio, esquema o pictogramas) y comprueba que el objetivo no ha cambiado.</p>
+<p><strong>Esta semana:</strong> Aplica los seis pasos del flujo a tu tarea del artefacto: añade a la versión a prueba de IA al menos una opción DUA de expresión que mantenga los criterios de la rúbrica, y su alternativa sin dispositivo. Documenta la decisión, no el diagnóstico.</p>
+<p><strong>Para pensar:</strong> ¿En qué alumno de tu grupo has bajado alguna vez el objetivo creyendo que adaptabas el acceso? ¿Qué información sobre tu alumnado has pegado en un chat que, releída hoy, no debería haber salido del centro?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://udlguidelines.cast.org/">UDL Guidelines 3.0</a> — CAST, 2024.</li>
+<li><a href="https://rua.ua.es/dspace/bitstream/10045/154725/1/Adaptacion_de_contenidos_para_alumnado_NEAE_me_Prieto_Martin_Buitrago_Alvaro.pdf">Adaptación de contenidos para alumnado NEAE</a> — Universidad de Alicante, RUA.</li>
+<li><a href="https://www.tandfonline.com/doi/abs/10.1080/20473869.2025.2511661">The impact of generative AI on the social-emotional skills of children with ASD</a> — <em>International Journal of Developmental Disabilities</em>, 2025.</li>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S1041608026000105">AI-based educational interventions for students with disabilities</a> — ScienceDirect, 2026.</li>
+<li><a href="https://www.aepd.es/preguntas-frecuentes/10-menores-y-educacion/FAQ-1002-se-puede-recabar-y-tratar-datos-personales-de-menores">¿Se pueden recabar y tratar datos personales de menores?</a> — AEPD.</li>
+<li><a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">Decreto 96/2026, de 19 de junio</a> — INAP.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-7" data-leccion="leccion-6-7" data-numero="6.7"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.7</p><h2>El rol del docente que queda</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-7" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En la cena de Navidad alguien te suelta, medio en broma, que en diez años "los profes los pondrá una app". Si la IA escribe, resume, corrige y programa, ¿para qué sirve un docente? La respuesta corta es que la IA sustituye tareas, no funciones. La respuesta larga es este capítulo: cuatro roles que se revalorizan, seis áreas de competencia digital que ya tienes que demostrar y un plan de 90 días para no quedarte mirando cómo cambia el oficio. El riesgo no es que la IA te sustituya; es que te quedes haciendo solo lo que la IA hace peor.</p>
+<h3>Cuatro roles que no se automatizan</h3>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Qué hace</th>
+<th>Cómo ayuda la IA</th>
+<th>Qué no se delega</th>
+<th>Indicador de que lo haces bien</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquitecto de experiencias</td>
+<td>Diseña secuencias, tareas y evaluaciones</td>
+<td>Genera variantes, materiales y borradores</td>
+<td>El diseño de la experiencia y la decisión de qué aprender</td>
+<td>El alumnado sabe qué hace y por qué</td>
+</tr>
+<tr>
+<td>Curador</td>
+<td>Selecciona y valida fuentes, materiales y herramientas</td>
+<td>Busca, resume y compara</td>
+<td>La validación de fuentes y la elección final</td>
+<td>Puedes defender cada fuente que usas</td>
+</tr>
+<tr>
+<td>Mediador</td>
+<td>Acompaña, pregunta, regula el diálogo y la convivencia</td>
+<td>Sugiere preguntas y adaptaciones</td>
+<td>La relación educativa y la lectura del grupo</td>
+<td>El alumnado te pregunta lo que no entiende y no solo la respuesta</td>
+</tr>
+<tr>
+<td>Evaluador</td>
+<td>Decide, califica y comunica con criterios</td>
+<td>Prepara evidencias y comentarios</td>
+<td>La nota y la decisión profesional</td>
+<td>Puedes justificar cada nota con evidencias</td>
+</tr>
+</tbody>
+</table>
+<p>La evidencia sobre tutoría apunta en la misma dirección: el sistema que mejor funcionó no sustituyó al adulto, lo hizo mejor (Tutor CoPilot mejoró sobre todo a los tutores con menos experiencia, con +9 puntos porcentuales en sus estudiantes) (<a href="https://arxiv.org/abs/2410.03017">Tutor CoPilot</a>). La IA no cierra la brecha de talento docente: la amplifica si el docente tiene criterio y la reduce si el sistema le da apoyo.</p>
+<h3>Competencia digital docente: el plan personal</h3>
+<p>El Marco de Referencia de la Competencia Digital Docente (MRCDD, 2022) organiza la competencia en seis áreas y seis niveles (A1-C2). No es un adorno curricular: es la referencia para saber qué te falta y qué puedes acreditar (<a href="https://intef.es/Noticias/marco-de-referencia-de-la-competencia-digital-docente/">INTEF</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Área MRCDD</th>
+<th>Pregunta que te haces</th>
+<th>Acción con IA</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compromiso profesional</td>
+<td>¿Uso la IA de forma ética y segura?</td>
+<td>Política de uso personal y declaración de uso</td>
+<td>Documento propio y registro</td>
+</tr>
+<tr>
+<td>Contenidos digitales</td>
+<td>¿Creo y adapto materiales de calidad?</td>
+<td>Generar y adaptar materiales con revisión</td>
+<td>Material revisado y licencias</td>
+</tr>
+<tr>
+<td>Enseñanza y aprendizaje</td>
+<td>¿La IA mejora la tarea o la sustituye?</td>
+<td>Rediseño IA-last de una tarea</td>
+<td>Tarea rediseñada y rúbrica</td>
+</tr>
+<tr>
+<td>Evaluación</td>
+<td>¿Recojo evidencias de proceso?</td>
+<td>Feedback asistido con muestreo</td>
+<td>Muestra revisada y registro</td>
+</tr>
+<tr>
+<td>Empoderamiento del alumnado</td>
+<td>¿El alumnado usa la IA con criterio?</td>
+<td>Secuencia de alfabetización</td>
+<td>Rúbrica de alfabetización</td>
+</tr>
+<tr>
+<td>Desarrollo de la competencia digital</td>
+<td>¿Enseño a buscar, verificar y crear?</td>
+<td>Actividades de verificación de fuentes</td>
+<td>Ficha de verificación del alumnado</td>
+</tr>
+</tbody>
+</table>
+<p>El MRCDD se puede convertir en un plan de desarrollo personal de una página: elige dos áreas, define una acción por área y una evidencia. No intentes subir seis niveles en un trimestre.</p>
+<h3>Qué se automatiza, qué se revaloriza y qué desaparece</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Futuro</th>
+<th>Qué haces tú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pasar apuntes a limpio</td>
+<td>Se automatiza</td>
+<td>Dedicar ese tiempo a preguntar y acompañar</td>
+</tr>
+<tr>
+<td>Buscar materiales básicos</td>
+<td>Se automatiza</td>
+<td>Seleccionar, adaptar y validar</td>
+</tr>
+<tr>
+<td>Corregir ítems cerrados</td>
+<td>Se automatiza</td>
+<td>Diseñar mejores ítems y evaluar procesos</td>
+</tr>
+<tr>
+<td>Redactar comunicaciones rutinarias</td>
+<td>Se automatiza con revisión</td>
+<td>Aportar criterio y tono del centro</td>
+</tr>
+<tr>
+<td>Dar feedback accionable</td>
+<td>Se revaloriza</td>
+<td>Añadir contexto, comprobar uso del feedback</td>
+</tr>
+<tr>
+<td>Diagnóstico y orientación</td>
+<td>Se revaloriza</td>
+<td>Decidir con el equipo y la familia</td>
+</tr>
+<tr>
+<td>Diseño de experiencias</td>
+<td>Se revaloriza</td>
+<td>Convertirlo en el centro del oficio</td>
+</tr>
+<tr>
+<td>Convivencia y relación educativa</td>
+<td>Nunca se automatiza</td>
+<td>Presencia, escucha y mediación</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Una profesora de Lengua de 1º de ESO automatiza dos cosas: la corrección de los tests de ortografía y el feedback completo de las redacciones, que entrega tal cual sale. Con las tres horas semanales que gana, prepara más fichas de refuerzo con IA. ¿Ha reorganizado bien su trabajo?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>A medias. Corregir ítems cerrados sí se automatiza, pero el feedback accionable se revaloriza: necesita su contexto y la comprobación de que el alumnado lo usa. Y el tiempo ganado lo ha invertido en otra tarea que la IA ya hace (generar materiales), en lugar de en las que no se automatizan: preguntar, acompañar, diseñar y mediar. Ahorrar tiempo no basta; la decisión es en qué lo gastas.</p></details></div></aside>
+<h3>Lo que dicen los datos de adopción</h3>
+<ul>
+<li><strong>Profesorado:</strong> el 37 % del profesorado de secundaria de la OCDE usaba IA en TALIS 2024, y el 72 % temía su impacto en la integridad académica (<a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/results-from-talis-2024_28fbde1d/90df6235-en.pdf">OCDE, 2025</a>).</li>
+<li><strong>Estados Unidos:</strong> el 59 % del profesorado K-12 usó IA en el curso 2025-2026; de quienes la usan, el 64 % dice que le liberó tiempo y el 7 % que se lo quitó (<a href="https://news.gallup.com/poll/715364/teachers-using-say-frees-time-matters-mostost.aspx">Gallup, octubre de 2026</a>).</li>
+<li><strong>Alumnado:</strong> el 95 % de los universitarios británicos usa IA y el 12 % declara incluir texto generado (<a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">HEPI, 2026</a>).</li>
+<li><strong>Sistema:</strong> en Estonia, tras un curso de programa nacional, el 94 % del profesorado participante usaba IA y el 63 % había rediseñado su docencia (<a href="https://tihupe.ee/en/3385/">TI-Hüpe, junio de 2026</a>).</li>
+</ul>
+<p>Dos conclusiones: la adopción ya es mayoritaria y la formación no basta. Lo que cambia la práctica no es saber que existe una herramienta, es rediseñar una tarea y comprobar que funciona con tu grupo.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">La alfabetización en IA ya es una obligación legal</p><div class="bloque__cuerpo"><p>El artículo 4 del AI Act, que exige garantizar un nivel suficiente de alfabetización en IA a quienes tratan con estos sistemas, es aplicable desde el 2 de febrero de 2025. Para un centro, eso convierte la formación del claustro en una obligación, no en una actividad voluntaria (<a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">EUR-Lex</a>). El MRCDD te da el marco para planificarla y el plan de 90 días, la secuencia.</p></div></aside>
+<h3>Plan de 90 días</h3>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Foco</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Días 1-30</td>
+<td>Aprender y medir</td>
+<td>Una tarea medida (tiempo y errores) y dos herramientas probadas</td>
+</tr>
+<tr>
+<td>Días 31-60</td>
+<td>Rediseñar</td>
+<td>Una tarea y una evaluación rediseñadas con IA declarada</td>
+</tr>
+<tr>
+<td>Días 61-90</td>
+<td>Medir y compartir</td>
+<td>Evidencias del antes y el después, y una sesión de 20 minutos con el claustro</td>
+</tr>
+</tbody>
+</table>
+<p>El plan cabe en una página y no depende de presupuesto. Si el centro no puede darte hora protegida, empieza por la tarea que ya haces y documenta el cambio: la evidencia vence a la opinión.</p>
+<h3>Manifiesto práctico: diez decisiones para el curso 2026-2027</h3>
+<ol>
+<li>Prohibir no es una política: tener criterios, sí.</li>
+<li>No sancionar nunca con base en un detector.</li>
+<li>La nota y la firma son del docente, siempre.</li>
+<li>El feedback termina con una acción del alumno, no con un comentario.</li>
+<li>La IA se declara: en el trabajo, en la programación y en el aula.</li>
+<li>Cada tarea con IA lleva una pregunta que el alumno debe saber responder sin IA.</li>
+<li>Ningún dato de alumnado en herramientas sin garantías: minimizar y anonimizar.</li>
+<li>Los agentes y flujos se prueban con datos sintéticos y se registran.</li>
+<li>La alfabetización del alumnado empieza por cómo funciona, no por cómo se usa.</li>
+<li>Un cambio bien medido vale más que cinco herramientas nuevas.</li>
+</ol>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El claustro que empezó por las tareas, no por las herramientas</p><div class="bloque__cuerpo"><p>Un claustro de Primaria recibe una formación de tres horas sobre IA. En lugar de salir con diez aplicaciones, cada ciclo elige una tarea real: los de Infantil, la comunicación con familias; los de Primaria, la adaptación de textos; los especialistas, la evaluación de producciones. La primera sesión de trabajo no se dedica a la herramienta, sino a medir cuánto tarda la tarea y qué evidencias produce. En la segunda, cada ciclo prueba un flujo con datos sintéticos. En la tercera, comparten qué funcionó y qué no. Al trimestre siguiente, el centro ha cambiado tres tareas y ha descartado cinco herramientas. La formación no fue motivacional: fue diseño.</p></div></aside>
+<h3>Un caso institucional: 82.000 docentes y un CEFIRE de IA</h3>
+<p>La Conselleria de Educación valenciana articula su estrategia de IA en tres piezas: una formación básica común de 10 horas para 82.000 docentes, formación adaptada por etapas y un CEFIRE específico de IA y Pensamiento Computacional como centro de formación, asesoramiento y transferencia. El modelo se presentó en octubre de 2026 en el I Foro Europeo EducaIA. Resultados: sin datos públicos de impacto en aprendizaje; la cifra de destinatarios es la que comunica la propia Conselleria.</p>
+<p>Lección: una formación común y corta para todo el claustro, antes de la especialización, evita que en un mismo centro convivan diez niveles de comprensión de la IA. Y el CEFIRE puede ser el socio que documente lo que funciona.</p>
+<p><a href="https://comunica.gva.es/es/detalle?id=415733735&amp;site=373430869">Fuente: Generalitat Valenciana, Gabinete de Prensa, 2 de octubre de 2026</a></p>
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Tu plan personal de 90 días</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige dos áreas del MRCDD en las que estés más flojo, con honestidad.</li>
+<li>Para cada una, escribe una acción concreta y una evidencia (no "formarme", sino "rediseñar la tarea X y guardar la rúbrica").</li>
+<li>Fija las tres fases de 30 días con una fecha por fase.</li>
+<li>Identifica a una persona del centro con la que compartirás el resultado.</li>
+<li>Escribe la primera acción de los próximos siete días.</li>
+</ol>
+<p>Entregable: plan de una página con dos áreas, tres fases, fechas y una persona. Si no cabe en una página, no es un plan: es un deseo.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Aprender herramientas en vez de rediseñar tareas</p><div class="bloque__cuerpo"><p>La formación en herramientas caduca en seis meses; el rediseño de tareas no. Un claustro que conoce diez aplicaciones y no ha cambiado ninguna tarea sigue igual que antes. Un claustro que ha rediseñado una evaluación y ha medido el efecto sabe lo que hace y puede enseñárselo a otro. La herramienta es el medio; la tarea, la unidad de cambio.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La IA no sustituye al docente: sustituye tareas; el docente decide cuáles</p><div class="bloque__cuerpo"><p>Cada tarea que delegas exige una decisión: qué gana el aprendizaje si la automatizo y qué pierde. Esa decisión es el oficio. Un docente que no decide qué automatizar no está usando IA: está siendo usado por ella.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Repasa tu horario de esta semana y marca en tres colores las tareas que se automatizan, las que se revalorizan y las que nunca se automatizan, según la tabla de esta lección. Elige una tarea del primer color y escribe a qué rol (arquitecto, curador, mediador o evaluador) dedicarías el tiempo que liberes.</p>
+<p><strong>Esta semana:</strong> Escribe la primera fase de tu plan de 90 días con una fecha y conecta su entregable con tu artefacto: la tarea en tres versiones puede ser la evidencia del área "Enseñanza y aprendizaje" del MRCDD. Si coordinas un ciclo de Infantil o un departamento de FP, propón a un compañero compartir la sesión de 20 minutos del día 90.</p>
+<p><strong>Para pensar:</strong> ¿Cuál de los cuatro roles ejerces menos de lo que te gustaría, y qué te lo impide hoy? ¿Qué decisión de aula no vas a delegar en la IA este curso, aunque pudieras?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://intef.es/Noticias/marco-de-referencia-de-la-competencia-digital-docente/">Marco de Referencia de la Competencia Digital Docente</a> — INTEF, 2022.</li>
+<li><a href="https://intef.es/wp-content/uploads/2025/06/Orientaciones-para-la-integracion-de-la-IA-en-la-formacion-docente_Actualizacion_2026.pdf">Orientaciones para la integración de la IA en la formación del profesorado</a> — INTEF, 2026.</li>
+<li><a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/results-from-talis-2024_28fbde1d/90df6235-en.pdf">TALIS 2024: Results</a> — OCDE, 2025.</li>
+<li><a href="https://news.gallup.com/poll/715364/teachers-using-say-frees-time-matters-mostost.aspx">Teachers Using AI Say It Frees Up Time for What Matters Most</a> — Gallup, octubre de 2026.</li>
+<li><a href="https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/">Student Generative AI Survey 2026</a> — HEPI y Kortext, 2026.</li>
+<li><a href="https://comunica.gva.es/es/detalle?id=415733735&amp;site=373430869">Comunitat Valenciana: macroformación en IA</a> — Generalitat Valenciana, octubre de 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-6-8" data-leccion="leccion-6-8" data-numero="6.8"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 6.8</p><h2>Gamificación y motivación con IA</h2><button type="button" class="check" data-progreso="modulo-06#leccion-6-8" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Montaste un sistema de insignias para la unidad de fracciones y en la tercera semana medio grupo ya solo pregunta "¿esto cuenta para puntos?". La gamificación promete convertir una unidad que no engancha en una aventura. La promesa se cumple solo a medias: los puntos y las insignias motivan poco por sí solos y, mal usados, pueden apagar la motivación que ya existía. El valor de la IA aquí no es hacerlo más divertido, es liberarte del trabajo repetitivo de producir narrativas, tarjetas y variantes para que dediques tu tiempo al diseño que de verdad importa. Esta lección te da el criterio para distinguir un juego con propósito de un carrusel de puntos.</p>
+<h3>Qué dice la evidencia (y qué no)</h3>
+<p>La distinción de partida la fija la teoría de la autodeterminación (<a href="https://doi.org/10.1037/0003-066X.55.1.68">Ryan y Deci, 2000</a>): la motivación intrínseca nace de tres necesidades — autonomía (elegir), competencia (progresar en un reto asequible) y relación (pertenecer al grupo) —, mientras que la extrínseca depende de recompensas externas: puntos, premios, notas, evitar un castigo. Lo extrínseco no es malo en sí; el problema es el efecto de sobrejustificación: cuando la recompensa se convierte en el motivo, el interés por la tarea se desplaza.</p>
+<p>La evidencia sobre gamificación es más humilde que el marketing. Tres referencias lo resumen:</p>
+<ul>
+<li><a href="https://educationaltechnologyjournal.springeropen.com/articles/10.1186/s41239-017-0042-5">Dichev y Dichev (2017)</a>, en una revisión crítica de la gamificación educativa, concluyen que lo que se cree supera a lo que se sabe: la mayoría de estudios miden efectos a corto plazo, con muestras pequeñas y sin grupo de control.</li>
+<li><a href="https://doi.org/10.1016/j.compedu.2014.08.019">Hanus y Fox (2015)</a> siguieron durante un semestre un curso gamificado con insignias, tablero y monedas: el grupo gamificado acabó con menos motivación intrínseca, menos satisfacción y peores notas finales que el de control, y la comparación social del tablero fue parte del problema.</li>
+<li><a href="https://doi.org/10.1016/j.chb.2015.08.048">Mekler et al. (2017)</a> probaron puntos, niveles y tableros por separado y no encontraron efecto sobre la motivación intrínseca ni sobre el rendimiento.</li>
+</ul>
+<p>Sobre el efecto añadido de la IA en todo esto —si una narrativa generada motiva más que una escrita a mano—: sin dato. No hay estudios que aíslen ese efecto; trátalo como hipótesis, no como promesa.</p>
+<h3>Diseñar dinámicas con propósito pedagógico</h3>
+<p>Una dinámica con propósito empieza por el objetivo de aprendizaje y termina en una competencia observable. Los elementos gamificados son solo el soporte.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Para qué sirve</th>
+<th>Límite a vigilar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Narrativa</td>
+<td>Da sentido y continuidad a la tarea</td>
+<td>Que la historia no oculte el objetivo</td>
+</tr>
+<tr>
+<td>Misiones y retos</td>
+<td>Estructuran el trabajo en pasos con meta clara</td>
+<td>Cada misión evalúa una competencia, no solo se completa</td>
+</tr>
+<tr>
+<td>Retos cooperativos</td>
+<td>Crean interdependencia y evitan la exclusión</td>
+<td>Diseñarlos para que todos aporten, no para que gane el más rápido</td>
+</tr>
+<tr>
+<td>Tabla de logros</td>
+<td>Hace visible el progreso individual</td>
+<td>Sin ranking público: progreso contra uno mismo, no contra el grupo</td>
+</tr>
+</tbody>
+</table>
+<p>La tabla de logros merece una regla dura: nunca un ranking público de menores. Dos razones. Primera, privacidad: un marcador con nombres y posiciones es un tratamiento de datos personales de menores expuesto a todo el grupo. Segunda, comparación social: Hanus y Fox documentaron que el tablero público alimenta la comparación y castiga a quien va más despacio. Los logros se muestran en privado, entre el alumno y el docente, y se comparan con el punto de partida de cada uno.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Un maestro de 6º de Primaria quiere mantener el tablero de clasificación de su gamificación de Ciencias, pero "bien hecho": sustituye los nombres por alias de equipo ("Los Halcones", "Las Panteras") y lo proyecta cada viernes. Afirmación: "Con alias ya no hay problema".</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. El alias mitiga en parte la privacidad, aunque en un grupo de 25 todo el mundo sabe quién es cada equipo. Pero el segundo problema sigue intacto: la comparación social. Lo que Hanus y Fox documentaron es que el tablero alimenta la comparación y castiga a quien va más despacio, se llame como se llame. La alternativa es la tabla de logros privada, comparada con el punto de partida de cada uno.</p></details></div></aside>
+<h3>Qué puede hacer la IA (y qué no)</h3>
+<p>La IA te ahorra el trabajo de producción, no el de diseño:</p>
+<ul>
+<li>Generar narrativas con personajes y un hilo que dé sentido a la unidad.</li>
+<li>Producir tarjetas de misión con mecánica, criterio y rúbrica asociada.</li>
+<li>Crear retos diferenciados por nivel a partir de la misma competencia.</li>
+<li>Redactar feedback de progreso individualizado: avance, no nota.</li>
+</ul>
+<p>Tú decides el objetivo, la mecánica y qué merece logro. La IA propone; no valida.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Misiones diferenciadas con propósito</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor de gamificación educativa con criterio pedagógico, no como vendedor de puntos.
+Contexto: {etapa} de {materia}, grupo de {n} alumnado, unidad sobre {tema}.
+Objetivo de aprendizaje: {objetivo}. Duración: {sesiones} sesiones.
+Diseña una dinámica con propósito:
+- una narrativa breve que dé sentido a la unidad;
+- {numero_misiones} misiones que evalúen el objetivo en tres niveles (apoyo, estándar, ampliación);
+- una tabla de logros individual y privada.
+Reglas: nada de puntos por completar sin criterio; cada misión evalúa una competencia observable; el logro se compara con el progreso propio, nunca con el del grupo; sin datos personales de menores.
+Formato de salida: tabla con misión, mecánica, qué se evalúa y criterio de logro.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Educación Física en Primaria: la misión de los exploradores</p><div class="bloque__cuerpo"><p>En 4º de Primaria, una unidad de habilidades motrices (saltos, giros y lanzamientos) se convierte en una expedición de cuatro misiones. El alumnado trabaja en equipos estables y cada misión evalúa una competencia motriz concreta. Los logros se registran en una tarjeta individual que guarda cada alumno.</p>
+<table>
+<thead>
+<tr>
+<th>Misión</th>
+<th>Mecánica</th>
+<th>Qué se evalúa</th>
+<th>Qué aporta la IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cruzar el río</td>
+<td>Salto de longitud por estaciones</td>
+<td>Salto horizontal con recepción controlada</td>
+<td>Tarjetas de misión con tres distancias por nivel</td>
+</tr>
+<tr>
+<td>El circuito de giros</td>
+<td>Recorrido de volteretas y giros</td>
+<td>Giro sobre el eje longitudinal</td>
+<td>Narrativa y secuencia del circuito</td>
+</tr>
+<tr>
+<td>Lanzamiento al blanco</td>
+<td>Lanzamiento de precisión por zonas</td>
+<td>Lanzamiento con ajuste de puntería</td>
+<td>Retos diferenciados: distancia según nivel</td>
+</tr>
+<tr>
+<td>El rescate cooperativo</td>
+<td>Transporte de objetos en equipo sin que toquen el suelo</td>
+<td>Cooperación y equilibrio</td>
+<td>Feedback de progreso individual tras cada ronda</td>
+</tr>
+</tbody>
+</table>
+<p>El criterio de logro no es quién llega antes, sino si superaste tu marca de la sesión anterior. El ranking no existe: cada alumno ve solo su tarjeta.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Secundaria: la investigación histórica por misiones</p><div class="bloque__cuerpo"><p>En 2º de ESO, Historia. La unidad sobre la Revolución Industrial se organiza como una agencia de investigación con cuatro misiones que exigen fuentes, argumentos y decisiones, no solo recopilar datos.</p>
+<table>
+<thead>
+<tr>
+<th>Misión</th>
+<th>Mecánica</th>
+<th>Qué se evalúa</th>
+<th>Qué aporta la IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reclutar testigos</td>
+<td>Seleccionar tres fuentes primarias y secundarias</td>
+<td>Contraste de fuentes</td>
+<td>Genera tres fuentes simuladas con sesgos distintos</td>
+</tr>
+<tr>
+<td>La fábrica en números</td>
+<td>Interpretar una tabla de producción</td>
+<td>Lectura de datos y gráficas</td>
+<td>Crea tablas diferenciadas por nivel</td>
+</tr>
+<tr>
+<td>El debate obrero</td>
+<td>Preparar argumentos a favor y en contra</td>
+<td>Argumentación con evidencias</td>
+<td>Genera tarjetas de rol y preguntas de contraste</td>
+</tr>
+<tr>
+<td>El informe final</td>
+<td>Redactar un informe con conclusiones</td>
+<td>Síntesis y escritura argumentada</td>
+<td>Feedback de estructura, no de contenido</td>
+</tr>
+</tbody>
+</table>
+<p>Aquí la gamificación no da puntos por responder: da misiones que obligan a pensar. La competición se sustituye por la cooperación dentro de cada equipo de investigación.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Puntos por todo, competición que excluye y datos de menores</p><div class="bloque__cuerpo"><p>Tres errores concentran la mayoría de fracasos. Primero, puntos por todo: si cada acción suma puntos sin criterio, el alumnado optimiza para el marcador y no para aprender. Segundo, la competición que excluye: un ranking único premia siempre a los mismos y convierte a los demás en espectadores. Tercero, los datos de menores en plataformas de gamificación: subir nombres, avatares y progreso a una app externa sin garantías vulnera el RGPD.</p>
+<p>Cómo evitarlo: puntúa solo competencias observables, no actividad; sustituye el ranking por logros privados comparados con el propio punto de partida; y usa papel, la pizarra o herramientas del centro, nunca cuentas personales de menores en servicios externos.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña una misión con propósito</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige una unidad de tu materia y escribe el objetivo de aprendizaje en una frase (una competencia observable).</li>
+<li>Diseña una narrativa de dos frases que dé sentido a la unidad.</li>
+<li>Escribe tres misiones que evalúen ese objetivo en tres niveles (apoyo, estándar, ampliación).</li>
+<li>Define el criterio de logro de cada misión (observable, no "participó").</li>
+<li>Pega el prompt de esta lección con tus variables y guarda la salida para compararla con tu diseño.</li>
+</ol>
+<p>Entregable: la ficha con objetivo, narrativa, tres misiones con criterio de logro y el prompt ya rellenado. Si una misión no evalúa el objetivo, sobra.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La gamificación motiva si sostiene autonomía, competencia y relación; los puntos son solo el envoltorio</p><div class="bloque__cuerpo"><p>Un juego bien diseñado devuelve elección, progreso visible y pertenencia al grupo. Un carrusel de puntos devuelve un marcador. Antes de añadir insignias, pregunta qué necesidad psicológica sostiene cada elemento: si la respuesta es ninguna, bórralo.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> Revisa la dinámica de puntos, insignias o clasificación que uses ahora (aunque sea la tabla de estrellas de Infantil o el marcador de una app de preguntas en ESO) y escribe junto a cada elemento qué necesidad sostiene: autonomía, competencia o relación. Si alguno muestra posiciones públicas de alumnos, decide hoy cómo convertirlo en progreso privado.</p>
+<p><strong>Esta semana:</strong> Si tu tarea del artefacto lo admite, añade a la versión a prueba de IA una misión con criterio de logro observable y comparación con el propio punto de partida; por ejemplo, en Música de 1º de ESO, "interpretar la frase rítmica con dos errores menos que en la sesión anterior". Usa papel o herramientas del centro, sin cuentas de alumnado en servicios externos.</p>
+<p><strong>Para pensar:</strong> ¿Qué alumno de tu grupo deja de participar cuando algo se convierte en competición, y qué le estás enseñando sin querer? ¿Qué parte de tus dinámicas motiva por la tarea y qué parte solo por el premio?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.1037/0003-066X.55.1.68">Self-Determination Theory and the Facilitation of Intrinsic Motivation, Social Development, and Well-Being</a> — Ryan y Deci, <em>American Psychologist</em>, 2000.</li>
+<li><a href="https://educationaltechnologyjournal.springeropen.com/articles/10.1186/s41239-017-0042-5">Gamifying education: what is known, what is believed and what remains uncertain</a> — Dichev y Dichev, <em>International Journal of Educational Technology in Higher Education</em>, 2017.</li>
+<li><a href="https://doi.org/10.1016/j.compedu.2014.08.019">Assessing the effects of gamification in the classroom</a> — Hanus y Fox, <em>Computers &amp; Education</em>, 2015.</li>
+<li><a href="https://doi.org/10.1016/j.chb.2015.08.048">Towards understanding the effects of individual gamification elements on intrinsic motivation and performance</a> — Mekler et al., <em>Computers in Human Behavior</em>, 2017.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-9"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li>Los marcos (TPACK, SAMR, PICRAT, DUA, Bloom) sirven para <strong>decidir y detectar huecos</strong>, no para etiquetar la innovación de un centro. SAMR describe; no es una escala de calidad.</li>
+<li>Prohibir la IA no funciona: el 95 % del alumnado universitario ya la usa. La respuesta es rediseñar tareas con proceso, oralidad, datos del aula y decisiones justificadas, y no sancionar nunca con detectores.</li>
+<li>El feedback que mejora el aprendizaje es específico, de proceso y accionable. El elogio personal no es feedback, y más de un tercio de las intervenciones de feedback empeoran el rendimiento si apuntan a la persona.</li>
+<li>La tutoría con IA funciona cuando aumenta al adulto o incrusta la pedagogía del curso: Tutor CoPilot (+4/+9 p. p.), Kestin (0,63 DT) y Khanmigo (0,06-0,08 DT por curso) dicen cosas distintas y compatibles.</li>
+<li>La alfabetización en IA no es un taller de herramientas: es enseñar a entender, verificar, decidir y declarar. Y hay una progresión por edades, con umbral orientativo de 13 años para el uso directo de chatbots.</li>
+<li>El DUA con IA mantiene el objetivo y cambia el camino. Los datos de salud y diagnóstico son categoría especial y no se suben a un chat. El rol docente se revaloriza: arquitecto, curador, mediador y evaluador.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He auditado una unidad con PICRAT, DUA y Bloom y tengo una decisión de rediseño justificada.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He rediseñado una tarea con dos patrones a prueba de atajos y su rúbrica de proceso.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He probado el protocolo IA-last con un grupo real o con un colega.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo un flujo de feedback con criterios, borrador de IA, revisión docente y comprobación posterior.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He diseñado (o adaptado) una secuencia de alfabetización en IA de tres sesiones para mi etapa.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He adaptado un material real con DUA sin bajar el objetivo y con alternativa sin dispositivo.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo un plan personal de 90 días con dos áreas del MRCDD y evidencias.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He comprobado que ninguna actividad depende de datos de salud ni de cuentas personales de menores.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He compartido con el claustro una tarea rediseñada y las evidencias del antes y el después.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Sé qué decisión de aula no delegaré a la IA este curso.</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Has cambiado la pregunta: ya no es "¿cómo uso la IA?", sino "¿qué enseño, cómo lo hago visible y cómo lo evalúo?". Pero todas las afirmaciones de este módulo —que el feedback mejora, que la tutoría funciona, que el rediseño reduce la copia— descansan en evidencia con matices, tamaños de efecto y condiciones. Has leído que un tutor de IA obtuvo 0,63 desviaciones típicas y otro 0,06: ¿cuál de los dos se parece a tu aula? Y cuando pruebes tu tarea rediseñada y "funcione", ¿cómo sabrás que ha sido el diseño y no el entusiasmo de la novedad? El módulo 7 te enseña a leerla sin que te la cuelen: qué es evidencia sólida, emergente o anécdota, cómo se lee un estudio en quince minutos y cómo diseñar un piloto honesto en tu propia aula. Sin ese criterio, cualquier metodología se convierte en otra moda.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-10"><h2>Reto de transferencia</h2><p>Conviertes el rediseño metodológico en una pieza que puedes enseñar y defender. Es la pieza de "diseño pedagógico" de tu ecosistema de aula.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 6 · Una tarea propia en tres versiones</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> una tarea real de tu materia en 3 versiones — tradicional / con IA / a prueba de IA — con la rúbrica y una evidencia de proceso aplicada.</p>
+<p><strong>Cómo se hace:</strong> 1) Elige una tarea que ya evalúas. 2) Redacta la versión tradicional y la versión con IA (lección 6.1). 3) Diseña la versión a prueba de atajos con proceso, oralidad o contexto local (lección 6.2). 4) Prepara la rúbrica con descriptores observables. 5) Aplícala y recoge una evidencia de proceso.</p>
+<p><strong>Pruébalo en tu aula:</strong> sí, con tu grupo. Guarda una evidencia de proceso (borrador, defensa oral, dato del aula), no solo el producto final.</p>
+<p><strong>Criterio de logro:</strong> la versión a prueba de IA evalúa proceso, oralidad o contexto local; la rúbrica usa descriptores observables, no adjetivos.</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué competencia evalúa cada versión y cuál no debería automatizarse? ¿qué evidencia de proceso recogiste? ¿qué ajustarías tras probarla?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-11"><h2>Evaluación del módulo</h2><p>Las preguntas plantean decisiones de aula y piden el criterio profesional, no la definición. Cada respuesta correcta remite a una lección del módulo; si fallas alguna, vuelve a la lección antes de continuar, porque el módulo 7 da por sabidos estos criterios.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m06" data-total="9"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-05.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">IA agéntica: de asistente a colega digital</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-07.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">La evidencia: qué funciona, qué es humo y cómo saberlo</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

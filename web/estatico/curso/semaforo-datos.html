@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semáforo de datos · IA Generativa y Agéntica en Educación</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}*{margin:0;padding:0}
+:root{--tinta:#14161b;--tinta-2:#3c4350;--tinta-3:#69707e;--fondo:#f6f4ee;--borde:rgba(20,22,27,.14);
+--verde:#0e7a4a;--verde-s:#e6f6ee;--ambar:#b45309;--ambar-s:#fdf3dc;--rojo:#b3261e;--rojo-s:#fdecea;--azul:#1a4fd6;
+--texto:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+--titulo:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+body{font-family:var(--texto);color:var(--tinta);background:var(--fondo);line-height:1.4;padding:28px 16px 48px}
+.hoja{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:28px 30px}
+.barra{max-width:820px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:10px}
+.barra button,.barra a{font:inherit;font-weight:600;font-size:.92rem;padding:9px 16px;border-radius:9px;
+border:1px solid var(--borde);background:#fff;color:var(--tinta);cursor:pointer;text-decoration:none}
+.barra button{background:var(--verde);border-color:var(--verde);color:#fff}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ambar)}
+h1{font-family:var(--titulo);font-size:1.9rem;line-height:1.1;margin:4px 0 10px}
+.regla{display:flex;gap:14px;align-items:center;border:2px solid var(--tinta);border-radius:10px;padding:10px 14px;margin-bottom:16px}
+.regla strong{font-size:1.15rem}
+.regla span{color:var(--tinta-2);font-size:.88rem}
+.luz{display:grid;grid-template-columns:118px 1fr;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid var(--borde)}
+.luz__cab{padding:12px 12px;color:#fff;display:flex;flex-direction:column;gap:6px}
+.luz__cab .disco{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:#fff;opacity:.95}
+.luz__cab b{font-size:1.02rem;line-height:1.15}
+.luz__cab small{font-size:.74rem;opacity:.92;line-height:1.3}
+.luz__cuerpo{padding:10px 14px}
+.luz ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+.luz li{font-size:.84rem;padding-left:13px;position:relative}
+.luz li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%}
+.luz li em{color:var(--tinta-3);font-style:normal}
+.verde .luz__cab{background:var(--verde)}.verde .luz__cuerpo{background:var(--verde-s)}.verde li::before{background:var(--verde)}
+.ambar .luz__cab{background:var(--ambar)}.ambar .luz__cuerpo{background:var(--ambar-s)}.ambar li::before{background:var(--ambar)}
+.rojo .luz__cab{background:var(--rojo)}.rojo .luz__cuerpo{background:var(--rojo-s)}.rojo li::before{background:var(--rojo)}
+.inferior{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:4px}
+.caja{border:1px solid var(--borde);border-radius:10px;padding:10px 14px}
+.caja h2{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);margin-bottom:6px}
+.caja ol{padding-left:18px}.caja li{font-size:.84rem;margin-bottom:3px}
+.caja p{font-size:.84rem;color:var(--tinta-2)}
+.pie{margin-top:12px;font-size:.72rem;color:var(--tinta-3);border-top:1px solid var(--borde);padding-top:8px}
+@media (max-width:640px){
+  .hoja{padding:20px 18px}.luz{grid-template-columns:1fr}.luz ul{grid-template-columns:1fr}
+  .luz__cab{flex-direction:row;align-items:center}.inferior{grid-template-columns:1fr}
+  .regla{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media print{
+  @page{size:A4 portrait;margin:9mm}
+  body{background:#fff;padding:0;font-size:9pt}
+  .barra{display:none}
+  .hoja{border:0;border-radius:0;padding:0;max-width:none}
+  h1{font-size:20pt}
+  .luz li,.caja li,.caja p{font-size:8.6pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<div class="barra"><button type="button" onclick="window.print()">Imprimir</button>
+<a href="modulo-02.html#leccion-2-2">Lección 2.2 completa</a>
+<a href="index.html">Volver al curso</a></div>
+
+<main class="hoja">
+<p class="kicker">Antes de pegar nada en un chat de IA</p>
+<h1>Semáforo de datos</h1>
+
+<div class="regla"><strong>Si identifica a un alumno, no sale del centro.</strong>
+<span>Y si dudas, no se pega: pregunta antes a la dirección o al delegado de protección de datos (DPD).</span></div>
+
+<section class="luz verde">
+<div class="luz__cab"><span class="disco"></span><b>Verde<br>Adelante</b><small>Mejor con la cuenta del centro</small></div>
+<div class="luz__cuerpo"><ul>
+<li>Programaciones, SdA, el decreto de currículo y documentos públicos del centro</li>
+<li>Fichas, enunciados, exámenes y rúbricas en blanco</li>
+<li>La circular genérica de la excursión o de la fiesta, sin nombres</li>
+<li>Datos inventados para probar un flujo o un agente</li>
+<li>El perfil del grupo sin señalar a nadie: <em>«22 alumnos de 4.º, tres niveles de lectura»</em></li>
+<li>Tus propios textos: una entrada de blog, una presentación para el claustro</li>
+</ul></div>
+</section>
+
+<section class="luz ambar">
+<div class="luz__cab"><span class="disco"></span><b>Ámbar<br>Solo tras minimizar</b><small>Quita todo lo que identifica. Cuenta del centro, historial y entrenamiento desactivados</small></div>
+<div class="luz__cuerpo"><ul>
+<li>Redacciones o exámenes: nombres cambiados por códigos; la nota se pone fuera del chat</li>
+<li>Adaptar material: describe la necesidad funcional (<em>«le cuesta seguir instrucciones largas»</em>), sin nombre ni diagnóstico</li>
+<li>Borrador de correo a una familia: con marcadores <em>[ALUMNO]</em>, <em>[FAMILIA]</em>; los rellenas tú después</li>
+<li>Listados exportados de ITACA o Aules: solo columnas sin nombre ni NIA, y solo si de verdad hace falta</li>
+<li>Un conflicto de convivencia: describe la conducta, no a las personas</li>
+<li>Ojo en grupos pequeños o en una escuela rural: sin nombre también se puede reconocer a alguien</li>
+</ul></div>
+</section>
+
+<section class="luz rojo">
+<div class="luz__cab"><span class="disco"></span><b>Rojo<br>Nunca se pega</b><small>Ni con nombre ni sin él</small></div>
+<div class="luz__cuerpo"><ul>
+<li>Informes psicopedagógicos, diagnósticos, NEE, salud, medicación o alergias</li>
+<li>Servicios sociales, protección de menores, custodias o situaciones familiares</li>
+<li>Fotos, audios o vídeos de alumnado</li>
+<li>Expedientes, notas o listados con nombre, NIA, DNI, dirección o teléfono</li>
+<li>El correo de una familia tal cual lo recibiste</li>
+<li>Contraseñas o accesos a ITACA, Aules o Web Família</li>
+<li>Crear cuentas de alumnado en una app sin contrato con el centro</li>
+<li>Datos de compañeros: evaluaciones, bajas, conflictos</li>
+</ul></div>
+</section>
+
+<div class="inferior">
+<div class="caja"><h2>Cuatro preguntas antes de pegar</h2><ol>
+<li>¿Identifica o <b>permite identificar</b> a alguien, aunque no lleve nombre?</li>
+<li>¿Revela salud, origen, religión o la situación familiar? Entonces es rojo.</li>
+<li>¿Hace falta de verdad para esta tarea? Quita lo que sobre.</li>
+<li>¿Estoy en la cuenta del centro, con el historial y el entrenamiento desactivados?</li>
+</ol></div>
+<div class="caja"><h2>¿Ya lo pegaste?</h2>
+<p>Borra esa conversación y desactiva el historial si la herramienta lo permite. Si había datos en rojo, avisa a la dirección o al DPD: es mejor que lo sepan por ti.</p></div>
+</div>
+
+<p class="pie">Orientación práctica, no asesoría jurídica: la decisión sobre cada herramienta corresponde al centro y a su DPD.
+Basado en la lección 2.2 del curso «IA Generativa y Agéntica en Educación» (RGPD, LOPDGDD y decálogo de las autoridades
+de protección de datos sobre plataformas educativas, marzo de 2026). Edición 2026.</p>
+</main>
+</body></html>

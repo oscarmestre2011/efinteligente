@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0. Punto de partida: tu problema, tu itinerario · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Autodiagnóstico UNESCO, elección de itinerario y tu primera victoria con IA, el mismo día.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 0</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 0 · Para empezar de cero · 1,5 h</p><h1>Punto de partida: tu problema, tu itinerario</h1><p class="cabecera-pagina__desc">Autodiagnóstico UNESCO, elección de itinerario y tu primera victoria con IA, el mismo día.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Autoevaluar tu competencia en IA con el marco UNESCO y elegir tu itinerario.</li><li>Formular un problema real de tu aula que la IA podría aliviar, con contexto y afectados.</li><li>Resolver con IA una tarea real de esta semana y comparar el resultado con tu método habitual.</li></ul><div class="cabecera-pagina__meta"><span class="chip">3 lecciones</span><span class="chip">5192 palabras</span><span class="chip">Test de 6 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-0-1" data-toc="leccion-0-1"><span class="toc__num">0.1</span>La IA explicada a quien nunca la ha usado</a></li><li><a href="#leccion-0-2" data-toc="leccion-0-2"><span class="toc__num">0.2</span>Autodiagnóstico: dónde estás y qué itinerario te conviene</a></li><li><a href="#leccion-0-3" data-toc="leccion-0-3"><span class="toc__num">0.3</span>Tu primera victoria (hoy) y tu problema de aula</a></li><li><a href="#sec-cierre-del-modulo-4" data-toc="sec-cierre-del-modulo-4"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-5" data-toc="sec-reto-de-transferencia-5"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-6" data-toc="sec-evaluacion-del-modulo-6"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-00"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 3 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Domingo por la noche. Tienes pendiente el correo de la excursión, una ficha de repaso y tres versiones de la misma actividad. En la sala de profesores alguien dijo que "con la IA eso se hace en diez minutos", y no sabes si creértelo. Este módulo existe para que lo compruebes tú, hoy, con una tarea tuya.</p>
+<p>Si nunca has abierto un chat de inteligencia artificial, este módulo es tu puerta. Si ya la usas, es tu espejo: en diez minutos sabrás qué te falta y qué camino te conviene. No hace falta saber nada de tecnología: solo hace falta saber algo que ya sabes, que es tu trabajo.</p>
+<p>Vas a hacer tres cosas, en hora y media. Primero, entender qué es esto de la IA con tres ejemplos de tu día a día, sin una sola fórmula. Segundo, medir dónde estás con el mismo marco que usa la UNESCO, y elegir entre cuatro caminos del curso. Tercero, y lo más importante: resolver hoy, con IA, una tarea real de esta semana, y comprobar si de verdad te ha ayudado.</p>
+<p>Una idea que te acompañará todo el curso: aquí no venimos a coleccionar herramientas, sino a construir tu propio sistema de trabajo. Lo llamamos "tu ecosistema de aula con IA", y lo empiezas en este módulo formulando tu problema. Cada módulo añade una pieza. Al final, lo que tienes es tuyo y funciona en tu centro, no una lista de apps.</p>
+<table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Pregunta que responde</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 La IA explicada a quien nunca la ha usado</td>
+<td>¿Qué es esto y qué me va a pedir el curso?</td>
+<td>Ninguno: entender el mapa</td>
+</tr>
+<tr>
+<td>0.2 Autodiagnóstico: dónde estás y qué itinerario te conviene</td>
+<td>¿Por dónde empiezo y cuánto me queda?</td>
+<td>Tu resultado UNESCO (Artefacto 0, parte 1)</td>
+</tr>
+<tr>
+<td>0.3 Tu primera victoria y tu problema de aula</td>
+<td>¿La IA me sirve hoy, de verdad?</td>
+<td>Tu problema formulado (Artefacto 0, parte 2)</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>Mentalidad centrada en lo humano</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a>, en nivel <strong>Adquirir</strong>. Aquí significa lo primero y lo más importante: la IA es una herramienta para ti y para tu alumnado, no al revés. Tú decides el problema; la máquina solo ayuda.</p></div></aside></section>
+<section class="leccion" id="leccion-0-1" data-leccion="leccion-0-1" data-numero="0.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 0.1</p><h2>La IA explicada a quien nunca la ha usado</h2><button type="button" class="check" data-progreso="modulo-00#leccion-0-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En el claustro alguien comenta que ya prepara sus fichas con ChatGPT o con Gemini, y tú asientes sin haberlo probado. O lo probaste una vez, te dio una respuesta genérica y lo cerraste. Este curso no empieza pidiéndote que sepas: empieza quitándote el miedo y dándote un mapa. En esta lección, sin fórmulas, entenderás qué es esto, cómo trabajarás en el curso y qué NO es este curso.</p>
+<h3>Qué es un asistente de IA, con tres analogías de aula</h3>
+<p>Un asistente de IA es un programa que escribe texto, imágenes, audio o vídeo a partir de lo que tú le pides. No "sabe" cosas como las sabe una persona: ha leído muchísimos textos y aprende a completar lo que sigue. Por eso a veces acierta y a veces inventa. Tres analogías para no olvidarlo:</p>
+<table>
+<thead>
+<tr>
+<th>Analogía</th>
+<th>Qué explica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un alumno que ha leído toda la biblioteca</td>
+<td>Ha leído muchísimo, pero no ha estado en tu clase ni conoce a tu grupo. Sabe de patrones, no de tu realidad.</td>
+</tr>
+<tr>
+<td>Una fotocopiadora que a veces se inventa páginas</td>
+<td>Copia y adapta muy rápido, pero hay que revisar lo que sale, porque a veces rellena huecos con cosas que no estaban.</td>
+</tr>
+<tr>
+<td>Un sustituto que escribe muy bien y no conoce el centro</td>
+<td>Redacta estupendamente, pero tú le tienes que dar el contexto: qué grupo, qué currículo, qué tono, qué no debe decir.</td>
+</tr>
+</tbody>
+</table>
+<p>La conclusión es la misma en los tres casos: <strong>la herramienta es buena redactando y mal conociendo tu contexto. Tu trabajo es darle el contexto y revisar lo que devuelve.</strong> Eso es todo el curso en una frase.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Le pides a un asistente de IA la fecha de la evaluación de tu centro. Te responde con seguridad: "el 12 de marzo". Como lo dice tan claro, seguro que lo ha consultado en algún sitio. ¿Verdadero o falso?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. El asistente no consulta tu calendario: completa el texto con lo que suena más probable. Es la fotocopiadora que a veces se inventa páginas. Que suene seguro no significa que sea cierto; el dato de tu centro solo lo tienes tú.</p></details></div></aside>
+<h3>Cómo vas a trabajar: el ciclo de tres tiempos</h3>
+<p>Cada módulo del curso se hace en un ciclo de tres tiempos, como una clase bien organizada:</p>
+<ol>
+<li><strong>Estudiar.</strong> Lees las lecciones del módulo (con ejemplos, errores y prompts copiables).</li>
+<li><strong>Hacer un reto.</strong> Al final de cada módulo hay un reto de transferencia: construyes un artefacto real de tu aula (un material, una auditoría, un asistente). Esa pieza va a tu portafolio.</li>
+<li><strong>Reflexionar.</strong> Respondes tres preguntas (qué hice, qué falló o sorprendió, qué cambio) y guardas el resultado.</li>
+</ol>
+<p>No es un curso para mirar: es un curso para hacer. La promesa es que al final tienes algo tuyo, no un certificado de que viste vídeos.</p>
+<h3>Tu proyecto de todo el curso: el ecosistema de aula</h3>
+<p>A lo largo de los nueve módulos vas a construir <strong>tu ecosistema de aula con IA</strong>: un conjunto pequeño y ordenado de herramientas, flujos de trabajo, decisiones de datos y formas de evaluar, que puedes usar el próximo lunes y explicar a tu claustro en cinco minutos.</p>
+<p>No es un proyecto de fin de máster. Es tu sistema de trabajo. Cada módulo añade una pieza:</p>
+<ul>
+<li>M0: tu problema de aula, bien formulado (lo haces en la lección 0.3).</li>
+<li>M1: los modelos que vas a usar y por qué.</li>
+<li>M2: la auditoría legal de una herramienta.</li>
+<li>M3: un asistente con tus documentos.</li>
+<li>M4: un material adaptado a tres niveles.</li>
+<li>M5: la ficha de una automatización.</li>
+<li>M6: una tarea rediseñada.</li>
+<li>M7: el plan para medir si funciona.</li>
+<li>M8: todo ensamblado y defendido.</li>
+</ul>
+<h3>Qué NO es este curso</h3>
+<ul>
+<li>No es un catálogo de modas: no perseguimos la app de la semana.</li>
+<li>No es un curso de programación: no escribirás código.</li>
+<li>No es publicidad de ninguna marca: cada herramienta se presenta con sus límites.</li>
+<li>No es apocalíptico ni mágico: aquí no decimos "la IA acabará con la educación" ni "revolucionará todo".</li>
+</ul>
+<p>Es un curso de criterio. Criterio es saber qué usar, qué no usar, por qué, cómo evaluarlo y cómo no poner en riesgo ni tus datos ni el aprendizaje de tu alumnado.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Si vienes de cero</p><div class="bloque__cuerpo"><p>No necesitas saber nada antes de empezar. Cada término nuevo se explica en la misma frase donde aparece, con una analogía de aula. Si algo se te escapa, el <a href="glosario.html">Glosario</a> lo aclara. Y si una frase te suena técnica, vuelve a leerla con calma: este módulo está escrito para quien jamás abrió un chat de IA.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un docente de Primaria que empieza hoy</p><div class="bloque__cuerpo"><p>María da 2º de Primaria y jamás ha abierto un chat de IA. Lo primero que hará en este curso no es aprender historia de la computación: es responder a un autodiagnóstico, elegir el itinerario "Docente que empieza" y, en la lección 0.3, redactar con IA el correo de la excursión de fin de trimestre. Compara el resultado con lo que escribía antes y se da cuenta de que, con el contexto adecuado, le ahorra quince minutos. Ese pequeño éxito es lo que la mantiene en el curso: no la teoría, la utilidad.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Ponle nombre a tu punto de partida</p><div class="bloque__cuerpo"><p>Duración: 10 minutos. Sin abrir ninguna herramienta todavía.</p>
+<ol>
+<li>Escribe en una línea qué esperas de este curso (un correo más rápido, mejores materiales, saber qué es legal, entender qué hacen tus alumnos con IA...).</li>
+<li>Escribe en otra línea qué es lo que más te frena hoy (miedo, tiempo, no saber por dónde empezar, desconfianza).</li>
+<li>Guarda las dos frases: las compararás al final del curso.</li>
+</ol>
+<p>Entregable: dos frases escritas. Son tu línea de salida, no un examen.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Esperar a &quot;estar preparado&quot; antes de tocar nada</p><div class="bloque__cuerpo"><p>El curso está diseñado para que toques la herramienta en la primera hora, con una tarea pequeña y guiada. Si esperas a entenderlo todo antes de probar, no terminarás de arrancar. Aquí se aprende haciendo y luego se entiende el porqué. La lección 0.3 te pone delante de la herramienta con un prompt ya preparado: úsalo, no lo estudies.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Formación docente que empieza por una victoria temprana</p><div class="bloque__cuerpo"><p>El patrón que recomienda la UNESCO en su orientación sobre IA generativa (2023) es empezar por la utilidad concreta y el uso responsable, no por la teoría. Los programas de formación que arrancan con una tarea real y pequeña del profesorado consiguen más adopción que los que empiezan por conceptos técnicos. El propio diseño de este módulo 0 —victoria rápida antes que historia— aplica ese principio: primero la utilidad, después el porqué.</p>
+<p>Más información: <a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</p></div></aside>
+
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Protege los datos desde el primer prompt</p><div class="bloque__cuerpo"><p>Aunque esta primera práctica es sencilla, no pegues en un chat nada que identifique a un alumno o a una familia: ni nombres, ni diagnósticos, ni datos de contacto. Un correo a familias se escribe con datos genéricos (curso, grupo, actividad) y se personaliza después. La regla que aprenderás en el módulo 2 vale desde hoy: si identifica a una persona, no sale del centro.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> explica a un compañero o compañera de ciclo una de las tres analogías de esta lección. Elige la que mejor encaje con su materia y pregúntale cuál usaría él.</p>
+<p><strong>Esta semana:</strong> apunta en una libreta cada tarea que te quite más de 20 minutos (un correo, una rúbrica, una adaptación). Esa lista te servirá para elegir tu problema de aula en la lección 0.3.</p>
+<p><strong>Para pensar:</strong> ¿qué parte de tu trabajo no delegarías nunca en una máquina, y por qué? ¿Qué anotarías en tu portafolio sobre lo que hoy te frena para probarla?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.54675/ZJTE2084">AI competency framework for teachers</a> — UNESCO, 2024.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-0-2" data-leccion="leccion-0-2" data-numero="0.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 0.2</p><h2>Autodiagnóstico: dónde estás y qué itinerario te conviene</h2><button type="button" class="check" data-progreso="modulo-00#leccion-0-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>¿Te ha pasado en una formación que te expliquen durante una hora lo que ya sabías? ¿O al revés, que te pierdas en el minuto cinco? Saber de dónde partes evita las dos cosas. Si ya usas la IA a diario, no necesitas releer lo básico; si empiezas de cero, saltarte los fundamentos te haría perderte. La UNESCO ha definido cinco competencias en IA para docentes: las usarás como espejo, ahora y al final del curso.</p>
+<h3>Las cinco competencias UNESCO, en cristiano</h3>
+<p>El marco de competencias en IA para docentes de la UNESCO (2024) organiza lo que necesitas en cinco grandes áreas. Traducidas a tu día a día:</p>
+<table>
+<thead>
+<tr>
+<th>Competencia</th>
+<th>Qué significa en tu aula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Mentalidad centrada en lo humano</td>
+<td>La IA es para ayudar a las personas, no al revés. Tú decides; la máquina propone.</td>
+</tr>
+<tr>
+<td>2. Ética de la IA</td>
+<td>Saber qué es justo, qué es legal y qué protege a tu alumnado.</td>
+</tr>
+<tr>
+<td>3. Fundamentos y aplicaciones</td>
+<td>Entender cómo funciona (sin ser técnico) para prever sus fallos.</td>
+</tr>
+<tr>
+<td>4. Pedagogía con IA</td>
+<td>Usarla para enseñar mejor: diseñar, evaluar, adaptar, dar feedback.</td>
+</tr>
+<tr>
+<td>5. Desarrollo profesional</td>
+<td>Usarla para seguir aprendiendo tú, con evidencia y criterio.</td>
+</tr>
+</tbody>
+</table>
+<p>Cada competencia se puede dominar en tres niveles: <strong>Adquirir</strong> (lo básico), <strong>Profundizar</strong> (lo aplicas con soltura) y <strong>Crear</strong> (lo diseñas y lo enseñas a otros). El curso está pensado para subirte de nivel en las cinco.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Lucía, maestra de Infantil, usa una app de IA cada día para generar cuentos ilustrados para su clase de 4 años. Nunca ha mirado qué hace la app con los datos ni si los cuentos tienen estereotipos. ¿En qué competencia UNESCO está más avanzada y en cuál le falta más?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Está avanzada en Pedagogía con IA (la usa para enseñar) y le falta Ética de la IA (datos de menores, sesgos). Usar mucho una herramienta no equivale a dominar las cinco competencias. Por eso el autodiagnóstico mira cada área por separado.</p></details></div></aside>
+<h3>Tu autodiagnóstico (15 afirmaciones)</h3>
+<p>Responde cada afirmación con <strong>sí</strong>, <strong>a medias</strong> o <strong>no</strong>, en una hoja aparte. Sé honesto: no hay respuestas correctas y esto no se puntúa.</p>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Competencia</th>
+<th>Afirmación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mentalidad centrada en lo humano</td>
+<td>Sé explicar a un compañero que la IA es una herramienta y que la decisión final es mía.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mentalidad centrada en lo humano</td>
+<td>Cuando uso IA, tengo claro qué tarea me quita tiempo y cuál no debo delegar.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mentalidad centrada en lo humano</td>
+<td>Pienso en el efecto sobre mi alumnado antes de decidir usar una herramienta nueva.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ética de la IA</td>
+<td>Sé si la herramienta que uso puede tratar datos de menores y en qué condiciones.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ética de la IA</td>
+<td>Sé distinguir una obligación legal de una recomendación (por ejemplo, del RGPD o la UNESCO).</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ética de la IA</td>
+<td>Compruebo si un material generado tiene sesgos o estereotipos antes de usarlo.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Fundamentos y aplicaciones</td>
+<td>Puedo explicar, sin fórmulas, cómo genera texto un modelo de IA.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Fundamentos y aplicaciones</td>
+<td>Sé por qué a veces la IA inventa citas o datos, y qué hacer para detectarlo.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Fundamentos y aplicaciones</td>
+<td>Sé elegir entre dos herramientas por criterios (datos, coste, idioma), no por moda.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Pedagogía con IA</td>
+<td>He usado IA para preparar una actividad, un material o una evaluación para mi clase.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Pedagogía con IA</td>
+<td>Sé adaptar un mismo material a distintos niveles de mi alumnado.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Pedagogía con IA</td>
+<td>He rediseñado una tarea para que la IA no haga el trabajo del alumnado por él.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Desarrollo profesional</td>
+<td>Uso IA para buscar o resumir información profesional (normativa, formación, artículos).</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Desarrollo profesional</td>
+<td>Compruebo las fuentes y las citas antes de usar un dato que ha dado una IA.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Desarrollo profesional</td>
+<td>Tengo una forma de evaluar si algo que pruebo en mi aula funciona de verdad.</td>
+</tr>
+</tbody>
+</table>
+<h3>Cómo interpretar el resultado</h3>
+<p>Cuenta tus "sí". No es una nota: es un mapa.</p>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menos de 5 "sí"</td>
+<td>Empiezas de cero. Perfecto: el módulo 0 y el itinerario "Docente que empieza" son para ti.</td>
+</tr>
+<tr>
+<td>Entre 5 y 10 "sí"</td>
+<td>Ya la usas, pero a trozos. Te conviene el itinerario "Docente que ya la usa": sube el nivel de lo que haces.</td>
+</tr>
+<tr>
+<td>Más de 10 "sí"</td>
+<td>Tienes base sólida. Según tu cargo, mira "Coordinación TIC y dirección" o "Formador y asesor".</td>
+</tr>
+</tbody>
+</table>
+<h3>Los cuatro itinerarios</h3>
+<p>El curso se puede recorrer entero, pero también por caminos según tu perfil. Son estos (los módulos indican el orden recomendado):</p>
+<table>
+<thead>
+<tr>
+<th>Itinerario</th>
+<th>Perfil</th>
+<th>Módulos</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docente que empieza</td>
+<td>"Quiero usarla mañana sin meterme en líos"</td>
+<td>0, 1, 2, 3, 4</td>
+<td>Tu primer flujo completo de planificación y evaluación.</td>
+</tr>
+<tr>
+<td>Docente que ya la usa</td>
+<td>"La uso, pero sospecho que la uso mal"</td>
+<td>3, 4, 6, 7</td>
+<td>Un rediseño de tareas y evaluación; criterios para descartar humo.</td>
+</tr>
+<tr>
+<td>Coordinación TIC y dirección</td>
+<td>"Tengo que decidir por un centro"</td>
+<td>2, 4, 5, 7, 8</td>
+<td>Plan de IA de centro en 90 días y política de uso aprobada.</td>
+</tr>
+<tr>
+<td>Formador y asesor</td>
+<td>"Formo a otros docentes"</td>
+<td>1, 2, 5, 6, 7, 8</td>
+<td>Itinerario de formación por niveles y banco de casos.</td>
+</tr>
+</tbody>
+</table>
+<p>No es una decisión irreversible: puedes empezar por uno y saltar a otro si cambia tu situación.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">¿Y si dudo entre dos itinerarios?</p><div class="bloque__cuerpo"><p>Elige el que te exija un poco, no el que te resulte cómodo. El autodiagnóstico no busca confirmarte lo que ya sabes: busca el camino que te falta. Si dudas entre «Docente que empieza» y «Docente que ya la usa», empieza por el módulo 0 y salta lecciones cuando el contenido te resulte conocido. Siempre puedes cambiar de itinerario a mitad de camino.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Dos docentes, dos caminos distintos</p><div class="bloque__cuerpo"><p>Carmen da Matemáticas en un instituto y usa ChatGPT cada semana, pero sospecha que sus prompts son flojos y no sabe si puede subir trabajos de alumnos. Su autodiagnóstico da 8 "sí". Elige "Docente que ya la usa": empieza en el módulo 3 y salta el 0 y el 1, que ya domina.</p>
+<p>Jordi es coordinador TIC de un colegio de Infantil y Primaria y casi no usa IA, pero tiene que decidir qué herramientas compra el centro. Su autodiagnóstico da 5 "sí". Elige "Coordinación TIC y dirección": empieza por el marco legal (módulo 2) y la gobernanza (módulo 8), que es lo que su cargo necesita.</p>
+<p>Ninguno de los dos hace el curso entero de pe a pa. Y los dos aciertan: el itinerario se elige por necesidad, no por orden de lista.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Guarda tu autodiagnóstico (Artefacto 0, parte 1)</p><div class="bloque__cuerpo"><p>Duración: 10 minutos.</p>
+<ol>
+<li>Responde las 15 afirmaciones con sinceridad.</li>
+<li>Cuenta tus "sí" y anota el resultado.</li>
+<li>Elige tu itinerario y escribe en una línea por qué.</li>
+<li>Guarda la fecha y el número de "sí": al final del módulo 8 repetirás este mismo autodiagnóstico para ver cuánto has avanzado.</li>
+</ol>
+<p>Entregable: tu resultado UNESCO con fecha. Es la primera mitad del Artefacto 0 de tu portafolio.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir &quot;no sé el nombre técnico&quot; con &quot;no sé hacerlo&quot;</p><div class="bloque__cuerpo"><p>Muchas docentes saben adaptar un material a su alumnado desde hace años, pero no lo llaman "DUA". En el autodiagnóstico, eso cuenta como "sí", aunque no conozcas el término. No te quites puntos por no dominar la jerga: el curso existe precisamente para ponerte las palabras sobre lo que ya haces.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> relee las tres afirmaciones de tu competencia más baja. Elige una y escribe qué tendrías que hacer en tu aula para poder contestarla con un "sí".</p>
+<p><strong>Esta semana:</strong> propón el autodiagnóstico a otra persona de tu departamento o ciclo (por ejemplo, quien da Lengua en tu mismo curso). Comparad resultados e itinerarios y anotad en qué competencia podéis ayudaros.</p>
+<p><strong>Para pensar:</strong> ¿en qué afirmación dudaste más entre "sí" y "a medias", y qué dice eso de tu práctica? ¿Qué competencia te gustaría ver subir en tu portafolio al terminar el curso?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.54675/ZJTE2084">AI competency framework for teachers</a> — UNESCO, 2024.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-0-3" data-leccion="leccion-0-3" data-numero="0.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 0.3</p><h2>Tu primera victoria (hoy) y tu problema de aula</h2><button type="button" class="check" data-progreso="modulo-00#leccion-0-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Ese correo a familias que llevas dos días posponiendo puede estar hecho antes de que termine esta lección. La mejor forma de quitarte el miedo a la IA es ganarle una batalla pequeña hoy. Vas a abrir una herramienta, pegar un prompt ya preparado y resolver una tarea real de esta semana. Después, con esa confianza, escribirás el problema de aula que guiará todo el curso.</p>
+<h3>Tu victoria rápida, en 15 minutos</h3>
+<p>Elige una de estas dos tareas (o las dos, si te animas):</p>
+<ol>
+<li><strong>Un email a familias</strong> (excursión, aviso, recordatorio).</li>
+<li><strong>Una ficha sencilla</strong> (un repaso, una actividad de inicio, unas preguntas de comprensión).</li>
+</ol>
+<p>Sigue estos pasos:</p>
+<ol>
+<li>Abre una herramienta de IA gratuita (ChatGPT, Gemini o Claude; cualquiera sirve).</li>
+<li>Copia el prompt de abajo y rellena las partes entre llaves <code>{}</code>.</li>
+<li>Lee la respuesta. ¿Suena a ti? ¿Falta algo? Si no te convence, añade una frase: "hazlo más breve" o "cambia el tono a más cercano".</li>
+<li>Guarda el resultado y anota cuánto has tardado.</li>
+</ol>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Correo a familias (victoria rápida)</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Eres tutor o tutora de {curso y grupo} en {nombre del centro}. Escribe un correo a las familias sobre {tema: por ejemplo, la excursión del viernes}.
+
+CONTEXTO
+- Fecha y hora: {fecha y hora}.
+- Qué necesitan saber: {qué llevar, punto de encuentro, coste, autorización}.
+- Tono: cercano, claro y breve. Nada de lenguaje administrativo.
+
+TAREA
+Escribe un correo de {120-150} palabras con asunto, saludo, tres puntos clave y una despedida. Al final, añade una línea pidiendo confirmación de asistencia.</code></pre></div>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Ficha de repaso (victoria rápida)</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como docente de {materia} de {curso}. Diseña una ficha de repaso de 10 minutos sobre {tema}.
+
+TAREA
+Incluye: 1) un recordatorio de 3 líneas del concepto clave; 2) dos preguntas fáciles para calentar; 3) una pregunta que haga pensar; 4) una actividad breve para hacer en parejas.
+
+FORMATO
+Tabla o lista numerada, en lenguaje claro para {curso}. No incluyas la solución dentro de la ficha: ponla al final, aparte.</code></pre></div>
+<h3>Verifica lo que salió (2 minutos)</h3>
+<p>La regla de oro del curso, desde la primera práctica: <strong>la IA propone, tú decides.</strong> Antes de usar lo que generaste, hazte tres preguntas:</p>
+<ol>
+<li>¿Los datos son correctos? (fechas, nombres del centro, importes).</li>
+<li>¿El tono es el mío o suena a robot? Ajusta una frase si hace falta.</li>
+<li>¿Falta algo que solo tú sabes de tu grupo? Añádelo a mano.</li>
+</ol>
+<p>Si algo no encaja, no rehagas todo: corrige tú ese trozo. Ahorrar el 80 % del trabajo ya es ganar.</p>
+<h3>Tu problema de aula (Artefacto 0, parte 2)</h3>
+<p>Ahora la pieza más importante del módulo. Todo tu proyecto del curso parte de un problema real. No puede ser "quiero usar IA": tiene que ser algo que hoy te cuesta tiempo, esfuerzo o calidad. Responde a estas tres preguntas:</p>
+<table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Ejemplo concreto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Qué me quita tiempo o me sale peor de lo que me gustaría?</td>
+<td>"Preparar tres niveles de una misma actividad me lleva el doble de tiempo del que tengo."</td>
+</tr>
+<tr>
+<td>¿A quién afecta?</td>
+<td>"A mi grupo de 4º, sobre todo a los que necesitan apoyo extra."</td>
+</tr>
+<tr>
+<td>¿Cómo sabré que ha mejorado?</td>
+<td>"Si tardo menos de 30 minutos en preparar la actividad y el alumnado la hace sin ayuda constante."</td>
+</tr>
+</tbody>
+</table>
+<p>Escríbelo en tres líneas, con esos tres datos. Ese problema es el punto de partida de los nueve módulos: cada reto construye una pieza para resolverlo.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>¿Cuál de estos dos problemas sirve para guiar el curso?
+A) "Quiero aprender a usar ChatGPT para corregir redacciones."
+B) "Corregir 50 redacciones de 2º de ESO me lleva cada trimestre un fin de semana entero, y mi feedback llega tarde a los que más lo necesitan."</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>El B. El A empieza por la herramienta y no dice qué duele, a quién ni cómo sabrás que mejora. El B nombra el tiempo y a los afectados, y apunta a la mejora: que el feedback llegue antes. Solo le falta concretar cómo lo medirás, por ejemplo "devolver cada redacción en menos de una semana".</p></details></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El problema de una docente de Educación Física</p><div class="bloque__cuerpo"><p>Problema: "Preparar una misma sesión de lanzamientos en tres niveles de dificultad me lleva el doble del tiempo que dar la clase. Afecta a mi grupo de 6º, donde conviven tres niveles motrices muy distintos. Sabré que ha mejorado cuando prepare la sesión en menos de 30 minutos y cada alumno trabaje en su nivel sin que yo tenga que reexplicar tres veces."</p>
+<p>Este problema no menciona ninguna herramienta. Por eso es bueno: es un problema docente real, y la IA es una posible ayuda, no el objetivo. Todo el curso de esta docente irá a resolver esa tarea concreta.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Comunitat Valenciana: formación que arranca en una tarea propia</p><div class="bloque__cuerpo"><p>La Conselleria de Educación valenciana organiza su estrategia de IA en tres piezas: una formación básica común de 10 horas para 82.000 docentes, formación adaptada por etapas y un CEFIRE específico de IA. El principio que aplica es el mismo que este módulo: alfabetizar primero con utilidad concreta y después especializar. La lección transferible a tu aula es empezar por una tarea real de tu semana —como la victoria de esta lección— y no por un catálogo de herramientas.</p>
+<p>Más información: <a href="https://comunica.gva.es/es/detalle?id=415733735&amp;site=373430869">Comunitat Valenciana: macroformación en IA</a> — Generalitat Valenciana, octubre de 2026.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Haz tu victoria y escribe tu problema</p><div class="bloque__cuerpo"><p>Duración: 20 minutos.</p>
+<ol>
+<li>Ejecuta la victoria rápida (email o ficha) y anota cuánto tardaste.</li>
+<li>Verifica el resultado con las tres preguntas y corrige lo que haga falta.</li>
+<li>Escribe tu problema de aula con las tres preguntas de la tabla.</li>
+<li>Guarda juntos: tu autodiagnóstico (lección 0.2), tu victoria y tu problema. Son el Artefacto 0 completo.</li>
+</ol>
+<p>Entregable: tu problema de aula en tres líneas + la evidencia de tu primera victoria.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Empezar por la herramienta en vez de por el problema</p><div class="bloque__cuerpo"><p>El error clásico es abrir una app y preguntarse "¿qué hago con esto?". Se acaba generando cosas que no necesitas y concluyendo que la IA no sirve. El orden correcto es el inverso: primero tu problema, luego la herramienta que lo alivia. Por eso el curso te pide el problema antes que ninguna lista de herramientas.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Tu problema es el motor del curso</p><div class="bloque__cuerpo"><p>Nueve módulos, un solo objetivo: que tu problema de aula deje de robarte tiempo. Cuando en el módulo 5 o el 7 te pierdas entre agentes y tamaños de efecto, vuelve a las tres líneas de tu problema. Si una herramienta no ayuda a resolverlas, no la necesitas.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> envía de verdad el correo o reparte la ficha que generaste hoy. Anota en una línea si alguien (familia o alumnado) notó la diferencia.</p>
+<p><strong>Esta semana:</strong> lee tu problema de aula a una persona de confianza del centro, por ejemplo tu compañera de FP o de Infantil. Pídele que te diga qué no se entiende y corrige esa línea.</p>
+<p><strong>Para pensar:</strong> ¿cuánto tiempo real te ahorró la victoria rápida, contando la revisión? Si dentro de nueve meses tu problema estuviera resuelto, ¿qué anotarías en tu portafolio como prueba?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.54675/ZJTE2084">AI competency framework for teachers</a> — UNESCO, 2024.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-4"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li><strong>La IA es una herramienta, no un oráculo.</strong> Redacta bien y conoce mal tu contexto: tu trabajo es darle el contexto y revisar lo que devuelve.</li>
+<li><strong>El curso se hace en ciclo de tres tiempos.</strong> Estudiar, hacer un reto y reflexionar. No es para mirar: es para hacer.</li>
+<li><strong>Todo el curso resuelve tu problema.</strong> Lo escribes aquí, en el módulo 0, y cada módulo le añade una pieza.</li>
+<li><strong>El autodiagnóstico es tu línea de salida.</strong> Guardas la fecha y el número de "sí" para comparar al final.</li>
+<li><strong>La primera victoria importa.</strong> Una tarea pequeña resuelta hoy vale más que toda la teoría junta.</li>
+<li><strong>La IA propone, tú decides.</strong> Desde la primera práctica: verifica datos, tono y lo que solo tú sabes de tu grupo.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He escrito en una línea qué espero del curso y en otra qué me frena.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He respondido las 15 afirmaciones del autodiagnóstico UNESCO.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He anotado mi número de "sí" y la fecha.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He elegido mi itinerario y sé por qué.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He hecho mi primera victoria (email o ficha) y he medido el tiempo.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He verificado el resultado con las tres preguntas.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He escrito mi problema de aula con las tres preguntas (qué me quita tiempo, a quién afecta, cómo sabré que mejora).</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo guardado el Artefacto 0 completo (autodiagnóstico + victoria + problema).</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Ya tienes un problema y una primera victoria. Pero queda una pregunta incómoda: si la herramienta te escribió un buen correo, ¿por qué otras veces inventa un dato con total seguridad? Mientras no sepas responderla, dependerás de la suerte. El módulo 1 te explica, sin fórmulas, cómo funciona un modelo de lenguaje, qué diferencia hay entre un chatbot, un copiloto y un agente, y cuáles son sus siete límites. Acabarás eligiendo, con criterio, los dos o tres modelos que usarás en tu ecosistema.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-5"><h2>Reto de transferencia</h2><p>Cierras el punto de partida entregando el primer artefacto de tu portafolio: tu autodiagnóstico y tu problema de aula. Es la base sobre la que se montará todo lo demás.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 0 · Tu autodiagnóstico y tu problema de aula</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> un documento con (1) el resultado de tu autodiagnóstico UNESCO con fecha y (2) tu problema de aula en tres líneas.</p>
+<p><strong>Cómo se hace:</strong> 1) Responde las 15 afirmaciones de la lección 0.2 y anota tu número de "sí". 2) Elige itinerario. 3) Haz la victoria rápida de la lección 0.3 y verifícala. 4) Escribe tu problema con las tres preguntas (qué me quita tiempo / a quién afecta / cómo sabré que mejora).</p>
+<p><strong>Pruébalo en tu aula:</strong> la victoria rápida es una tarea real de tu semana; úsala de verdad.</p>
+<p><strong>Criterio de logro:</strong> el problema formulado incluye contexto, afectados y evidencia de partida (cómo sabrás que ha mejorado).</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué descubriste en el autodiagnóstico que no esperabas? ¿qué te sorprendió de la primera victoria (tiempo, calidad, tono)? ¿qué precisarás de tu problema cuando empieces a trabajar en él?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-6"><h2>Evaluación del módulo</h2><p>Seis preguntas para comprobar que has entendido el punto de partida. Son sencillas y aplicadas: si fallas alguna, vuelve a la lección.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m00" data-total="6"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="curso.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Mapa del curso</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-01.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Fundamentos: la IA que ha llegado al aula</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

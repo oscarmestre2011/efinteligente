@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación del curso · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Cómo se supera el curso: portafolio de transferencia (50 %), proyecto final (35 %, con la rúbrica 5×4) y examen final (15 %, como verificación de conceptos), más la evaluación formativa.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-recurso pagina-evaluacion">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Recursos</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Evaluación del curso</span></nav>
+<header class="cabecera-pagina cabecera-pagina--simple"><div class="contenedor"><p class="cabecera-pagina__kicker">Evaluación · Portafolio, proyecto y examen</p><h1>Evaluación del curso</h1><p class="cabecera-pagina__desc">Cómo se supera el curso: portafolio de transferencia (50 %), proyecto final (35 %, con la rúbrica 5×4) y examen final (15 %, como verificación de conceptos), más la evaluación formativa.</p></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="En esta página"><p class="toc__titulo">En esta página</p><ol class="toc__lista"><li><a href="#sec-como-se-evalua-el-curso-0">Cómo se evalúa el curso</a></li><li><a href="#sec-portafolio-de-transferencia-50-1">Portafolio de transferencia (50 %)</a></li><li><a href="#sec-proyecto-final-35-2">Proyecto final (35 %)</a></li><li><a href="#sec-examen-final-15-3">Examen final (15 %)</a></li><li><a href="#sec-rubrica-del-proyecto-final-4">Rúbrica del proyecto final</a></li><li><a href="#sec-antes-de-empezar-el-examen-6">Antes de empezar el examen</a></li></ol></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-como-se-evalua-el-curso-0"><h2>Cómo se evalúa el curso</h2><p>El curso no expide un título oficial: te ayuda a saber si de verdad has adquirido el criterio para
+usar la IA en tu aula. La evaluación se reparte en tres piezas, y cada una mide una cosa distinta:</p>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Peso</th>
+<th>Qué mide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Portafolio de transferencia</strong></td>
+<td>50 %</td>
+<td>Que has convertido cada módulo en un artefacto real de tu aula</td>
+</tr>
+<tr>
+<td><strong>Proyecto final</strong></td>
+<td>35 %</td>
+<td>Que sabes ensamblar un ecosistema completo y defenderlo</td>
+</tr>
+<tr>
+<td><strong>Examen final</strong></td>
+<td>15 %</td>
+<td>Que recuerdas y aplicas los conceptos clave</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Criterio de superación</p><div class="bloque__cuerpo"><p>Para considerar el curso aprovechado: <strong>portafolio completo</strong> (7 o más artefactos en nivel 2 o
+superior), <strong>proyecto final en nivel 3 o superior</strong> en los cinco criterios de la rúbrica y
+<strong>80 % o más en el examen final</strong>. No es una nota: es una garantía de que puedes tomar decisiones
+profesionales con criterio.</p></div></aside></section>
+<section class="seccion" id="sec-portafolio-de-transferencia-50-1"><h2>Portafolio de transferencia (50 %)</h2><p>Es la pieza con más peso porque es la única que demuestra transferencia: no que sabes hablar de
+IA, sino que la has usado con tu grupo. Reúne 9 artefactos, uno por módulo (del M0 al M8), cada
+uno con su reflexión. Te autoevalúas con una mini-rúbrica de tres niveles por artefacto. Todo el
+sistema, la tabla de artefactos y las dos revisiones entre pares están en la
+<a href="portafolio.html">página del portafolio</a>.</p></section>
+<section class="seccion" id="sec-proyecto-final-35-2"><h2>Proyecto final (35 %)</h2><p>En el módulo 8 ensamblas tu ecosistema de aula con IA y lo defiendes en cinco minutos. Se evalúa
+con la rúbrica 5×4 de abajo: para superarlo necesitas nivel 3 o superior en los cinco criterios.</p></section>
+<section class="seccion" id="sec-examen-final-15-3"><h2>Examen final (15 %)</h2><p>Es la pieza con menos peso porque solo verifica conceptos. Son 35-40 preguntas (30 de test y 8
+casos prácticos) con corrección inmediata y explicación de cada fallo. Puedes repetirlo cuantas
+veces quieras; se guarda tu mejor resultado en este navegador. El 80 % es la referencia
+recomendada para darlo por superado.</p></section>
+<section class="seccion" id="sec-rubrica-del-proyecto-final-4"><h2>Rúbrica del proyecto final</h2><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Nivel 1 · Inicial</th>
+<th>Nivel 2 · En desarrollo</th>
+<th>Nivel 3 · Competente</th>
+<th>Nivel 4 · Experto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Problema y contexto</strong></td>
+<td>El proyecto no parte de un problema real o no describe el contexto.</td>
+<td>Describe el problema, pero sin datos ni destinatarios concretos.</td>
+<td>Problema real bien definido, con contexto, destinatarios y evidencia de partida.</td>
+<td>Además, anticipa riesgos y define qué significaría fracasar.</td>
+</tr>
+<tr>
+<td><strong>Diseño pedagógico</strong></td>
+<td>Usa la IA sin relación con objetivos ni criterios curriculares.</td>
+<td>Relaciona la IA con objetivos, pero sin alineación explícita con criterios de evaluación.</td>
+<td>Alineación explícita con competencias y criterios; el diseño explica por qué la IA aporta valor.</td>
+<td>Rediseña tareas y evaluación auténtica; anticipa efectos en el aprendizaje.</td>
+</tr>
+<tr>
+<td><strong>Herramientas y flujos</strong></td>
+<td>Enumera herramientas sin criterio.</td>
+<td>Usa herramientas adecuadas pero sin justificar coste, privacidad o alternativa.</td>
+<td>Stack justificado (máximo 3 herramientas + 1 automatización) con criterios y límites.</td>
+<td>Incluye plan B, alternativas gratuitas/locales y criterios de salida por coste o dependencia.</td>
+</tr>
+<tr>
+<td><strong>Datos, legalidad y ética</strong></td>
+<td>No contempla RGPD, menores ni política de centro.</td>
+<td>Menciona el RGPD de forma genérica, sin decisiones concretas.</td>
+<td>Decide con criterio legal (base jurídica, anonimización, DPIA si aplica) y lo documenta.</td>
+<td>Añade política de uso, registro, transparencia y evaluación de sesgos.</td>
+</tr>
+<tr>
+<td><strong>Evaluación del impacto</strong></td>
+<td>No plantea cómo saber si funciona.</td>
+<td>Menciona indicadores sin línea base ni comparación.</td>
+<td>Diseña un piloto con indicadores, línea base, ética y criterios de parada.</td>
+<td>Incorpora resultados parciales, revisión de sesgos y plan de escalado por fases.</td>
+</tr>
+</tbody>
+</table></section>
+<section class="seccion" id="sec-evaluacion-formativa-5"><h2>Evaluación formativa</h2><p>Además de las tres piezas, el curso te acompaña mientras avanzas. Al final de cada módulo hay un
+quiz de repaso que corrige sobre la marcha. Y en dos momentos, tras el módulo 3 y tras el módulo
+6, haces una revisión entre pares de tu portafolio. El protocolo es siempre el mismo, en tres
+pasos:</p>
+<ol>
+<li><strong>Leo tu artefacto.</strong> El par lo revisa con la mini-rúbrica delante.</li>
+<li><strong>Te digo una fortaleza y una mejora.</strong> Siempre una de cada, apoyadas en la rúbrica.</li>
+<li><strong>Decides qué cambias.</strong> La decisión es tuya; el par no corrige por ti.</li>
+</ol>
+<p>La evaluación formativa no puntúa: existe para que llegues a la final con los artefactos ya
+revisados.</p></section>
+<section class="seccion" id="sec-antes-de-empezar-el-examen-6"><h2>Antes de empezar el examen</h2><ul>
+<li>Anota las preguntas falladas y <strong>vuelve a la lección</strong> correspondiente. El examen indica el
+  módulo de cada pregunta.</li>
+<li>No busques la respuesta en la IA: el examen entrena <em>tu</em> criterio. Si necesitas buscar, hazlo
+  en las lecciones del curso.</li>
+<li>Repite el examen hasta llegar al 80 %. Sin prisa: lo importante es entender los fallos.</li>
+</ul>
+<div id="mount-quiz-final" class="montaje" data-montaje="examen"><noscript>Activa JavaScript para hacer el examen.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="glosario.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Glosario de IA para docentes</span></a><a class="paginacion__enlace paginacion__enlace--der" href="plan-90-dias.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Plan de 90 días para implantar la IA en el centro</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

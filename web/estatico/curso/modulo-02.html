@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Marco legal y ético: qué puedes y qué no puedes hacer · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Qué obliga el AI Act, qué exige el RGPD con menores, qué recomienda UNESCO y cómo redactar la política de IA de tu centro.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 2</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 2 · Básico-Intermedio · 5 h</p><h1>Marco legal y ético: qué puedes y qué no puedes hacer</h1><p class="cabecera-pagina__desc">Qué obliga el AI Act, qué exige el RGPD con menores, qué recomienda UNESCO y cómo redactar la política de IA de tu centro.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Situar cualquier uso de IA en una de las tres capas: RGPD, transparencia y alfabetización, alto riesgo.</li><li>Decidir con criterio legal si una herramienta puede usarse con menores y con qué datos.</li><li>Aplicar el marco UNESCO y la normativa española y valenciana a una tarea real.</li><li>Redactar una política de IA de centro y un checklist de uso seguro.</li></ul><div class="cabecera-pagina__meta"><span class="chip">5 lecciones</span><span class="chip">9340 palabras</span><span class="chip">Test de 9 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-2-1" data-toc="leccion-2-1"><span class="toc__num">2.1</span>El AI Act explicado a un docente</a></li><li><a href="#leccion-2-2" data-toc="leccion-2-2"><span class="toc__num">2.2</span>RGPD, datos de menores y configuraciones seguras</a></li><li><a href="#leccion-2-3" data-toc="leccion-2-3"><span class="toc__num">2.3</span>UNESCO y la brújula ética global</a></li><li><a href="#leccion-2-4" data-toc="leccion-2-4"><span class="toc__num">2.4</span>España y Comunitat Valenciana: normas, competencia digital y autoría</a></li><li><a href="#leccion-2-5" data-toc="leccion-2-5"><span class="toc__num">2.5</span>Política de IA del centro y checklist legal</a></li><li><a href="#sec-cierre-del-modulo-6" data-toc="sec-cierre-del-modulo-6"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-7" data-toc="sec-reto-de-transferencia-7"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-8" data-toc="sec-evaluacion-del-modulo-8"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-02"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 5 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Imagina esta queja de una familia: un profesor ha corregido la redacción de su hijo con una herramienta de IA y la ha subido con nombre y apellidos. La familia pregunta tres cosas. ¿Qué contrato hay con el proveedor? ¿Dónde se han procesado los datos? ¿Quién dio el visto bueno? Nadie en el centro sabe responder. El debate no era tecnológico: era jurídico y organizativo. La herramienta funcionaba; el centro no tenía marco.</p>
+<p>Este módulo responde a la pregunta más útil que puede hacerse un docente en octubre de 2026: «¿qué puedo hacer hoy sin arriesgarme?». La respuesta no es un sí ni un no, sino un mapa de tres capas. En la primera está el RGPD, que nunca se ha retrasado y que concentra hoy el riesgo real. En la segunda, las obligaciones del AI Act que ya están vivas: prohibiciones, transparencia y alfabetización en IA. En la tercera, las obligaciones de alto riesgo, que se aplicarán a la educación el 2 de diciembre de 2027 y que conviene ir preparando.</p>
+<p>El módulo combina norma, ética y práctica. Aprenderás qué es un sistema de alto riesgo y qué no, cuándo hay que hacer una evaluación de impacto, qué datos de menores no deben salir del centro, qué dice la UNESCO sobre edad y validación humana, y cómo se traduce todo eso en una política de centro de una página. Terminarás con dos entregables: un checklist legal y un anexo de política de IA listo para llevar a tu Plan Digital de Centro.</p>
+<table>
+<thead>
+<tr>
+<th>Lección</th>
+<th>Pregunta que responde</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1 El AI Act explicado a un docente</td>
+<td>¿Qué obliga ya y qué se aplica en 2027?</td>
+<td>Clasificación de cinco herramientas por riesgo</td>
+</tr>
+<tr>
+<td>2.2 RGPD, menores y configuraciones seguras</td>
+<td>¿Qué no puedo pegar y con qué base jurídica?</td>
+<td>DPIA exprés de una tarea</td>
+</tr>
+<tr>
+<td>2.3 UNESCO y la brújula ética global</td>
+<td>¿Qué criterios éticos son reconocibles en España?</td>
+<td>Auditoría ética de una herramienta</td>
+</tr>
+<tr>
+<td>2.4 España y Comunitat Valenciana</td>
+<td>¿Cómo encajan MRCDD, LOMLOE, Decreto 96/2026 y autoría?</td>
+<td>Tarea rediseñada con declaración de uso</td>
+</tr>
+<tr>
+<td>2.5 Política de IA del centro y checklist</td>
+<td>¿Cómo lo dejo por escrito y lo explico a las familias?</td>
+<td>Anexo de una página + checklist de 20 preguntas</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Tres capas, tres plazos</p><div class="bloque__cuerpo"><p>RGPD: ya. Prohibiciones, transparencia y alfabetización del AI Act: ya. Obligaciones de alto riesgo para educación: 2 de diciembre de 2027. Confundir las capas lleva al error más común, que es creer que no hay obligaciones porque el reglamento más famoso aún no se aplica por completo.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>Ética de la IA</strong> del <a href="https://doi.org/10.54675/ZJTE2084">AI Competency Framework for Teachers (UNESCO, 2024)</a>, en nivel <strong>Profundizar</strong>. Aquí significa que no te limitas a "no hacer cosas raras": evalúas los riesgos, decides con base jurídica y documentas por escrito cada uso de IA con menores.</p></div></aside>
+<p>Una advertencia antes de empezar: este módulo no sustituye a tu delegado de protección de datos ni a la inspección educativa. Te da criterio, vocabulario y una checklist para que las preguntas que lleves a esas personas sean las correctas. En la lección 2.5 encontrarás los 20 puntos que conviene tener resueltos antes de usar una herramienta con alumnado. Si quieres ampliar, el <a href="catalogo-herramientas.html">Catálogo de herramientas</a> y la página de <a href="recursos.html">Recursos</a> del curso recogen materiales y normativa comentada.</p></section>
+<section class="leccion" id="leccion-2-1" data-leccion="leccion-2-1" data-numero="2.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 2.1</p><h2>El AI Act explicado a un docente</h2><button type="button" class="check" data-progreso="modulo-02#leccion-2-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>En el mismo claustro has oído «la ley europea no afecta a los coles» y «la ley europea lo prohíbe todo». Las dos frases hablan del Reglamento europeo de inteligencia artificial, aprobado en 2024, y ninguna es cierta. Hay obligaciones que ya están en vigor y otras que llegarán en 2027. Tú necesitas saber en cuál de las dos cae cada decisión que tomas.</p>
+<h3>Qué es y por qué te afecta aunque no programes</h3>
+<p>El Reglamento (UE) 2024/1689, conocido como AI Act, entró en vigor el 1 de agosto de 2024. No regula la tecnología en abstracto: regula <strong>sistemas de IA</strong> según el riesgo que generan para las personas. Un sistema es un producto con una finalidad prevista; el mismo modelo puede ser inocuo en una aplicación y de alto riesgo en otra. Por eso la pregunta clave no es «¿qué modelo uso?» sino «¿para qué lo uso y qué decide?».</p>
+<p>Te afecta porque el reglamento distingue entre <strong>proveedores</strong> (quienes desarrollan y ponen en el mercado el sistema) y <strong>responsables del despliegue</strong> (quienes lo usan profesionalmente). Un centro educativo no es proveedor cuando usa una herramienta comercial, pero sí es responsable del despliegue y tiene obligaciones.</p>
+<h3>El calendario real a octubre de 2026</h3>
+<p>El calendario cambió en julio de 2026. El Reglamento (UE) 2026/1744, el «Ómnibus de IA», se publicó en el DOUE el 24 de julio y entró en vigor el 27 de julio. Retrasó el alto riesgo, pero no las obligaciones que más te tocan.</p>
+<table>
+<thead>
+<tr>
+<th>Obligación</th>
+<th>Fecha de aplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prohibiciones del artículo 5</td>
+<td>2 de febrero de 2025</td>
+</tr>
+<tr>
+<td>Alfabetización en IA del artículo 4</td>
+<td>2 de febrero de 2025</td>
+</tr>
+<tr>
+<td>Obligaciones de proveedores de modelos de uso general (GPAI)</td>
+<td>2 de agosto de 2025</td>
+</tr>
+<tr>
+<td>Transparencia del artículo 50: sistemas nuevos</td>
+<td>2 de agosto de 2026</td>
+</tr>
+<tr>
+<td>Transparencia del artículo 50: sistemas ya comercializados</td>
+<td>2 de diciembre de 2026</td>
+</tr>
+<tr>
+<td>Alto riesgo del anexo III (incluye educación)</td>
+<td>2 de diciembre de 2027</td>
+</tr>
+<tr>
+<td>Alto riesgo del anexo I (productos regulados)</td>
+<td>2 de agosto de 2028</td>
+</tr>
+</tbody>
+</table>
+<p>La consecuencia práctica: en octubre de 2026 ya hay obligaciones de alfabetización y transparencia, y todavía no las de alto riesgo. Formar al claustro en IA no es una actividad de innovación: es una obligación del artículo 4.</p>
+<h3>Educación: cuatro supuestos de alto riesgo</h3>
+<p>El anexo III considera de alto riesgo los sistemas de IA que se usan para: (1) decidir el acceso o la asignación a centros y programas educativos; (2) evaluar resultados de aprendizaje, incluidos los que orientan el proceso; (3) valorar el nivel educativo adecuado de una persona; (4) vigilar conductas prohibidas durante los exámenes. La finalidad manda, no la marca.</p>
+<table>
+<thead>
+<tr>
+<th>Caso de aula</th>
+<th>¿Alto riesgo?</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chatbot que ayuda a redactar una programación</td>
+<td>No</td>
+<td>No decide ni evalúa sobre personas</td>
+</tr>
+<tr>
+<td>Generador de rúbricas que revisa el docente</td>
+<td>No</td>
+<td>La decisión final es humana</td>
+</tr>
+<tr>
+<td>Corrector automático que pone nota y condiciona el expediente</td>
+<td>Sí</td>
+<td>Evalúa resultados de aprendizaje</td>
+</tr>
+<tr>
+<td>Sistema de vigilancia de exámenes con cámara</td>
+<td>Sí</td>
+<td>Vigila conducta prohibida</td>
+</tr>
+<tr>
+<td>Herramienta de admisión o de recomendación de itinerario</td>
+<td>Sí</td>
+<td>Decide acceso o nivel educativo</td>
+</tr>
+<tr>
+<td>Detector de emociones del alumnado para «medir atención»</td>
+<td>Prohibido</td>
+<td>Práctica prohibida del artículo 5</td>
+</tr>
+</tbody>
+</table>
+<p>El último caso es el menos conocido y el más claro: el reconocimiento de emociones en centros educativos está prohibido desde febrero de 2025. No es alto riesgo; está directamente vetado.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Un colegio usa el mismo chatbot para dos cosas. La maestra de 3.º de Primaria redacta con él la circular de la fiesta de Navidad. La jefatura de estudios le pide que ordene al alumnado de 4.º para decidir quién entra en el programa de refuerzo. ¿Tienen el mismo nivel de riesgo?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>No. La circular no decide nada sobre personas: no es alto riesgo. Asignar alumnado a un programa educativo es uno de los cuatro supuestos del anexo III. El modelo es el mismo; cambia la finalidad, y la finalidad manda.</p></details></div></aside>
+<h3>Obligaciones del centro y del docente</h3>
+<p>Como responsable del despliegue, el centro debe usar el sistema conforme a las instrucciones del proveedor, garantizar supervisión humana, cuidar la calidad de los datos de entrada, conservar registros cuando proceda y vigilar la aparición de riesgos. Si despliega un sistema de alto riesgo, además tendrá que hacer una <strong>evaluación de impacto en derechos fundamentales</strong> (FRIA, artículo 27), que es la figura legal más cercana al director o al coordinador TIC. El proveedor, por su parte, asume el marcado CE, la documentación técnica y la evaluación de conformidad.</p>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Las sanciones no son teóricas</p><div class="bloque__cuerpo"><p>El artículo 99 del AI Act permite multas de hasta 35 millones de euros o el 7 % del volumen de negocio mundial por infringir las prohibiciones; hasta 15 millones o el 3 % por incumplir otras obligaciones, y hasta 7,5 millones o el 1 % por dar información incorrecta (Reglamento (UE) 2024/1689). Las cuantías se aplican a proveedores y responsables del despliegue, no solo a las grandes tecnológicas.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Proveedor, responsable del despliegue y la frontera difusa</p><div class="bloque__cuerpo"><p>Si usas una herramienta comercial, el proveedor es el desarrollador y tú eres responsable del despliegue. Pero si construyes tu propio asistente con una API y lo publicas para otros centros, puedes pasar a ser proveedor y asumir obligaciones del artículo 16. Usar no es lo mismo que poner en el mercado. Esa frontera es la que conviene tener clara antes de compartir un asistente casero.</p></div></aside>
+<h3>Lo que el AI Act no dice</h3>
+<p>No dice que la IA esté prohibida en educación. No regula metodología, ni evaluación educativa, ni debe sustituir al RGPD. Tampoco prohíbe usar ChatGPT en el aula. Lo que hace es clasificar sistemas por finalidad, imponer transparencia y reservar las obligaciones más exigentes para los usos que deciden sobre personas.</p>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Lo que ya está vivo</p><div class="bloque__cuerpo"><p>Mientras esperas a 2027, ya hay tres obligaciones en vigor: no usar prácticas prohibidas (como el reconocimiento de emociones en el aula), garantizar la alfabetización en IA del claustro y avisar de que se interactúa con una IA. El RGPD, además, nunca se retrasó.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El detector de atención que no se puede usar</p><div class="bloque__cuerpo"><p>Un instituto propone instalar una cámara que analiza expresiones faciales para medir la atención del alumnado durante los exámenes. La idea suena pedagógica, pero es una práctica prohibida: reconocimiento de emociones en un centro educativo (artículo 5). La alternativa legal y educativa es otra: observación docente, autorregistro del alumnado y una encuesta de clima de aula. El centro no necesita el sistema; necesita datos que pueda justificar y explicar.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Creer que el AI Act se aplica «todo en 2027»</p><div class="bloque__cuerpo"><p>El retraso afecta al alto riesgo, no a todo el reglamento. Las prohibiciones, la alfabetización y la transparencia ya están en vigor, y el RGPD nunca se ha retrasado. El error contrario, creer que la educación es una práctica prohibida, también es frecuente: la educación es un sector de alto riesgo en cuatro supuestos, no una actividad vetada.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Clasifica cinco herramientas de tu centro</p><div class="bloque__cuerpo"><p>Duración: 25 minutos. Entregable: una tabla de cinco filas.
+1. Elige cinco herramientas de IA que se usen o se quieran usar en tu centro.
+2. Para cada una, anota: finalidad prevista, qué decide sobre personas, si condiciona una evaluación o un acceso, y si vigila conducta.
+3. Clasifícala en: no alto riesgo, alto riesgo del anexo III, o práctica prohibida.
+4. Añade una columna con la medida que tomarías antes de usarla en el aula.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> pregunta en tu centro quién se encarga de la alfabetización en IA del claustro que exige el artículo 4. Anota la respuesta, aunque sea «nadie».</p>
+<p><strong>Esta semana:</strong> elige la herramienta de tu problema de aula del módulo 0 y escribe su finalidad en una frase. Por ejemplo, un profesor de Matemáticas de ESO: «genera ejercicios; no pone notas». Será el punto de partida de tu Artefacto 2.</p>
+<p><strong>Para pensar:</strong> ¿alguna herramienta de tu centro decide o condiciona algo sobre tu alumnado sin que lo hayas notado? ¿Qué pregunta sobre el AI Act anotarías en tu portafolio para llevar al equipo directivo?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">Reglamento (UE) 2024/1689 (AI Act)</a> — EUR-Lex, 2024.</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202601744">Reglamento (UE) 2026/1744 (Ómnibus de IA)</a> — EUR-Lex, DOUE 24-07-2026.</li>
+<li><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_25_2718">Digital Omnibus: paquete normativo</a> — Comisión Europea, 2025-2026.</li>
+<li><a href="https://www.europarl.europa.eu/pdfs/news/expert/2026/6/press_release/20260611IPR45207/20260611IPR45207_en.pdf">AI Act: el Parlamento aprueba medidas de simplificación y la prohibición de apps «nudifier»</a> — Parlamento Europeo, 11-06-2026.</li>
+<li><a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">EU AI Omnibus enters into force</a> — White &amp; Case, 04-08-2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-2-2" data-leccion="leccion-2-2" data-numero="2.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 2.2</p><h2>RGPD, datos de menores y configuraciones seguras</h2><button type="button" class="check" data-progreso="modulo-02#leccion-2-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Son las once de la noche y quieres acabar las correcciones: pegas las redacciones en un chat, con nombres y todo. Acabas de hacer un tratamiento de datos personales. El riesgo legal que corres hoy no viene del AI Act, que en su mayor parte se aplicará en 2027. Viene del RGPD, en vigor desde 2018 y sin retrasos. Pegar un examen con nombres en un chatbot es un tratamiento de datos personales. Pegar el informe de un alumno con diagnóstico es un tratamiento de categoría especial. Ninguna de las dos cosas exige mala fe: basta con hacerlas sin base jurídica, sin informar y sin minimizar.</p>
+<h3>Los ocho conceptos que necesitas</h3>
+<p>El RGPD (Reglamento General de Protección de Datos) se entiende con un vocabulario corto:</p>
+<table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dato personal</strong></td>
+<td>Cualquier información que identifica o permite identificar a una persona.</td>
+</tr>
+<tr>
+<td><strong>Categoría especial</strong></td>
+<td>La que revela salud, origen étnico, ideología, religión, orientación sexual o datos biométricos.</td>
+</tr>
+<tr>
+<td><strong>Base jurídica</strong></td>
+<td>La razón legal que permite tratar el dato: obligación legal, interés público, contrato o consentimiento.</td>
+</tr>
+<tr>
+<td><strong>Minimización</strong></td>
+<td>Usar solo los datos necesarios.</td>
+</tr>
+<tr>
+<td><strong>Evaluación de impacto</strong> (DPIA)</td>
+<td>Análisis de riesgos obligatorio cuando el tratamiento entraña riesgo alto.</td>
+</tr>
+<tr>
+<td><strong>Encargado del tratamiento</strong></td>
+<td>El proveedor que trata datos por cuenta del centro.</td>
+</tr>
+<tr>
+<td><strong>Transferencias internacionales</strong></td>
+<td>Salidas de datos fuera del Espacio Económico Europeo.</td>
+</tr>
+<tr>
+<td><strong>Edad de consentimiento digital</strong></td>
+<td>En España, 14 años (artículo 7 de la LOPDGDD). En un colegio lo habitual es usar una base jurídica educativa.</td>
+</tr>
+</tbody>
+</table>
+<p>Una analogía de aula: el dato personal es como el expediente del alumno; la base jurídica, el motivo por el que puedes abrirlo.</p>
+<h3>El problema del pegado</h3>
+<p>El gesto más común es también el más arriesgado. Pegar un examen con nombres, una foto de la excursión, un audio de una tutoría o el informe psicopedagógico de un alumno genera cuatro problemas: el proveedor puede entrenar con esos datos si la configuración lo permite, puede almacenarlos en otro país, puede conservarlos más tiempo del necesario y el centro no puede demostrar la base jurídica de ese tratamiento.</p>
+<p>La regla práctica es simple: <strong>si identifica a un alumno, no sale del centro</strong>. Si la tarea es corregir, sustituye nombres por códigos. Si es adaptar, describe la necesidad funcional sin diagnóstico ni nombre. Si es generar material, usa datos ficticios. Y si necesitas el dato real, verifica antes que el proveedor es encargado de tratamiento del centro. Tienes esta regla en una hoja imprimible, con ejemplos en verde, ámbar y rojo, en el <a href="semaforo-datos.html">semáforo de datos</a>.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Un maestro de una escuela rural tiene cuatro alumnos en 5.º de Primaria. Pega en un chat: «informe trimestral del alumno de 5.º que llegó en octubre desde Rumanía y usa silla de ruedas», sin nombre. Como no hay nombre, no es un dato personal.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. Dato personal es lo que identifica o <em>permite identificar</em>. Con cuatro alumnos, esa descripción señala a uno solo, y además revela salud, que es categoría especial. Minimizar no es borrar el nombre: es quitar todo lo que no hace falta para la tarea.</p></details></div></aside>
+<h3>Proveedores: las cuatro preguntas</h3>
+<p>Antes de dar una herramienta por válida, pregunta por escrito: (1) ¿tenemos contrato de encargado del tratamiento o condiciones equivalentes? (2) ¿entrena con nuestros datos y podemos desactivarlo? (3) ¿dónde se alojan y se procesan los datos? (4) ¿cuánto tiempo los conserva y cómo se borran? Si no responde, la respuesta es no.</p>
+<p>En España, las autoridades de protección de datos publicaron el 23 de marzo de 2026 un <strong>decálogo de principios para la contratación y uso de plataformas educativas digitales</strong>, con diez puntos que van de la responsabilidad a las garantías en transferencias internacionales (AEPD, APDCAT, AVPD y CTPDA, 2026). Es la lista que debería usar tu centro antes de firmar. Además, la AEPD publicó el 18 de febrero de 2026 orientaciones sobre <strong>IA agéntica</strong> que avisan de la inyección de instrucciones (<em>prompt injection</em>), la memoria persistente, la exfiltración de datos y la pérdida de control humano.</p>
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Esto no es asesoría jurídica</p><div class="bloque__cuerpo"><p>Este módulo da criterio y vocabulario, no un dictamen. Las decisiones sobre base jurídica, encargados del tratamiento y evaluación de impacto deben consultarse con el delegado de protección de datos del centro o con la administración educativa. Cuando haya duda, la respuesta prudente es no tratar el dato.</p></div></aside>
+<h3>Doce configuraciones seguras</h3>
+<ol>
+<li>Usa la cuenta institucional del centro, nunca una cuenta personal.</li>
+<li>Desactiva el historial y el entrenamiento con tus datos cuando la herramienta lo permita.</li>
+<li>Elimina nombres, expedientes y diagnósticos antes de pegar nada.</li>
+<li>No subas fotos, audios ni vídeos de alumnado sin base jurídica y consentimiento cuando proceda.</li>
+<li>No pegues informes de salud, NEE o servicios sociales: usa descripciones funcionales.</li>
+<li>Comprueba que existe contrato de encargado del tratamiento.</li>
+<li>Verifica si hay transferencia internacional y a qué país.</li>
+<li>Revisa el plazo de conservación y borra al terminar.</li>
+<li>Activa doble factor de autenticación y no compartas credenciales.</li>
+<li>Prueba los flujos con datos sintéticos, nunca con datos reales.</li>
+<li>Avisa de que se usa IA y etiqueta las imágenes o audios sintéticos.</li>
+<li>Registra la herramienta en el Plan Digital de Centro y revoca el acceso al acabar el curso.</li>
+</ol>
+<h3>Cuatro casos resueltos</h3>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Decisión correcta</th>
+<th>Razón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corregir 30 redacciones escaneadas con nombre</td>
+<td>Sustituir nombres por códigos antes de subir y devolver la nota en local</td>
+<td>Minimización y base jurídica; el dato identificable no sale</td>
+</tr>
+<tr>
+<td>Adaptar material para un alumno con informe psicopedagógico</td>
+<td>Usar una descripción funcional sin nombre ni diagnóstico y consultar al orientador</td>
+<td>Categoría especial y principio de necesidad</td>
+</tr>
+<tr>
+<td>Publicar un vídeo con voz clonada del docente</td>
+<td>Consentimiento del docente, etiqueta de contenido sintético y revisar si aparece alumnado</td>
+<td>Derechos de imagen y transparencia</td>
+</tr>
+<tr>
+<td>App gratuita de cuestionarios que pide correos del alumnado</td>
+<td>No crear cuentas de menores sin contrato; usar alternativa sin registro</td>
+<td>El coste lo pagan los datos; sin contrato no hay garantías</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Corregir redacciones sin sacar datos del centro</p><div class="bloque__cuerpo"><p>En 3.º de ESO, la profesora de Lengua quiere una primera lectura de 30 redacciones. Pasos: (1) escanea sin nombres, con un código por alumno; (2) pide al modelo que señale errores de cohesión y ortografía con la rúbrica del departamento; (3) revisa ella misma, porque la nota es suya; (4) devuelve la corrección con el nombre en papel. El dato identificable nunca salió del centro y la decisión final sigue siendo humana.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">«Con el consentimiento de las familias vale cualquier uso»</p><div class="bloque__cuerpo"><p>El consentimiento no es la única base jurídica y no siempre es válido en una relación de autoridad como la escolar. Tampoco cubre un tratamiento que no se ha explicado ni una transferencia internacional no informada. La base habitual en un centro es el interés público o la obligación legal educativa, con información clara a las familias. Y el consentimiento nunca convierte en lícito un dato de categoría especial que no hace falta.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">DPIA exprés de una tarea real</p><div class="bloque__cuerpo"><p>Duración: 30 minutos. Entregable: una ficha de una página.
+1. Elige una tarea tuya con IA y datos de alumnado.
+2. Rellena: finalidad, datos que entran (¿identificables? ¿categoría especial?), base jurídica, dónde se procesan, conservación, riesgo y medida para reducirlo.
+3. Decide: se hace así, se hace con anonimización o no se hace.
+4. Si es «no se hace», escribe la alternativa sin IA. También es un entregable.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Revisión previa antes de pegar datos</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como delegado de protección de datos de un centro educativo. Te voy a describir una tarea con IA y quiero que me hagas una revisión previa en forma de tabla: finalidad, datos personales implicados (marca si son de categoría especial), base jurídica posible, necesidad de evaluación de impacto, riesgos (identificación, transferencia, retención, entrenamiento con los datos), medidas de minimización y decisión recomendada (adelante, adelante con anonimización, o no procede). Si falta información para decidir, hazme las preguntas necesarias antes de recomendar. Termina con una lista de lo que debo comprobar por escrito con el proveedor.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre el historial de tu chat de IA de la última semana. Busca nombres de alumnado, fotos o diagnósticos y borra esas conversaciones. Después desactiva el historial si la herramienta lo permite.</p>
+<p><strong>Esta semana:</strong> envía las cuatro preguntas al proveedor de la herramienta de tu problema de aula (o pídeselas a tu coordinación TIC). Por ejemplo, una tutora de Infantil que usa una app de comunicación con familias. Guarda la respuesta para tu Artefacto 2.</p>
+<p><strong>Para pensar:</strong> ¿qué dato de tu alumnado has pegado alguna vez sin pensarlo dos veces? ¿Qué regla de las doce configuraciones anotarías en tu portafolio como la que más te cuesta cumplir?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Reglamento (UE) 2016/679 (RGPD)</a> — EUR-Lex, 2016.</li>
+<li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673">Ley Orgánica 3/2018 (LOPDGDD)</a> — BOE, 2018.</li>
+<li><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/las-autoridades-proteccion-datos-publican-decalogo-contratacion-plataformas-educativas">Decálogo para la contratación y uso de plataformas educativas digitales</a> — AEPD, APDCAT, AVPD y CTPDA, 23-03-2026.</li>
+<li><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-agencia-publica-unas-orientaciones-sobre-inteligencia">Orientaciones sobre IA agéntica y protección de datos</a> — AEPD, 18-02-2026.</li>
+<li><a href="https://www.aepd.es/preguntas-frecuentes/10-menores-y-educacion/FAQ-1002-se-puede-recabar-y-tratar-datos-personales-de-menores">¿Se pueden recabar y tratar datos personales de menores?</a> — AEPD.</li>
+</ul></section>
+<section class="leccion" id="leccion-2-3" data-leccion="leccion-2-3" data-numero="2.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 2.3</p><h2>UNESCO y la brújula ética global</h2><button type="button" class="check" data-progreso="modulo-02#leccion-2-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Una herramienta cumple la ley, pero algo te chirría: ¿un chatbot que conversa solo con niños de 5 años? El AI Act te dice qué es obligatorio; el RGPD, qué es lícito. Ninguno te ayuda a explicar a un claustro por qué un uso legal no siempre es legítimo. Para eso existe el marco UNESCO: un vocabulario ético reconocido en España que sirve para justificar decisiones ante familias, inspección y compañeros. No es vinculante, pero es la referencia que usan las administraciones cuando redactan sus guías.</p>
+<h3>La guía de 2023: siete pasos y una edad orientativa</h3>
+<p>En septiembre de 2023, la UNESCO publicó las primeras orientaciones mundiales sobre IA generativa en educación e investigación. Proponía siete pasos para los gobiernos: adoptar normas de protección de datos, regular el uso, formar al profesorado, validar los contenidos, garantizar la equidad, promover la transparencia y evaluar el impacto. También fijó una <strong>edad mínima orientativa de 13 años</strong> para usar chatbots en el aula y pidió que la herramienta no sustituya la relación educativa.</p>
+<p>La guía partía de un dato incómodo: en una encuesta a más de 450 escuelas y universidades de todo el mundo, menos del 10 % tenía políticas institucionales sobre IA generativa. Ese vacío es el que este módulo intenta cubrir en tu centro.</p>
+<h3>Los marcos de competencia de 2024</h3>
+<p>En 2024 llegaron dos marcos que hoy se usan en formación docente. El de <strong>docentes</strong> define 15 competencias en cinco dimensiones: mentalidad centrada en el humano, ética de la IA, fundamentos y aplicaciones, pedagogía con IA y aprendizaje profesional. Se organizan en tres niveles: adquirir, profundizar y crear. El de <strong>estudiantado</strong> hace lo propio con la alfabetización del alumnado.</p>
+<p>Su utilidad no es decorativa. Sirven para tres cosas concretas: diseñar la formación del claustro por niveles, autoevaluar en qué punto estás y justificar ante la administración que la formación en IA tiene un marco reconocido. Si tu centro pide un plan de formación, puedes mapear las actividades a esas competencias en lugar de inventar un temario.</p>
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Menos del 10 % con política propia</p><div class="bloque__cuerpo"><p>En la encuesta de la UNESCO a más de 450 escuelas y universidades (2023), menos del 10 % contaba con políticas institucionales o directrices formales sobre el uso de IA generativa, en gran parte por la ausencia de normativa nacional. Es la mejor justificación para que tu centro no espere a que llegue la guía perfecta.</p></div></aside>
+<h3>2025-2026: edad, derechos y Consejo de Europa</h3>
+<p>En 2026 la UNESCO publicó un documento específico sobre la edad adecuada para usar IA en educación. Su conclusión es prudente: la evidencia educativa es limitada, no hay una edad universal demostrada y conviene evaluar el impacto en derechos del niño antes de generalizar el uso. En paralelo, el Consejo de Europa aprobó en septiembre de 2026 una recomendación que sitúa la educación en el centro de la respuesta a la IA, y su comité educativo (CDEDU) aprobó un marco de alfabetización en IA.</p>
+<p>Ese marco añade dos ideas que conviene retener. La primera: la alfabetización en IA no es enseñar herramientas, es enseñar a decidir. La segunda: los derechos del niño incluyen el derecho a no ser evaluado por una máquina sin explicación.</p>
+<h3>La crítica al determinismo tecnológico</h3>
+<p>La UNESCO insiste en tres riesgos que el marketing no menciona. El primero es la <strong>privatización</strong> de la educación: cuando la infraestructura crítica depende de una empresa, la política educativa se negocia en un contrato. El segundo es la <strong>segunda brecha digital</strong>: el acceso se está igualando, pero la diferencia se traslada al modo de uso y al acompañamiento; quien tiene hábitos de estudio aprovecha mejor la herramienta. El tercero es la <strong>solución milagro</strong>: presentar la IA como respuesta a problemas que son de financiación, ratio o formación.</p>
+<table>
+<thead>
+<tr>
+<th>Principio UNESCO</th>
+<th>Traducción a una decisión de aula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centralidad humana</td>
+<td>La IA prepara; la persona decide y firma</td>
+</tr>
+<tr>
+<td>Transparencia</td>
+<td>Avisar de que se usa IA y etiquetar lo sintético</td>
+</tr>
+<tr>
+<td>Validación humana</td>
+<td>Revisar todo contenido antes de usarlo con alumnado</td>
+</tr>
+<tr>
+<td>Privacidad y derechos</td>
+<td>No subir datos identificables; evaluar impacto</td>
+</tr>
+<tr>
+<td>Inclusión y equidad</td>
+<td>Ofrecer alternativa sin dispositivo y sin IA</td>
+</tr>
+<tr>
+<td>Sostenibilidad</td>
+<td>Usar la herramienta mínima necesaria, no cinco a la vez</td>
+</tr>
+<tr>
+<td>Edad y desarrollo</td>
+<td>Adaptar el uso a la etapa y evitar chatbots autónomos en Infantil</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Un instituto da a todo el alumnado de 1.º de ESO la misma cuenta de un chatbot, gratis y con el mismo tiempo de uso. La dirección anuncia: «Hemos cerrado la brecha digital». ¿Tiene razón?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Solo en parte. Ha igualado el acceso, que es la primera brecha. La segunda brecha digital está en el modo de uso: quien ya tiene hábitos de estudio aprovecha mejor la herramienta. Sin acompañamiento docente, la misma cuenta puede ampliar la distancia entre alumnos.</p></details></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Trece años no es una ley</p><div class="bloque__cuerpo"><p>La edad mínima de 13 años de la UNESCO es una orientación, no una norma jurídica. En España, la edad de consentimiento digital para servicios de la sociedad de la información es de 14 años (LOPDGDD), pero eso no significa que a los 14 se pueda usar cualquier herramienta en el aula: siguen aplicándose el RGPD, la normativa educativa y el criterio del centro. El AI Act no fija edades.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Adaptar un cuento en Infantil sin delegar el criterio</p><div class="bloque__cuerpo"><p>En un aula de 5 años, la maestra quiere tres versiones de un cuento para distintos niveles de comprensión. Usa IA para generar los borradores, pero: (1) elige ella la versión final; (2) revisa que no aparezcan personajes ni situaciones inadecuadas; (3) las familias reciben una nota explicando que se usó IA como apoyo y que la selección es docente; (4) la actividad principal sigue siendo leer y conversar, sin pantalla. La IA ahorra tiempo de redacción; no decide el currículo ni sustituye la lectura compartida.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">«La UNESCO prohíbe la IA en Primaria»</p><div class="bloque__cuerpo"><p>No hay prohibición. La UNESCO recomienda un enfoque de edad, precaución y validación humana, con una orientación de 13 años para chatbots. Otra confusión frecuente es presentar sus guías como ley: no lo son. Y una tercera: creer que citar la UNESCO ya resuelve el problema de datos. No lo resuelve; el RGPD sigue siendo obligatorio.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Auditoría ética en seis preguntas</p><div class="bloque__cuerpo"><p>Duración: 25 minutos. Entregable: una ficha con semáforo.
+1. Elige una herramienta que uses o quieras usar.
+2. Responde sí, no o parcialmente a: ¿respeta la centralidad humana?, ¿es transparente para alumnado y familias?, ¿hay validación humana antes de usar el contenido?, ¿protege datos?, ¿tiene alternativa sin IA o sin dispositivo?, ¿es proporcionada al objetivo?
+3. Pon semáforo global: verde (usar con condiciones), ámbar (usar con medidas), rojo (no usar).
+4. Escribe las tres condiciones que pondrías para pasar de ámbar a verde.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Auditoría ética con marco UNESCO</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor ético de un centro educativo. Te describo una actividad con IA: {actividad}. Aplica el marco UNESCO de IA generativa en educación y evalúa la actividad en estas dimensiones: centralidad humana, transparencia, validación humana, privacidad y derechos del niño, inclusión y equidad, sostenibilidad y adecuación a la edad. Para cada dimensión, da una valoración (adecuada, con condiciones, inadecuada), la razón y una medida concreta para mejorarla. Termina con una decisión razonada: autorizar, autorizar con condiciones o no autorizar, y una versión alternativa de la actividad sin IA.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> elige una actividad con IA que hayas hecho o planeado y comprueba si tiene alternativa sin dispositivo. Si no la tiene, escribe una en tres líneas. Por ejemplo, en Educación Física: la ficha de reglas generada se lee y se discute en el patio, no en la tableta.</p>
+<p><strong>Esta semana:</strong> aplica la ficha de semáforo a la herramienta de tu problema de aula del módulo 0. Anota las tres condiciones para pasar de ámbar a verde: te servirán en tu Artefacto 2.</p>
+<p><strong>Para pensar:</strong> ¿qué alumnos de tu grupo saldrían peor parados si la IA entrara sin acompañamiento? ¿Qué principio de la tabla citarías en tu portafolio para defender una decisión ante las familias?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000393813_spa">Marco de competencias para docentes en materia de IA</a> — UNESCO, 2024.</li>
+<li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000391105">AI competency framework for students</a> — UNESCO, 2024.</li>
+<li><a href="https://unesdoc.unesco.org/ark:/48223/pf0000399343.locale=en">Is there a right age for AI in education?</a> — UNESCO, 2026.</li>
+<li><a href="https://www.coe.int/en/web/portal/-/new-council-of-europe-recommendation-places-education-at-the-heart-of-response-to-ai">Nueva recomendación del Consejo de Europa sobre IA y educación</a> — Consejo de Europa, 2026.</li>
+<li><a href="https://www.unesco.org/gem-report/en/publication/equity-and-access">Global Education Monitoring Report 2026: Access and equity</a> — UNESCO, 2026.</li>
+</ul></section>
+<section class="leccion" id="leccion-2-4" data-leccion="leccion-2-4" data-numero="2.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 2.4</p><h2>España y Comunitat Valenciana: normas, competencia digital y autoría</h2><button type="button" class="check" data-progreso="modulo-02#leccion-2-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Un alumno te entrega un trabajo que huele a IA, y un compañero te dice que «el detector lo ha pillado». ¿Puedes suspenderle? ¿Puedes pedir a tu grupo de 4.º de Primaria que use una tableta cada uno? Las respuestas no están en Bruselas. Entre el reglamento europeo y tu aula hay dos capas: la normativa española y la valenciana. La primera define tu competencia digital y las reglas de evaluación; la segunda decide cuántos dispositivos puede haber en Primaria y qué herramientas son autorizadas. Sin ellas, una política de IA se queda en buenas intenciones.</p>
+<h3>MRCDD: el marco que da cobertura a tu formación</h3>
+<p>El Marco de Referencia de la Competencia Digital Docente se aprobó por Resolución de 4 de mayo de 2022 (BOE-A-2022-8042). Se organiza en seis áreas, 23 competencias, tres etapas y dos niveles por etapa. La competencia 1.5 se dedica a la protección de datos personales y derechos digitales; el área 6, a desarrollar la competencia digital del alumnado.</p>
+<p>El marco no menciona la IA, porque es anterior al boom de 2023, pero la cubre: la competencia 1.5 justifica la formación en privacidad, y las áreas 2 y 3 amparan el uso didáctico de herramientas digitales. Cuando pidas formación o justifiques horas, cita el MRCDD en lugar de inventar un marco nuevo.</p>
+<h3>LOMLOE y evaluación: los criterios no cambian</h3>
+<p>La IA no modifica los criterios de evaluación. Lo que cambia es cómo recoges las evidencias y cómo puedes demostrar autoría. Un trabajo con IA puede ser un buen trabajo, pero si el criterio era «redacta un texto argumentativo», el alumnado tiene que argumentar. Por eso necesitas evidencias de proceso: borradores, notas, defensa oral breve y declaración de uso.</p>
+<p>En la Comunitat Valenciana, el Decreto 106/2022 ordena el currículo de Primaria y ha sido modificado por el <strong>Decreto 96/2026, de 19 de junio</strong> (DOGV núm. 10391, de 25 de junio de 2026). Su disposición adicional sexta añade una regla que afecta a cualquier actividad con IA: no se incorporan nuevos grupos al uso de dispositivos digitales individuales en Primaria desde 2026-2027. Traducido al aula: más laboratorio y proyector, menos móvil personal; si diseñas una actividad que exige dispositivo individual, tendrás que justificarla o buscar alternativa.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>En 2.º de Bachillerato, una alumna entrega un comentario de texto excelente. En su declaración de uso escribe que pidió a la IA un esquema de ideas. El criterio es «argumenta una postura propia sobre el texto». ¿Qué haces?
+A) Suspenderla, porque usó IA.
+B) Aprobarla sin más, porque lo declaró.
+C) Pedirle una defensa oral breve de su argumento.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>La C. La IA no cambia el criterio: si había que argumentar, tiene que demostrar que argumenta ella. La declaración es una evidencia de proceso, no una confesión ni un salvoconducto. Tres minutos de defensa oral te dicen más que cualquier sospecha.</p></details></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">El proyecto de ley de IA no es ley</p><div class="bloque__cuerpo"><p>El Gobierno aprobó el 27 de mayo de 2026 un proyecto de ley de IA que sigue en tramitación: no es una norma vigente. No lo cites como ley, ni en una política de centro ni con las familias. Cuando se apruebe, habrá que revisar la política.</p></div></aside>
+<h3>Los canales formales: INTEF, CEFIRE, Appsedu y Plan Digital</h3>
+<p>El INTEF publicó el 8 de septiembre de 2026 la versión 2.0 de su <strong>Guía sobre el uso de la IA en el ámbito educativo</strong>, presentada el 5 de octubre. Incluye recomendaciones por perfiles, un modelo de declaración de uso de IA y un cuestionario para el alumnado. Es la referencia práctica más útil para diseñar actividades y para copiar el formato de declaración.</p>
+<p>En la Comunitat Valenciana, los canales verificados son cuatro:</p>
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Qué es</th>
+<th>Para qué lo usas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INTEF</td>
+<td>Guía v2.0 estatal</td>
+<td>Plantilla de declaración de uso</td>
+</tr>
+<tr>
+<td>CEFIRE</td>
+<td>Formación autonómica</td>
+<td>Itinerarios y materiales</td>
+</tr>
+<tr>
+<td>Appsedu</td>
+<td>Catálogo de aplicaciones</td>
+<td>Comprobar autorización</td>
+</tr>
+<tr>
+<td>Plan Digital</td>
+<td>Documento del centro</td>
+<td>Registrar herramientas y decisiones</td>
+</tr>
+</tbody>
+</table>
+<p>Aules es la plataforma de aprendizaje de la Generalitat; no conviene afirmar que tiene funciones de IA sin comprobarlo en la documentación oficial del curso.</p>
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">La Comunitat Valenciana forma a 82.000 docentes</p><div class="bloque__cuerpo"><p>El 2 de octubre de 2026, la Generalitat presentó una macroformación de 10 horas para 82.000 docentes y un CEFIRE específico de IA y Pensamiento Computacional (Generalitat Valenciana, 2026). Es un proyecto de administración, no de centro: su interés está en la escala y en el orden. Primero una formación común y corta para todo el claustro; después, usos avanzados. No hay evaluación de impacto en aprendizaje publicada: «sin dato».</p></div></aside>
+<h3>Autoría, derechos de imagen y voz</h3>
+<p>La excepción de minería de textos y datos del artículo 4 de la Directiva (UE) 2019/790, incorporada al TRLPI (Texto Refundido de la Ley de Propiedad Intelectual), permite el análisis automatizado de obras lícitamente accesibles, pero no legitima copiar y publicar materiales protegidos. El AI Act añade que los proveedores de modelos de uso general deben tener una política de derechos de autor y publicar un resumen de los contenidos de entrenamiento (artículo 53). Para ti, la regla prudente es: <strong>lo que la IA genera a partir de obras ajenas puede reproducirlas, y quien publica asume la responsabilidad</strong>.</p>
+<p>La voz es un dato personal; los derechos de imagen se rigen por la LO 1/1982 y el RGPD. Publicar la foto de un alumno requiere consentimiento y finalidad; clonar una voz exige consentimiento y etiquetado. La atribución y la transparencia no son opcionales.</p>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un vídeo de orientación con voz sintética en 4.º de ESO</p><div class="bloque__cuerpo"><p>El departamento de Orientación quiere un vídeo de dos minutos sobre las optativas. Graban las diapositivas y usan una voz sintética porque nadie quiere locutar. Decisiones correctas: (1) no aparece ningún alumno; (2) el guion lo escribe y revisa el orientador; (3) el vídeo lleva un rótulo que indica que la voz es generada; (4) se aloja en la plataforma del centro, no en una cuenta personal. La voz sintética no sustituye la tutoría: la complementa.</p></div></aside>
+<h3>Integridad académica: los detectores no son prueba</h3>
+<p>Los estudios independientes son consistentes: los detectores no son fiables para sancionar. La prueba comparativa más citada analizó 14 herramientas y encontró un rendimiento insuficiente (Weber-Wulff et al., 2023); los falsos positivos se concentran en alumnado neurodivergente, multilingüe y con discapacidad (Detector Disparities, 2025). Un AUC alto en laboratorio no equivale a prueba de cargo. El AUC es una medida de acierto global del detector: como la nota media de un grupo, no dice nada de un alumno concreto. La decisión final debe ser humana, motivada y con derecho a réplica.</p>
+<p>La alternativa que sí funciona es evaluar el proceso: declaración de uso, borradores intermedios, evaluación en presencia y defensa oral de tres minutos.</p>
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Sancionar con base en un detector</p><div class="bloque__cuerpo"><p>El error más grave es usar la puntuación de un detector como prueba y sancionar. Además de injusto es un riesgo jurídico: se sanciona con una probabilidad, no con un hecho, y los falsos positivos tienen sesgo documentado. La contramedida es doble: prohibir el detector como prueba y sustituirlo por evidencias de proceso y defensa oral.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Rediseña una tarea con declaración de uso</p><div class="bloque__cuerpo"><p>Duración: 30 minutos. Entregable: una tarea rediseñada.
+1. Elige una tarea que hoy pueda resolverse íntegramente con IA.
+2. Añade dos evidencias de proceso (borrador y defensa oral).
+3. Redacta la declaración de uso que pedirás al alumnado: qué IA, para qué, qué partes y qué no.
+4. Escribe la alternativa sin IA ni dispositivo.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Declaración de uso de IA para el alumnado</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como equipo de innovación educativa. Necesito una declaración de uso de IA para una tarea de {materia} de {curso}. El alumnado debe indicar: si usó IA, qué herramienta, para qué parte del trabajo, qué prompt o instrucción utilizó, qué revisó y qué no, y qué aportó de su propio análisis. Diseña el formulario en una tabla de máximo seis filas, con lenguaje claro para {edad} años, y añade una versión de una línea para tareas cortas. Incluye al final una nota para el docente sobre cómo usar la declaración como evidencia de proceso y no como confesión.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> busca en Appsedu la herramienta de IA que más usas y comprueba si figura como autorizada. Anota el resultado y la fecha.</p>
+<p><strong>Esta semana:</strong> añade una declaración de uso de una línea a la próxima tarea que pongas. Por ejemplo, en un ciclo de FP de Cocina: «Usé IA para ___ y revisé ___». Si tu problema de aula del módulo 0 implica alumnado, registra la herramienta para el Plan Digital de Centro.</p>
+<p><strong>Para pensar:</strong> ¿alguna vez has sospechado de un trabajo solo por cómo sonaba, y qué evidencia tenías realmente? ¿Qué evidencia de proceso anotarías en tu portafolio como la más realista para tu etapa?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-8042">Marco de Referencia de la Competencia Digital Docente (BOE-A-2022-8042)</a> — BOE, 2022.</li>
+<li><a href="https://laadministracionaldia.inap.es/noticia.asp?id=1267138">Decreto 96/2026, de 19 de junio (texto completo)</a> — INAP, 2026.</li>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 08-09-2026.</li>
+<li><a href="https://comunica.gva.es/es/detalle?id=415733735&amp;site=373430869">Macroformación de 82.000 docentes y CEFIRE de IA</a> — Generalitat Valenciana, 2026.</li>
+<li><a href="https://edintegrity.biomedcentral.com/articles/10.1007/s40979-023-00146-z">Testing of detection tools for AI-generated text</a> — Weber-Wulff et al., 2023.</li>
+<li><a href="https://zenodo.org/records/15814284">Detector Disparities</a> — Roth, 2025.</li>
+</ul></section>
+<section class="leccion" id="leccion-2-5" data-leccion="leccion-2-5" data-numero="2.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 2.5</p><h2>Política de IA del centro y checklist legal</h2><button type="button" class="check" data-progreso="modulo-02#leccion-2-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Viernes, seis de la tarde. Un compañero te escribe: «¿Puedo pegar los nombres de mi grupo en el chat para hacer los informes?». Nadie en el centro sabe qué contestarle. Sin política, cada docente decide por su cuenta y el centro responde por todos. Con política, las decisiones se explican, se repiten y se corrigen: no está para prohibir, sino para que nadie tenga que improvisar.</p>
+<h3>Qué debe contener una política de IA</h3>
+<p>Una política útil cabe en una página y tiene ocho apartados:</p>
+<ol>
+<li><strong>Finalidad y alcance</strong>: para qué se usa la IA en el centro y a quién afecta.</li>
+<li><strong>Usos permitidos y prohibidos</strong>: con ejemplos, no con principios.</li>
+<li><strong>Datos y privacidad</strong>: qué datos no salen, base jurídica, encargado y transferencias.</li>
+<li><strong>Evaluación e integridad</strong>: cómo se evalúa, qué evidencias de proceso se piden y qué no se sanciona con detectores.</li>
+<li><strong>Transparencia y comunicación</strong>: cómo se avisa a alumnado y familias y cómo se etiqueta lo sintético.</li>
+<li><strong>Formación y alfabetización</strong>: la obligación del artículo 4 del AI Act, con horas y responsables.</li>
+<li><strong>Herramientas y registro</strong>: catálogo autorizado, alta en el Plan Digital y revisión de contratos.</li>
+<li><strong>Gobernanza y revisión</strong>: quién decide, quién atiende dudas y cuándo se revisa.</li>
+</ol>
+<p>En la tabla, DPO es el delegado de protección de datos: la persona que asesora al centro sobre el RGPD.</p>
+<table>
+<thead>
+<tr>
+<th>Apartado</th>
+<th>Contenido mínimo</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finalidad</td>
+<td>Tres usos prioritarios del curso</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Prohibiciones</td>
+<td>Prácticas del art. 5 y datos sensibles</td>
+<td>Dirección y DPO</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Regla «si identifica, no sale»</td>
+<td>DPO y coordinación TIC</td>
+</tr>
+<tr>
+<td>Evaluación</td>
+<td>Declaración de uso y defensa oral</td>
+<td>Jefatura de estudios</td>
+</tr>
+<tr>
+<td>Transparencia</td>
+<td>Aviso a familias y etiquetado</td>
+<td>Dirección</td>
+</tr>
+<tr>
+<td>Formación</td>
+<td>Una sesión inicial y dos microformaciones</td>
+<td>Coordinación de formación</td>
+</tr>
+<tr>
+<td>Herramientas</td>
+<td>Catálogo, Appsedu y Plan Digital</td>
+<td>Coordinación TIC</td>
+</tr>
+<tr>
+<td>Revisión</td>
+<td>Cada junio, con memoria de incidencias</td>
+<td>Dirección</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo de cláusula de datos: «Queda prohibido introducir en herramientas de IA datos que identifiquen a alumnado, familias o personal del centro, incluidos nombres, expedientes, informes de salud y grabaciones. Cuando la tarea requiera analizar producciones, se usarán códigos y el resultado se devolverá en local».</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Un instituto de FP decide: «Para no correr riesgos, nuestra política prohíbe cualquier uso de IA». Con eso, el centro queda cubierto.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. Prohibir no elimina la obligación de alfabetización en IA del artículo 4, que sigue en vigor. Además, deja sin criterio al docente que mañana tenga la duda del viernes a las seis. Por eso redes como el Bachillerato Internacional sustituyeron la prohibición por reglas de uso y transparencia.</p></details></div></aside>
+<h3>Checklist de 20 preguntas</h3>
+<p><strong>Legal y datos</strong>
+1. ¿La herramienta tiene contrato de encargado o condiciones de no entrenamiento?
+2. ¿He eliminado nombres, expedientes y diagnósticos?
+3. ¿Puedo justificar la finalidad y la base jurídica?
+4. ¿He comprobado si hay transferencia internacional?
+5. ¿Hay evaluación de impacto si el uso lo requiere?</p>
+<p><strong>Pedagógico</strong>
+6. ¿La tarea mejora con IA o solo va más rápido?
+7. ¿El alumnado tendrá que pensar antes de consultar?
+8. ¿He definido qué evidencias de proceso pediré?
+9. ¿Hay alternativa sin IA y sin dispositivo personal?
+10. ¿La actividad cabe en el tiempo real de clase?</p>
+<p><strong>Transparencia</strong>
+11. ¿He avisado al alumnado de que se usa IA y para qué?
+12. ¿He informado a las familias del uso y de sus derechos?
+13. ¿Etiquetaré imágenes, vídeos o audios sintéticos?
+14. ¿La voz o la imagen de alguien cuenta con consentimiento?</p>
+<p><strong>Evaluación</strong>
+15. ¿La decisión final sigue siendo humana y motivada?
+16. ¿Me niego a sancionar con base en un detector?
+17. ¿La declaración de uso está adaptada a la edad?</p>
+<p><strong>Gobernanza</strong>
+18. ¿La herramienta está registrada en el Plan Digital y en el catálogo del centro?
+19. ¿Sé a quién avisar si algo falla (DPO, dirección, inspección)?
+20. ¿Hay fecha de revisión y memoria de incidencias?</p>
+<h3>Comunicar a familias sin alarmismo</h3>
+<p>A las familias hay que contarles cuatro cosas: qué se usa, para qué, qué datos se tratan y qué derechos tienen. Una nota de una página, una reunión y un canal de dudas bastan. Evita dos extremos: prometer que la IA personalizará el aprendizaje y anunciar que sustituirá a los profesores.</p>
+<h3>Gobernanza mínima</h3>
+<p>Tres piezas bastan para empezar. Un <strong>responsable</strong> (dirección con apoyo del coordinador TIC y del DPO), un <strong>registro de herramientas</strong> dentro del Plan Digital y un <strong>canal de dudas</strong> con plazo de respuesta. Si el centro despliega un sistema de alto riesgo, añade la evaluación de impacto en derechos fundamentales (FRIA) y guárdala con la documentación.</p>
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La política protege al docente</p><div class="bloque__cuerpo"><p>Una política aprobada por el claustro convierte una decisión individual en una decisión del centro. Si algo sale mal, el docente no está solo; si algo hay que cambiar, hay un procedimiento. La política no limita tu autonomía: la hace defendible.</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">El INTEF publica la guía v2.0 con declaración de uso</p><div class="bloque__cuerpo"><p>El INTEF publicó el 8 de septiembre de 2026 la versión 2.0 de su Guía sobre el uso de la IA en el ámbito educativo, presentada el 5 de octubre. Incluye recomendaciones por perfiles, un modelo de declaración de uso de IA y un cuestionario para el alumnado. Para un centro es la plantilla oficial más directa: se adapta y se aprueba en claustro. No hay evaluación de impacto publicada: «sin dato».</p></div></aside>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">El Bachillerato Internacional cambia su política de integridad</p><div class="bloque__cuerpo"><p>El IB publicó una declaración sobre ChatGPT y la IA en la evaluación, con reglas de uso permitido, atribución y responsabilidad del alumnado. Es un ejemplo de red de centros que sustituyó la prohibición por criterios de uso y transparencia, aunque su marco de evaluación no sea el de la LOMLOE.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un CEIP aprueba su política en tres sesiones</p><div class="bloque__cuerpo"><p>En un colegio de Primaria, el equipo directivo lleva la propuesta a tres sesiones: una con el claustro para detectar usos reales, otra con el DPO para revisar datos y una última con el consejo escolar para informar a las familias. El documento final tiene una página, tres usos permitidos, una prohibición clara (datos identificables), una declaración de uso para 5.º y 6.º y una fecha de revisión en junio. No resuelve todos los problemas, pero permite decir «en este centro hacemos esto y no aquello».</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">La política copiada que nadie usa</p><div class="bloque__cuerpo"><p>El error típico es descargar una plantilla de veinte páginas, aprobarla sin debate y archivarla. Nadie la lee, nadie sabe qué permite y el primer conflicto se resuelve por teléfono. La contramedida: una página, tres decisiones por curso, una sesión de claustro y una revisión anual con incidencias reales.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Tu anexo de política en una página</p><div class="bloque__cuerpo"><p>Duración: 30 minutos. Entregable: un anexo para el Plan Digital.
+1. Escribe tres usos de IA que tu centro va a permitir este curso y tres que no.
+2. Redacta la cláusula de datos con la regla «si identifica, no sale».
+3. Adapta el modelo de declaración de uso del INTEF a tu etapa.
+4. Asigna responsable, canal de dudas y fecha de revisión.
+5. Pasa el checklist de 20 preguntas y anota dónde no tienes respuesta: esa es tu próxima tarea.</p></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Revisión crítica de la política de IA del centro</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor de gobernanza digital de un centro educativo. Te pego el borrador de nuestra política de IA. Evalúala con estos criterios: finalidad, usos permitidos y prohibidos, datos y base jurídica, evaluación e integridad, transparencia, formación, registro de herramientas y gobernanza. Para cada criterio: si está, si falta o si es ambiguo, y una propuesta de redacción concreta. Señala afirmaciones arriesgadas y promesas no justificadas. Termina con las cinco modificaciones prioritarias.</code></pre></div>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> pregunta en secretaría o a dirección si el centro tiene ya una política de IA o un apartado en el Plan Digital. Si existe, lee la cláusula de datos; si no, anota quién debería impulsarla.</p>
+<p><strong>Esta semana:</strong> pasa el checklist de 20 preguntas a la herramienta de tu problema de aula del módulo 0. Por ejemplo, un maestro de Música de Primaria con una app de generación de canciones. Las respuestas son el núcleo de tu Artefacto 2.</p>
+<p><strong>Para pensar:</strong> ¿qué uso de IA de tu centro se está decidiendo hoy «por teléfono», sin nada escrito? ¿Qué pregunta del checklist anotarías en tu portafolio como la que tu centro no sabe responder?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/las-autoridades-proteccion-datos-publican-decalogo-contratacion-plataformas-educativas">Decálogo para la contratación y uso de plataformas educativas digitales</a> — AEPD y autoridades autonómicas, 23-03-2026.</li>
+<li><a href="https://intef.es/Noticias/nueva-version-de-la-guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo/">Guía sobre el uso de la IA en el ámbito educativo, v2.0</a> — INTEF, 08-09-2026.</li>
+<li><a href="https://www.ibo.org/news/news-about-the-ib/artificial-intelligence-in-ib-assessment-and-education-a-crisis-or-an-opportunity2/">Declaración del IB sobre ChatGPT y la IA en la evaluación</a> — Bachillerato Internacional, 2023-2026.</li>
+<li><a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">Reglamento (UE) 2024/1689 (AI Act)</a> — EUR-Lex, 2024.</li>
+<li><a href="https://comunica.gva.es/es/detalle?id=412450389&amp;site=373430869">Instrucciones de inicio de curso 2026-2027</a> — Generalitat Valenciana, 2026.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-6"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li><strong>Tres capas y tres plazos.</strong> RGPD ya; prohibiciones, transparencia y alfabetización del AI Act ya; alto riesgo educativo el 2 de diciembre de 2027.</li>
+<li><strong>La finalidad manda.</strong> Un chatbot que ayuda a redactar no es alto riesgo; un sistema que condiciona una nota o vigila un examen sí. El reconocimiento de emociones en el aula está prohibido desde febrero de 2025.</li>
+<li><strong>El riesgo real es de datos.</strong> Pegar información identificable de alumnado sin base jurídica, sin contrato y sin minimizar es el error más frecuente y el más sancionable.</li>
+<li><strong>En España y la Comunitat Valenciana hay capas propias.</strong> MRCDD, guía INTEF v2.0, Decreto 96/2026 (sin nuevos grupos con dispositivo individual en Primaria), Appsedu y Plan Digital de Centro.</li>
+<li><strong>El detector no es prueba.</strong> La integridad se defiende con evidencias de proceso, declaración de uso y defensa oral, no con una puntuación automática.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He clasificado cinco herramientas del centro por nivel de riesgo (anexo III, prohibida o no alto riesgo).</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Sé qué obligaciones del AI Act están ya en vigor y cuáles llegan en 2027.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo escrita la regla «si identifica a un alumno, no sale del centro».</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He comprobado la base jurídica y el encargado del tratamiento de la herramienta que uso.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He hecho una DPIA exprés de una tarea real.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Conozco los cuatro principios UNESCO que voy a citar en el claustro.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He adaptado el modelo de declaración de uso del INTEF a mi etapa.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Mi centro tiene responsable, registro de herramientas y canal de dudas.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>La política de IA cabe en una página y tiene fecha de revisión.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He informado a las familias con un lenguaje claro y sin promesas.</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Ya tienes el marco: qué es lícito, qué es obligatorio y qué es defendible. Pero cumplir la ley no garantiza un buen resultado. Puedes anonimizar a la perfección y recibir una rúbrica vaga, genérica e inservible. ¿Qué separa una petición que funciona de una que te hace perder la tarde? El módulo 3 convierte ese criterio en técnica. Aprenderás a escribir prompts que producen resultados utilizables, a encadenarlos para tareas complejas y a auditar las salidas con criterios de calidad. La regla que traerás del módulo 2 es sencilla: si no puedes justificar el uso ni proteger el dato, no importa lo bueno que sea el prompt.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-7"><h2>Reto de transferencia</h2><p>Conviertes el marco legal en una decisión real sobre una herramienta que ya usas en tu centro. Esa auditoría será, en el módulo 8, la "política de datos" que exige tu proyecto final.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 2 · Auditoría legal exprés de una herramienta real</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> un veredicto documentado sobre una herramienta que ya usa tu centro: usar / usar con condiciones / no usar.</p>
+<p><strong>Cómo se hace:</strong> 1) Elige una herramienta concreta. 2) Pásale el checklist de 20 preguntas de la lección 2.5. 3) Identifica su base jurídica (lección 2.2) y su nivel de riesgo según el AI Act (lección 2.1). 4) Redacta el veredicto con su flujo de datos y una medida de mitigación.</p>
+<p><strong>Pruébalo en tu aula:</strong> aplica el veredicto a tu próxima tarea con esa herramienta: o la usas cumpliendo la mitigación, o no la usas.</p>
+<p><strong>Criterio de logro:</strong> el veredicto identifica base jurídica, flujo de datos y al menos una mitigación concreta, y está firmado con fecha.</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué pregunta del checklist te costó más responder y por qué? ¿qué tuviste que consultar con tu DPD o equipo directivo? ¿qué cambiará en tu uso de esa herramienta?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-8"><h2>Evaluación del módulo</h2><p>Nueve preguntas sobre decisiones reales de centro. No miden memoria de fechas aisladas: miden si sabes qué hacer cuando una herramienta, una familia o un compañero te ponen delante un caso. Repasa la lección correspondiente si fallas.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m02" data-total="9"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-01.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Fundamentos: la IA que ha llegado al aula</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-03.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Prompting y diseño de interacciones didácticas</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

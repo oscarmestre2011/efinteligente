@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Prompting y diseño de interacciones didácticas · IA Generativa y Agéntica en Educación</title>
+<meta name="description" content="Escribir prompts que devuelven materiales utilizables: seis ingredientes, técnicas encadenadas y asistentes con los documentos de tu centro.">
+<meta name="theme-color" content="#0b0e14">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M16 44 32 18l16 26H16Z' fill='none' stroke='%23ffb703' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='3.5' fill='%23ffb703'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tema.css">
+<script>
+(function(){try{var t=localStorage.getItem('dsh.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}})();
+</script>
+
+</head>
+<body class="pagina-modulo">
+<a class="volver-efi" href="../index.html" style="display:block;padding:8px 16px;background:#1c4fa0;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none">← EFinteligente · el blog de Óscar sobre IA y Educación Física</a>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera__interno">
+    <a class="marca" href="index.html" aria-label="Inicio del curso">
+      <span class="marca__icono" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".12"/><path d="M16 44 32 18l16 26H16Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="38" r="3.6" fill="currentColor"/></svg></span>
+      <span class="marca__texto"><strong>IA en el aula</strong><small>Edición 2026</small></span>
+    </a>
+    <nav class="nav" id="nav-principal" aria-label="Navegación principal"><a href="index.html">Inicio</a>
+<a href="curso.html" aria-current="page">Curso</a>
+<details class="nav__desplegable"><summary>Módulos</summary><div class="nav__panel"><a href="modulo-00.html">0. Punto de partida</a><a href="modulo-01.html">1. Fundamentos</a><a href="modulo-02.html">2. Marco legal</a><a href="modulo-03.html">3. Prompting</a><a href="modulo-04.html">4. Herramientas</a><a href="modulo-05.html">5. IA agéntica</a><a href="modulo-06.html">6. Metodologías</a><a href="modulo-07.html">7. Evidencia</a><a href="modulo-08.html">8. Proyectos y gobernanza</a></div></details>
+<a href="catalogo-herramientas.html">Herramientas</a>
+<a href="biblioteca-prompts.html">Prompts</a>
+<a href="proyectos.html">Proyectos</a>
+<a href="radar.html">Radar</a>
+<details class="nav__desplegable"><summary>Más</summary><div class="nav__panel"><a href="portafolio.html">Portafolio</a><a href="plan-90-dias.html">Plan de 90 días</a><a href="glosario.html">Glosario</a><a href="evaluacion.html">Evaluación final</a><a href="recursos.html">Recursos y bibliografía</a></div></details></nav>
+    <div class="cabecera__acciones">
+      <button type="button" id="btn-buscar" class="btn btn--fantasma btn--buscar" aria-label="Buscar en el curso (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="btn__texto">Buscar</span><kbd>Ctrl K</kbd>
+      </button>
+      <button type="button" id="btn-tema" class="btn btn--icono" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btn-menu" class="btn btn--icono btn--menu" aria-expanded="false" aria-controls="nav-principal" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="barra-progreso-lectura" aria-hidden="true"><span id="progreso-lectura"></span></div>
+</header>
+
+<main id="contenido">
+<nav class="migas contenedor" aria-label="Migas de pan"><a href="index.html">Inicio</a><span class="migas__sep" aria-hidden="true">/</span><a href="curso.html">Curso</a><span class="migas__sep" aria-hidden="true">/</span><span aria-current="page">Módulo 3</span></nav>
+<header class="cabecera-pagina"><div class="contenedor"><p class="cabecera-pagina__kicker">Módulo 3 · Intermedio · 6 h</p><h1>Prompting y diseño de interacciones didácticas</h1><p class="cabecera-pagina__desc">Escribir prompts que devuelven materiales utilizables: seis ingredientes, técnicas encadenadas y asistentes con los documentos de tu centro.</p><ul class="objetivos"><li class="objetivos__titulo">Al terminar este módulo sabrás</li><li>Escribir prompts con objetivo, contexto, rol, criterios de calidad, formato de salida y ejemplos.</li><li>Elegir la técnica de prompting adecuada para cada tarea docente, sin coleccionar trucos.</li><li>Encadenar prompts para producir SdA, rúbricas, adaptaciones y feedback que puedas verificar.</li><li>Convertir un prompt que funciona en un asistente reutilizable con documentos propios.</li></ul><div class="cabecera-pagina__meta"><span class="chip">7 lecciones</span><span class="chip">15534 palabras</span><span class="chip">Test de 9 preguntas</span><span class="chip"><a href="curso.html">Volver al mapa</a></span></div></div></header>
+<div class="contenedor layout-con-lateral">
+<aside class="lateral"><nav class="toc" aria-label="Lecciones del módulo"><p class="toc__titulo">Lecciones</p><ol class="toc__lista"><li><a href="#sec-introduccion-0" data-toc="sec-introduccion-0"><span class="toc__num">·</span>Introducción</a></li><li><a href="#leccion-3-1" data-toc="leccion-3-1"><span class="toc__num">3.1</span>Anatomía de un prompt que funciona</a></li><li><a href="#leccion-3-2" data-toc="leccion-3-2"><span class="toc__num">3.2</span>Frameworks y técnicas: del RTCF al encadenamiento</a></li><li><a href="#leccion-3-3" data-toc="leccion-3-3"><span class="toc__num">3.3</span>Planificar y diseñar: SdA, programación, DUA y rúbricas</a></li><li><a href="#leccion-3-4" data-toc="leccion-3-4"><span class="toc__num">3.4</span>Evaluar y dar feedback (sin delegar la decisión)</a></li><li><a href="#leccion-3-5" data-toc="leccion-3-5"><span class="toc__num">3.5</span>Comunicación, familias y gestión</a></li><li><a href="#leccion-3-6" data-toc="leccion-3-6"><span class="toc__num">3.6</span>Ingeniería de contexto: instrucciones, conocimiento y memoria</a></li><li><a href="#leccion-3-7" data-toc="leccion-3-7"><span class="toc__num">3.7</span>Asistentes personalizados y NotebookLM: tu primer colega digital</a></li><li><a href="#sec-cierre-del-modulo-8" data-toc="sec-cierre-del-modulo-8"><span class="toc__num">·</span>Cierre del módulo</a></li><li><a href="#sec-reto-de-transferencia-9" data-toc="sec-reto-de-transferencia-9"><span class="toc__num">·</span>Reto de transferencia</a></li><li><a href="#sec-evaluacion-del-modulo-10" data-toc="sec-evaluacion-del-modulo-10"><span class="toc__num">·</span>Evaluación del módulo</a></li></ol><div class="toc__progreso"><p class="toc__progreso-texto">Tu progreso</p><div class="progreso" data-progreso-modulo="modulo-03"><div class="progreso__barra"><span></span></div><p class="progreso__texto">0 de 7 lecciones</p></div></div></nav></aside>
+<article class="contenido" id="articulo">
+<section class="seccion" id="sec-introduccion-0"><h2>Introducción</h2><p>Recreo del martes. Una compañera de Ciencias de 2º de ESO te enseña la situación de aprendizaje que le ha preparado la IA: seis sesiones, tablas y rúbrica. Su veredicto: "Bonita, pero no sirve para mi grupo". Casi nadie deja de usar la IA porque la herramienta falle. La deja porque el resultado es genérico: pides "ideas para una actividad de fracciones" y recibes una lista que ya conocías, con la misma actividad de siempre redactada en tres párrafos. Esa experiencia se repite miles de veces cada curso y produce la conclusión equivocada: "esto no sirve para mi asignatura". Casi siempre sirve; lo que falla es el encargo.</p>
+<p>Este módulo es el más práctico del curso. No vas a aprender palabras mágicas ni a memorizar decenas de técnicas: vas a aprender a encargar trabajo con la misma precisión con la que encargas una fotocopiadora o explicas una tarea a un compañero que te sustituye. Un prompt que funciona tiene seis piezas —objetivo, contexto, rol, criterios, formato y ejemplos—, y cuando falta una, el modelo rellena el hueco con lo más común de internet. De ahí sale el material plano.</p>
+<p>Las siete lecciones siguen el recorrido real de un docente. En 3.1 montas la estructura del prompt y ves tres antes y después. En 3.2 eliges la técnica según la tarea y aprendes a encadenar pasos para no pedir seis cosas a la vez. En 3.3 diseñas: situación de aprendizaje, adaptación DUA y rúbrica, con un segundo modelo que audita lo que produjo el primero. En 3.4 evalúas y das feedback sin delegar la nota. En 3.5 escribes lo que más cuesta: comunicaciones a familias y documentos de gestión. En 3.6 ordenas el contexto como un recurso escaso (ingeniería de contexto). Y en 3.7 conviertes tu mejor prompt en un asistente con los documentos de tu departamento, para no empezar de cero cada lunes.</p>
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Marco UNESCO</p><div class="bloque__cuerpo"><p>Este módulo desarrolla la competencia <strong>Pedagogía con IA</strong> del AI Competency Framework for Teachers (UNESCO, 2024), en nivel <strong>Profundizar</strong>. Significa que no solo usas la IA para producir: la diseñas, la auditas y la conviertes en un sistema reutilizable que responde a tu currículo, no a un genérico de internet.</p></div></aside>
+<p>Cada lección termina con un entregable pequeño que puedes usar esta semana. Los prompts completos están en bloques copiables y también en la <a href="biblioteca-prompts.html">Biblioteca de prompts</a>, con las variables marcadas entre llaves para que las sustituyas por tu contexto. Antes de empezar, ten a mano el documento que más uses: la programación de tu materia, el decreto de currículo o tu plantilla de evaluación. Este módulo se aprende con un documento delante.</p></section>
+<section class="leccion" id="leccion-3-1" data-leccion="leccion-3-1" data-numero="3.1"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.1</p><h2>Anatomía de un prompt que funciona</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-1" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Escribes "dame ideas para una actividad de fracciones" y recibes una lista que ya conocías. El modelo sabe de fracciones; el problema es que le pediste ideas, no un producto. La respuesta nunca supera la información del encargo. Cuando la IA decepciona, casi nunca falta herramienta: faltan las seis piezas que convierten una petición en un encargo profesional.</p>
+<h3>Los seis ingredientes de un encargo profesional</h3>
+<p>Un prompt docente útil tiene siempre las mismas piezas, en este orden. Si te falta una, el modelo la rellena con el promedio de internet: contexto genérico, actividades de libro de texto y formato de ensayo.</p>
+<table>
+<thead>
+<tr>
+<th>Ingrediente</th>
+<th>La pregunta que responde</th>
+<th>Encargo flojo</th>
+<th>Encargo profesional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>¿Qué producto necesito, no qué tema?</td>
+<td>"Ideas de actividades"</td>
+<td>"Una secuencia de cuatro tareas con material imprimible y criterios de observación"</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>¿Para quién, con qué recursos y en cuánto tiempo?</td>
+<td>"Para Primaria"</td>
+<td>"4º de Primaria, 24 alumnos, 2 sesiones de 45 minutos, patio sin material, un alumno con movilidad reducida"</td>
+</tr>
+<tr>
+<td>Rol</td>
+<td>¿Desde qué criterio profesional debe responder?</td>
+<td>(sin rol)</td>
+<td>"Actúa como maestro de Educación Física con 15 años de experiencia en LOMLOE-CV"</td>
+</tr>
+<tr>
+<td>Criterios de calidad</td>
+<td>¿Qué hace bueno el resultado?</td>
+<td>(sin criterios)</td>
+<td>"Tareas con decisión motriz, sin eliminación, agrupamientos de cuatro, lenguaje claro, sin competitividad"</td>
+</tr>
+<tr>
+<td>Formato de salida</td>
+<td>¿Cómo lo quiero recibir?</td>
+<td>(sin formato)</td>
+<td>"Tabla con: sesión, objetivo, material, desarrollo, criterios de observación"</td>
+</tr>
+<tr>
+<td>Ejemplos</td>
+<td>¿Cómo es un resultado aceptable?</td>
+<td>(sin ejemplos)</td>
+<td>"Así redacto yo una tarea: [tres líneas de tu propia programación]"</td>
+</tr>
+</tbody>
+</table>
+<p>La tabla parece obvia y no lo es: en talleres con docentes es habitual que los prompts que traen escritos tengan solo el objetivo. Añadir contexto y formato es lo que más cambia el resultado, más que cambiar de modelo.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Una compañera de Inglés de 1º de ESO se queja: "Mis listas de vocabulario salen infantiles". Duda entre dos soluciones: pagar la versión de pago de su chatbot o añadir al prompt el curso, el nivel MCER del grupo (A2), el tema de la unidad y una tabla con palabra, ejemplo y traducción. ¿Qué cambia más el resultado?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Casi siempre, la segunda. El modelo gratuito ya sabe inglés de sobra; lo que no sabe es para quién escribe ni cómo quieres recibirlo. Sin contexto ni formato, cualquier modelo rellena con el promedio de internet, que en vocabulario suele ser nivel de Primaria. Cambiar de modelo sin cambiar el encargo te da el mismo material plano, mejor redactado.</p></details></div></aside>
+<h3>Antes y después: tres prompts del mismo día</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>Prompt de antes</th>
+<th>Prompt de después</th>
+<th>Qué cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rúbrica</td>
+<td>"Hazme una rúbrica para una exposición oral"</td>
+<td>"Rúbrica de 4 niveles para exposición oral de 3 minutos en 3º de ESO, con 4 criterios observables (claridad, estructura, uso de fuentes, lenguaje no verbal) y descriptores que distingan niveles por lo que hace el alumno"</td>
+<td>Descriptores observables en vez de adjetivos ("bueno", "excelente")</td>
+</tr>
+<tr>
+<td>Email a familia</td>
+<td>"Escribe un email a una familia por absentismo"</td>
+<td>"Email de 120 palabras a una familia de 2º de ESO por 6 faltas en 3 semanas, tono colaborativo, sin reproches, con una propuesta de reunión y un teléfono del centro. Sin datos de otros alumnos"</td>
+<td>Tono, longitud y límites de privacidad</td>
+</tr>
+<tr>
+<td>Actividad adaptada</td>
+<td>"Adapta esta actividad para un alumno con dislexia"</td>
+<td>"Adapta esta actividad para un alumno de 5º con dislexia: mismo objetivo, frases de menos de 12 palabras, sin doble negación, instrucciones numeradas, tipografía sin adornos, tiempo extra"</td>
+<td>Mantiene el objetivo y cambia solo el acceso</td>
+</tr>
+</tbody>
+</table>
+<p>Fíjate en el patrón: el prompt de después no es más largo por adornarlo. Cada frase añade una restricción que el modelo puede cumplir o incumplir, y por tanto que tú puedes revisar.</p>
+<h3>El ciclo profesional en cinco pasos</h3>
+<p>El prompt bueno no sale a la primera: se construye. Este es el ciclo que separa al docente que usa la IA del que se apoya en ella.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué haces</th>
+<th>Tiempo</th>
+<th>Señal de alarma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Encargo</td>
+<td>Escribes el prompt con los seis ingredientes</td>
+<td>3-5 min</td>
+<td>Falta contexto o formato</td>
+</tr>
+<tr>
+<td>2. Revisión</td>
+<td>Lees el resultado buscando errores de contenido, nivel y sesgo</td>
+<td>5 min</td>
+<td>Lo aceptas sin leer entero</td>
+</tr>
+<tr>
+<td>3. Crítica</td>
+<td>Pides al modelo que critique su propio resultado contra tus criterios</td>
+<td>2 min</td>
+<td>La crítica dice "está muy bien"</td>
+</tr>
+<tr>
+<td>4. Segunda iteración</td>
+<td>Aplicas la crítica y pides la versión corregida</td>
+<td>3 min</td>
+<td>El resultado no cambia</td>
+</tr>
+<tr>
+<td>5. Validación docente</td>
+<td>Compruebas datos, criterios y adecuación al grupo real</td>
+<td>5-10 min</td>
+<td>No puedes explicar de dónde sale un dato</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Plantilla maestra de prompt docente</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como {rol_profesional, p. ej. maestro de Educación Física con experiencia en LOMLOE-CV}.
+
+CONTEXTO
+- Etapa y curso: {etapa y curso}
+- Materia: {materia}
+- Grupo: {número de alumnos}, con {características relevantes: nivel, diversidad, recursos}
+- Tiempo disponible: {sesiones y duración}
+- Materiales disponibles: {materiales}
+- Marco curricular: {decreto o referencia que uses}
+
+TAREA
+Necesito {producto concreto: una secuencia de 4 tareas, una rúbrica de 4 criterios, un email de 120 palabras}. No quiero un listado de ideas generales.
+
+CRITERIOS DE CALIDAD
+- {criterio 1, p. ej. cada tarea incluye decisión motriz del alumno}
+- {criterio 2, p. ej. sin eliminación ni exposiciones forzadas}
+- {criterio 3, p. ej. lenguaje claro para alumnado de esa edad}
+
+FORMATO DE SALIDA
+{tabla con estas columnas / lista numerada / texto de X palabras}
+
+RESTRICCIONES
+- Si un dato no está en el contexto, escribe &quot;sin dato&quot; en lugar de inventarlo.
+- No cites normativa ni autores que no te haya dado.
+- Al final, indica qué partes debería revisar un docente y por qué.</code></pre></div>
+<h3>La segunda iteración: pedir crítica antes de pedir más</h3>
+<p>La primera respuesta suele ser la versión más previsible de tu encargo. La mejora no viene de pedir "más creativo", sino de pedir una crítica con criterios. Este segundo prompt se pega debajo del resultado y funciona mejor que reescribir todo.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Crítica y segunda iteración</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Vas a evaluar tu propia respuesta anterior con estos criterios:
+1. ¿Cada elemento se puede observar o medir en el aula, o hay adjetivos vacíos?
+2. ¿El nivel y el tiempo encajan con el contexto que te di?
+3. ¿Hay algo que suene a relleno, tópico o actividad de libro de texto?
+4. ¿Qué falta para que yo pueda usarlo mañana sin reescribirlo?
+
+Devuelve una tabla con: punto débil | por qué es un problema | corrección concreta. No repitas la respuesta entera. Después, escribe solo la versión corregida.</code></pre></div>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Un prompt no es una contraseña</p><div class="bloque__cuerpo"><p>No existen palabras mágicas. Los modelos generan la respuesta más probable para un contexto, y por eso el mismo prompt da resultados distintos en dos intentos. La consecuencia práctica es que no sirve memorizar frases: sirve aportar información y comprobar. Si un curso te promete "el prompt secreto", te está vendiendo lo único que no existe.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Una rúbrica de 4º de Primaria: mismo objetivo, dos prompts</p><div class="bloque__cuerpo"><p>Prompt de antes: "Hazme una rúbrica para evaluar un trabajo de grupo en Primaria".</p>
+<p>Resultado típico: cuatro columnas con "Excelente / Bueno / Regular / Malo" y descriptores como "participa activamente" o "muestra interés". Es inutilizable: dos docentes puntuarían distinto al mismo alumno porque nada de eso se observa.</p>
+<p>Prompt de después: "Rúbrica de 4 niveles para un trabajo de grupo de 4º de Primaria sobre el ciclo del agua. Cuatro criterios: (1) explica las tres fases con sus nombres, (2) usa un esquema o dibujo propio, (3) reparte y cumple su tarea en el grupo, (4) presenta en 2 minutos sin leer. Los descriptores del nivel 3 deben describir lo que hace el alumno, no cómo es."</p>
+<p>Resultado utilizable: el nivel 3 dice "nombra las tres fases y las ordena con un esquema propio; en el grupo asume una tarea y la termina; presenta mirando al público al menos la mitad del tiempo". Eso se observa y se puede explicar a las familias.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Reescribe tres prompts y compara</p><div class="bloque__cuerpo"><p>Duración: 20 minutos.</p>
+<ol>
+<li>Elige tres tareas reales de esta semana (una de diseño, una de evaluación, una de comunicación).</li>
+<li>Escribe el prompt como lo escribirías espontáneamente. Guárdalo.</li>
+<li>Reescríbelo con los seis ingredientes de la tabla.</li>
+<li>Lanza las dos versiones en el mismo modelo y compara en una tabla: qué añadió el segundo que el primero no tenía.</li>
+</ol>
+<p>Entregable: una tabla de tres filas con las dos versiones y una columna final con las etiquetas que faltaban (contexto, formato, criterios, ejemplos). Si los tres prompts mejoran con el mismo ingrediente, ya sabes cuál es tu punto débil.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Pedir ideas en lugar de productos</p><div class="bloque__cuerpo"><p>El error más caro es empezar por "dame ideas". Las ideas son lo único que no necesitas: un docente con experiencia tiene miles. Lo que falta es tiempo para convertirlas en material. Pide productos terminados —la ficha, la rúbrica, el email, el guion— y deja que el modelo trabaje sobre tu diseño. Cuando pidas ideas, acota: "cinco variantes de una tarea que ya existe", no "ideas para el tema".</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Un buen prompt es un encargo, no una pregunta</p><div class="bloque__cuerpo"><p>Si no puedes decir qué producto esperas, cómo sabrás que está bien, no estás listo para lanzar el prompt. Escribe primero el criterio de aceptación y luego la petición: es el mismo orden que usarías al encargar la impresión de un cuadernillo.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre el historial de tu chatbot, recupera el último prompt que usaste para preparar clase y añádele dos líneas: una de contexto (curso, número de alumnos, tiempo) y una de formato (tabla con columnas concretas). Lánzalo otra vez y pon las dos respuestas lado a lado.</p>
+<p><strong>Esta semana:</strong> rellena la plantilla maestra con tus datos fijos (etapa, materia, grupo, decreto) y guárdala en un documento de texto. Úsala para el problema de aula que elegiste en el módulo 0, por ejemplo la actividad de comprensión lectora de 2º de Primaria que nunca acabas de ajustar.</p>
+<p><strong>Para pensar:</strong> ¿Cuál de los seis ingredientes omites casi siempre y por qué crees que te pasa? ¿Qué criterio de calidad das por supuesto cuando preparas material y nunca has escrito en ningún sitio?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/prompting">Prompting | OpenAI API</a> — guía oficial de OpenAI, actualizada 2026.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Estrategias de diseño de prompts | Gemini API</a> — Google, instrucciones claras, ejemplos y encadenamiento.</li>
+<li><a href="https://arxiv.org/abs/2406.06608">The Prompt Report: A Systematic Survey of Prompt Engineering Techniques</a> — Schulhoff et al., 2024.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guía para el uso de IA generativa en educación e investigación</a> — UNESCO, 2023 (traducción al español disponible).</li>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">Guía sobre el uso de la IA en educación</a> — Ministerio de Educación, Formación Profesional y Deportes.</li>
+</ul></section>
+<section class="leccion" id="leccion-3-2" data-leccion="leccion-3-2" data-numero="3.2"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.2</p><h2>Frameworks y técnicas: del RTCF al encadenamiento</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-2" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Has visto en redes el "framework definitivo" para escribir prompts, lo pruebas con tu rúbrica y el resultado es igual de flojo. Una rúbrica no se encarga como un email, ni una corrección como una SdA. Hay decenas de técnicas y casi todos los cursos las enumeran sin decir cuándo usar cada una. Aquí hacemos lo contrario: ocho técnicas, la tarea para la que sirven y el momento en que estorban.</p>
+<h3>Los frameworks que sí merecen la pena</h3>
+<table>
+<thead>
+<tr>
+<th>Framework o técnica</th>
+<th>Qué aporta</th>
+<th>Cuándo usarlo</th>
+<th>Tarea docente típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RTCF (Rol, Tarea, Contexto, Formato)</td>
+<td>Estructura mínima de cualquier encargo</td>
+<td>Casi siempre; es la base</td>
+<td>Cualquier material desde cero</td>
+</tr>
+<tr>
+<td>CREA (Contexto, Rol, Encargo, Ajustes)</td>
+<td>Igual que RTCF con los ajustes explícitos al final</td>
+<td>Cuando el resultado se acerca pero no encaja</td>
+<td>Adaptar un material existente a tu grupo</td>
+</tr>
+<tr>
+<td>CRISPE (Capacidad, Idea, Petición, Personalidad, Experimento)</td>
+<td>Fuerza a definir la voz y a pedir variantes</td>
+<td>Cuando quieres explorar enfoques distintos</td>
+<td>Comunicados, guiones, actividades alternativas</td>
+</tr>
+<tr>
+<td>Cadena de pensamiento</td>
+<td>Pide razonamiento explícito antes de la conclusión</td>
+<td>Problemas con varios pasos o con datos que hay que cruzar</td>
+<td>Análisis de una prueba, cálculo de una nota ponderada</td>
+</tr>
+<tr>
+<td>Few-shot</td>
+<td>Das 2-3 ejemplos del resultado que quieres</td>
+<td>Cuando el formato importa más que el contenido</td>
+<td>Feedback con tu tono, comentarios de boletín</td>
+</tr>
+<tr>
+<td>Autocrítica</td>
+<td>El modelo evalúa su salida contra criterios</td>
+<td>Siempre que el resultado vaya al aula</td>
+<td>Rúbricas, SdA, comunicaciones delicadas</td>
+</tr>
+<tr>
+<td>Formato tabular</td>
+<td>Obliga a una estructura que puedes revisar celda a celda</td>
+<td>Diseño, comparación, planificación</td>
+<td>Secuencias, listas de cotejo, matrices</td>
+</tr>
+<tr>
+<td>Restricciones explícitas</td>
+<td>Prohíbe lo que no quieres</td>
+<td>Cuando el modelo se va de tono o de nivel</td>
+<td>Comunicaciones, adaptaciones, resúmenes</td>
+</tr>
+</tbody>
+</table>
+<p>Dos reglas de elección que ahorran tiempo. Primera: si puedes revisar el resultado en cinco minutos, usa RTCF y autocrítica; no necesitas más. Segunda: si el resultado depende de un documento o de un criterio que el modelo no tiene, no hay técnica que lo arregle: hay que adjuntar el documento y decírselo explícitamente.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Tienes que redactar 25 comentarios de boletín para un grupo de 1º de Bachillerato y quieres que suenen como tú: breves, directos, con una mejora concreta. ¿Qué técnica eliges?
+- A) CRISPE, para definir bien tu personalidad.
+- B) Cadena de pensamiento, para que razone cada comentario.
+- C) Few-shot, pegando tres comentarios tuyos de otros años.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>La C. Cuando lo que importa es el formato y el tono, nada funciona tan bien como enseñar dos o tres ejemplos reales. CRISPE sirve para explorar enfoques distintos, justo lo contrario de lo que quieres aquí. La cadena de pensamiento ayuda cuando hay datos que cruzar, no cuando hay que imitar una voz.</p></details></div></aside>
+<h3>Encadenamiento: partir tareas grandes en pasos verificables</h3>
+<p>Pedir seis cosas en un prompt devuelve seis respuestas mediocres, porque el modelo reparte su atención. El encadenamiento consiste en convertir una tarea grande en una serie de pasos donde cada salida se revisa antes de usarse como entrada del siguiente.</p>
+<table>
+<thead>
+<tr>
+<th>Paso de la cadena</th>
+<th>Prompt</th>
+<th>Qué revisas antes de continuar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Extrae de esta rúbrica los cuatro criterios y sus descriptores en una tabla"</td>
+<td>Que no haya añadido criterios que no están</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Analiza estas cinco producciones anonimizadas contra los criterios anteriores; devuelve tabla alumno × criterio"</td>
+<td>Que las citas existan en las producciones</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Redacta el feedback de cada alumno con la estructura medalla-misión-pista"</td>
+<td>Que cada frase se apoye en la tabla del paso 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Resume el patrón del grupo: qué criterio falla más y qué conviene repasar"</td>
+<td>Que el resumen no atribuya causas que no puedes probar</td>
+</tr>
+</tbody>
+</table>
+<p>La ventaja no es que el resultado sea más largo: es que cada eslabón se puede auditar. Si el paso 2 falla, retrocedes un paso, no reescribes toda la cadena.</p>
+<h3>Prompting con documentos: del chat a la consulta</h3>
+<p>La técnica que más cambia el trabajo docente es la más simple: adjuntar el documento y prohibir el conocimiento externo. Sin esa prohibición, el modelo mezcla lo que has subido con lo que vio en el entrenamiento, y esa mezcla es imposible de auditar.</p>
+<p>Cuatro reglas que se ponen siempre en el prompt: usa solo el texto adjunto; cita el apartado o párrafo del que sale cada afirmación; si el dato no consta, escribe "no consta"; y no completes la respuesta con formatos ni artículos que no aparezcan en el documento.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Consulta sobre un documento con citas</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Te adjunto un documento: {nombre del documento}.
+Normas:
+1. Responde solo con información que aparezca en el documento.
+2. Después de cada afirmación, cita entre corchetes el apartado, artículo o página de donde sale.
+3. Si la pregunta no se puede responder con el documento, escribe &quot;NO CONSTA EN EL DOCUMENTO&quot; y explica qué falta.
+4. No completes con normativa, autores ni datos de conocimiento general.
+
+Pregunta: {pregunta concreta}
+
+Devuelve la respuesta en un máximo de 6 líneas y, debajo, una lista de las citas usadas con el texto literal en el que te apoyas.</code></pre></div>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Modo incertidumbre para corregir</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>En cada respuesta, separa siempre tres bloques:
+- CONFIRMADO: lo que puedo verificar en los datos que te he dado.
+- DUDOSO: lo que depende de información que no tengo. Indica qué dato necesitarías.
+- NO LO SÉ: lo que no puedes saber con lo que tienes.
+
+Si una pregunta obliga a inventar un dato, una cita o una norma, escribe &quot;sin dato verificable&quot;. Prefiero una respuesta incompleta y honesta a una respuesta completa y falsa.</code></pre></div>
+
+<aside class="bloque bloque--dato" role="note"><p class="bloque__titulo">Cincuenta y ocho técnicas catalogadas</p><div class="bloque__cuerpo"><p>El estudio de referencia sobre prompting cataloga 58 técnicas para modelos de texto, además de 33 términos de vocabulario y 40 técnicas para otras modalidades. La utilidad práctica no está en conocerlas todas, sino en saber que la mayoría son variantes de seis patrones: instrucción, ejemplos, descomposición, razonamiento, crítica y formato. Fuente: <a href="https://arxiv.org/abs/2406.06608">The Prompt Report</a>, 2024.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Pensar paso a paso no es magia</p><div class="bloque__cuerpo"><p>Pedir razonamiento explícito ayuda en tareas con varios pasos, pero el razonamiento escrito también puede ser una justificación inventada después de la conclusión. La regla práctica: el razonamiento generado sirve para entender el criterio, no como prueba. Verifica el resultado con los datos de origen, igual que revisarías la argumentación de un compañero.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Una cadena de tres eslabones en Ciencias (3º de ESO)</p><div class="bloque__cuerpo"><p>Objetivo: corregir un informe de laboratorio de 28 alumnos sin perder dos tardes.</p>
+<p>Eslabón 1: "Extrae de esta rúbrica los criterios y sus descriptores de nivel 3, en tabla". Revisión: 2 minutos. El modelo intenta añadir "participación" porque es habitual en rúbricas; se elimina.</p>
+<p>Eslabón 2: se pegan cinco informes anonimizados con el prompt: "Para cada informe, indica en qué criterio se sitúa según los descriptores y cita la frase concreta que lo justifica. No puntúes todavía". Revisión: se comprueba que las frases citadas existen.</p>
+<p>Eslabón 3: "Con esa tabla, redacta un comentario de 60 palabras por alumno con: una fortaleza concreta, una mejora y una pista para la próxima vez". Revisión: se ajusta el tono y se comprueba que ningún comentario repite la plantilla.</p>
+<p>Resultado: 28 comentarios en unos 40 minutos con revisión real, frente a las dos tardes anteriores. La nota final la puso el docente, no la cadena.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Diseña una cadena de tres eslabones</p><div class="bloque__cuerpo"><p>Duración: 25 minutos.</p>
+<ol>
+<li>Elige una tarea de tu semana que tenga más de un paso (corregir, preparar una salida, montar un informe).</li>
+<li>Divídela en tres pasos donde la salida del primero sea la entrada del segundo.</li>
+<li>Escribe los tres prompts y la lista de comprobación de cada paso: qué revisas antes de continuar.</li>
+<li>Prueba la cadena con un caso pequeño real.</li>
+</ol>
+<p>Entregable: tres prompts numerados y, debajo de cada uno, las dos comprobaciones que harás antes de pasar al siguiente. Marca en qué paso has detectado un error que se habría propagado.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Meter seis tareas en un solo prompt</p><div class="bloque__cuerpo"><p>El prompt kilométrico se siente productivo y produce ruido. Si el resultado tiene partes que no encajan entre sí, o si el formato se rompe a mitad, no pidas "hazlo mejor": divide. El indicador de que necesitas cadena es simple: si para revisar el resultado tendrías que abrir dos documentos distintos, son dos prompts.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Las técnicas no sustituyen el contexto</p><div class="bloque__cuerpo"><p>Un prompt con CRISPE y sin tu programación producirá un texto elegante y ajeno a tu centro. La técnica ordena; el contexto decide. Primero el documento y el grupo, después la técnica.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> pega en tu chatbot el bloque "Modo incertidumbre" antes de tu siguiente consulta de trabajo, por ejemplo cómo calcular la nota ponderada de la evaluación en 4º de ESO con tus porcentajes. Fíjate en qué cae en DUDOSO y qué dato te pide.</p>
+<p><strong>Esta semana:</strong> convierte en cadena de tres eslabones la tarea de tu problema de aula del módulo 0 que hoy resuelves de un tirón. Si das Lengua en 6º de Primaria, prueba con la corrección de redacciones: extraer criterios, situar cinco textos con cita, redactar comentarios.</p>
+<p><strong>Para pensar:</strong> ¿En qué momento de tu semana estás pidiendo seis cosas a la vez, a la IA o a tu alumnado? ¿Qué paso de revisión te saltas cuando vas con prisa y qué te ha costado alguna vez?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Estrategias de diseño de prompts | Gemini API</a> — Google; incluye encadenamiento y división de instrucciones.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/prompting">Prompting | OpenAI API</a> — OpenAI; instrucciones, ejemplos y resultados estructurados.</li>
+<li><a href="https://arxiv.org/abs/2406.06608">The Prompt Report</a> — Schulhoff et al., 2024; taxonomía de 58 técnicas.</li>
+<li><a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a> — Wei et al., 2022.</li>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">GUÍA sobre el uso de la IA en educación</a> — Ministerio de Educación, FP y Deportes.</li>
+</ul></section>
+<section class="leccion" id="leccion-3-3" data-leccion="leccion-3-3" data-numero="3.3"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.3</p><h2>Planificar y diseñar: SdA, programación, DUA y rúbricas</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-3" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Pides una SdA de seis sesiones y en dos minutos tienes un documento impecable. Lo dejas listo para la programación hasta que buscas uno de sus criterios en el decreto y no existe. Los objetivos suenan bien y las actividades son variadas, pero no hay anclaje en tu currículo ni en tu grupo. En el diseño, el prompting no sustituye al conocimiento profesional: lo necesita más que nunca.</p>
+<h3>El flujo completo para una SdA alineada al currículo</h3>
+<p>El orden importa más que el prompt. Si empiezas pidiendo actividades, el modelo no tiene dónde enganchar los criterios y los añade al final, como un adorno.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué haces</th>
+<th>Qué le das al modelo</th>
+<th>Qué revisas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Anclaje</td>
+<td>Seleccionas competencias específicas, saberes y criterios de tu materia</td>
+<td>El texto literal del decreto que uses</td>
+<td>Que no invente códigos ni añada criterios</td>
+</tr>
+<tr>
+<td>2. Producto final</td>
+<td>Decides qué hará el alumnado y para qué</td>
+<td>Tu decisión, no la del modelo</td>
+<td>Que sea evaluable con los criterios elegidos</td>
+</tr>
+<tr>
+<td>3. Secuencia</td>
+<td>Repartes el trabajo en sesiones con inicio, práctica y cierre</td>
+<td>Número de sesiones, duración, recursos</td>
+<td>Carga real por sesión y progresión</td>
+</tr>
+<tr>
+<td>4. Materiales</td>
+<td>Generas fichas, ejemplos y apoyos</td>
+<td>Formato y nivel</td>
+<td>Nivel de lectura, licencias, precisión</td>
+</tr>
+<tr>
+<td>5. Evaluación</td>
+<td>Defines instrumentos y rúbrica</td>
+<td>Criterios y evidencias</td>
+<td>Que cada criterio tenga evidencia recogida</td>
+</tr>
+<tr>
+<td>6. Auditoría</td>
+<td>Un segundo modelo revisa la SdA completa</td>
+<td>La SdA y una lista de comprobación</td>
+<td>Coherencia entre los cinco pasos anteriores</td>
+</tr>
+</tbody>
+</table>
+<p>En la Comunitat Valenciana, para la concreción curricular se parte del Decreto 106/2022 y de sus modificaciones posteriores, la última el Decreto 96/2026 (DOGV de 25 de junio de 2026). Comprueba siempre el anexo de tu materia y etapa antes de dar por buenos los códigos que devuelve el modelo: es el error más frecuente y el más visible en una inspección.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Situación de aprendizaje completa con anclaje curricular</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como asesor pedagógico experto en {materia} y en el currículo de {etapa} de la Comunitat Valenciana.
+
+CONTEXTO
+- Grupo: {curso y número de alumnos}, con {características relevantes del grupo}.
+- Duración: {número} sesiones de {duración} minutos.
+- Materiales disponibles: {materiales}. Centro: {urbano/rural}, {recursos TIC disponibles}.
+- Referencia curricular que te doy: {pego aquí el texto literal de competencias específicas, saberes y criterios}.
+
+TAREA
+Diseña una situación de aprendizaje con este producto final: {producto final}.
+
+CONDICIONES
+1. Usa solo los códigos y criterios que aparecen en el texto que te he pegado. No añadas ninguno.
+2. Cada sesión debe indicar: objetivo, actividad de inicio, práctica principal, cierre reflexivo y evidencia de aprendizaje que se recoge.
+3. La evaluación debe apoyarse en tres instrumentos distintos y una rúbrica de 4 niveles.
+4. Incluye al menos dos medidas de atención a la diversidad que no cambien el objetivo.
+
+FORMATO
+- Tabla 1: competencias y criterios usados, con su código literal.
+- Tabla 2: secuencia de sesiones con las columnas anteriores.
+- Tabla 3: instrumentos de evaluación, evidencia y momento.
+- Rúbrica final en tabla de 4 niveles.
+
+Al terminar, escribe &quot;PUNTOS DUDOSOS&quot; con lo que no has podido fundamentar en el texto que te di.</code></pre></div>
+<h3>La auditoría: un segundo modelo que busca lo que tú no ves</h3>
+<p>El mismo modelo que generó la SdA la defenderá. La auditoría funciona mejor en un chat nuevo, con el texto pegado y sin la conversación anterior, y mejor aún con otro modelo distinto. No es desconfianza: es el mismo control de calidad que hace un compañero antes de enviar un documento a la inspección.</p>
+<table>
+<thead>
+<tr>
+<th>Qué audita</th>
+<th>Pregunta concreta</th>
+<th>Señal de alarma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alineación</td>
+<td>¿Cada criterio de evaluación tiene al menos una evidencia recogida?</td>
+<td>Criterios que aparecen solo en la rúbrica</td>
+</tr>
+<tr>
+<td>Carga</td>
+<td>¿Cabe cada sesión en el tiempo real, con cambios de espacio y agrupamientos?</td>
+<td>Sesiones con cuatro actividades principales</td>
+</tr>
+<tr>
+<td>Progresión</td>
+<td>¿La dificultad sube entre sesiones o se repite?</td>
+<td>Sesiones intercambiables sin consecuencias</td>
+</tr>
+<tr>
+<td>Viabilidad</td>
+<td>¿Los materiales están disponibles en el centro?</td>
+<td>Material que hay que comprar o fabricar</td>
+</tr>
+<tr>
+<td>Evaluación</td>
+<td>¿Los descriptores describen lo que hace el alumno?</td>
+<td>Adjetivos: "adecuado", "notable"</td>
+</tr>
+<tr>
+<td>Currículo</td>
+<td>¿Los códigos existen en el decreto de la materia?</td>
+<td>Códigos con formato distinto al oficial</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Auditoría crítica de una SdA</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Te pego una situación de aprendizaje completa. No la reescribas.
+
+Audítala con esta lista de comprobación y devuelve una tabla con: problema | gravedad (alta/media/baja) | corrección concreta.
+1. Alineación: ¿cada criterio de evaluación tiene evidencia recogida en alguna sesión?
+2. Carga: ¿alguna sesión es irreal para el tiempo disponible?
+3. Progresión: ¿la dificultad crece o hay sesiones intercambiables?
+4. Materiales: ¿hay algo que no esté disponible en un centro público estándar?
+5. Evaluación: ¿los descriptores describen acciones observables o son adjetivos?
+6. Currículo: ¿algún código no parece del decreto que se indica?
+
+Sé duro y concreto. Al final, ordena las cinco correcciones por impacto sobre el aprendizaje, no por facilidad.
+
+SDA:
+{pego la SdA}</code></pre></div>
+<h3>Adaptación DUA: tres principios, ocho variantes</h3>
+<p>El Diseño Universal para el Aprendizaje (DUA) es un marco que planifica desde el principio varias formas de acceder al contenido, de implicarse y de expresar lo aprendido. No consiste en bajar el nivel, sino en ofrecer varias puertas al mismo objetivo. La IA es buena generando variantes rápidas; tú decides cuáles tienen sentido.</p>
+<table>
+<thead>
+<tr>
+<th>Principio</th>
+<th>Variante</th>
+<th>Ejemplo concreto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Representación</td>
+<td>Texto en lectura fácil</td>
+<td>Mismo contenido en frases cortas y vocabulario básico</td>
+</tr>
+<tr>
+<td>Representación</td>
+<td>Versión audio</td>
+<td>El texto leído para quien procesa mejor escuchando</td>
+</tr>
+<tr>
+<td>Representación</td>
+<td>Esquema visual</td>
+<td>Mapa con las ideas clave y las relaciones</td>
+</tr>
+<tr>
+<td>Representación</td>
+<td>Glosario previo</td>
+<td>Cinco términos definidos antes de empezar</td>
+</tr>
+<tr>
+<td>Acción y expresión</td>
+<td>Producto alternativo</td>
+<td>Explicar con un póster, un audio o una demostración</td>
+</tr>
+<tr>
+<td>Acción y expresión</td>
+<td>Tiempo flexible</td>
+<td>Misma tarea con margen ampliado, no con menos contenido</td>
+</tr>
+<tr>
+<td>Implicación</td>
+<td>Elección del tema</td>
+<td>Dos opciones con los mismos criterios</td>
+</tr>
+<tr>
+<td>Implicación</td>
+<td>Feedback frecuente</td>
+<td>Revisión intermedia en vez de solo la entrega final</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>En Geografía de 3º de ESO, la tarea pide explicar tres causas de la despoblación rural. Para una alumna que lee despacio y pierde el hilo en textos largos, la adaptación DUA correcta es pedirle solo una causa. ¿Verdadero o falso?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. Eso cambia el objetivo, no el acceso. La adaptación DUA mantiene las tres causas y el criterio de evaluación, y cambia la puerta de entrada: texto en lectura fácil, esquema visual de las tres causas o la opción de explicarlas en un audio. Si el currículo pide tres causas, siguen siendo tres.</p></details></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Adaptación de un material por perfil</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Adapta el material adjunto para un alumno de {curso} con este perfil: {descripción funcional, sin diagnósticos ni nombres: p. ej. &quot;lee despacio, pierde el hilo en instrucciones encadenadas, rinde mejor con apoyo visual&quot;}.
+
+Reglas:
+- Mantén el objetivo de aprendizaje y los criterios de evaluación.
+- Cambia solo el acceso: longitud de frases, instrucciones numeradas, apoyo visual, vocabulario.
+- No simplifiques el contenido conceptual: si el currículo pide tres causas, siguen siendo tres.
+- Señala en una tabla qué has cambiado y por qué.
+- Añade una versión de ampliación para alumnado que termina antes.
+
+Material: {pego el material}</code></pre></div>
+<h3>Rúbricas: de criterios a descriptores observables</h3>
+<p>Una rúbrica que se pueda discutir con una familia en cinco minutos tiene descriptores observables. Si dos docentes aciertan a poner la misma nota al mismo alumno, la rúbrica funciona; si no, es decoración.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio mal escrito</th>
+<th>Problema</th>
+<th>Criterio traducido a observable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Participa activamente"</td>
+<td>No define la conducta ni la frecuencia</td>
+<td>"Interviene al menos dos veces por sesión aportando una idea nueva o una pregunta"</td>
+</tr>
+<tr>
+<td>"Usa las fuentes correctamente"</td>
+<td>"Correctamente" es una opinión</td>
+<td>"Cita al menos dos fuentes distintas y distingue lo que dice cada una"</td>
+</tr>
+<tr>
+<td>"Muestra interés"</td>
+<td>Evalúa una actitud interna</td>
+<td>"Entrega el trabajo en plazo y lo mejora tras el feedback"</td>
+</tr>
+<tr>
+<td>"Nivel alto"</td>
+<td>No describe la acción</td>
+<td>"Resuelve los tres casos sin apoyo y explica el criterio que aplica"</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Rúbrica de 4 niveles con descriptores observables</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Diseña una rúbrica para {tarea} en {curso de etapa}, con estos {número} criterios: {lista de criterios}.
+
+Reglas:
+1. Cuatro niveles: 1 = no alcanza, 2 = en proceso, 3 = alcanza, 4 = destacado.
+2. Cada descriptor debe describir lo que hace el alumno, con un verbo de acción y una condición observable. Prohibidos adjetivos como &quot;adecuado&quot;, &quot;notable&quot;, &quot;excelente&quot;.
+3. Si un criterio no se puede observar en la tarea, dilo y propón cómo recoger esa evidencia.
+4. Incluye una fila final con &quot;qué hacer si el alumno está en nivel 1&quot;, con una medida concreta.
+
+Formato: tabla con criterio en la primera columna y los cuatro niveles en las siguientes. Máximo 25 palabras por descriptor.</code></pre></div>
+
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">De prompt a asistente: un docente de inglés con guardarraíles (Singapur)</p><div class="bloque__cuerpo"><p>Caso documentado: Ghazali bin Abdul Wahab, Lead Teacher de Inglés en Canberra Secondary School (Singapur). Empezó pidiendo ideas para temas de redacción y llegó a diseñar chatbots con instrucciones estrictas que se niegan a dar respuestas directas: ante "¿cuál es el tema de este poema?", el bot responde con preguntas hasta que el alumno aporta su propia interpretación. También usa cuadernos de fuentes para generar apuntes y podcasts de repaso a partir de discursos y artículos que sube. Recibió el premio de innovación educativa de su Ministerio. Resultados cualitativos declarados por el propio docente: más profundidad en las preguntas del alumnado y más tiempo para la parte humana de la tutoría. Sin datos públicos de aprendizaje medidos.</p>
+<p>Qué puedes copiar: (1) sus instrucciones no son "explica esto", son "antes de ayudar, pide al alumno lo que ya ha hecho"; (2) usa el cuaderno de fuentes para que el material salga del texto, no del modelo; (3) el diseño lo firma el docente, la herramienta solo lo ejecuta.</p>
+<p>Más información: <a href="https://www.schoolbag.edu.sg/story/how-this-english-teacher-went-from-noob-to-ai-champ/">How this English teacher went from noob to AI champ</a> — Schoolbag, Ministerio de Educación de Singapur, 3 de noviembre de 2025.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Extracto de una SdA de Educación Física, 4º de Primaria</p><div class="bloque__cuerpo"><p>Caso: grupo de 24 alumnos, 6 sesiones, patio sin material, un alumno con movilidad reducida. Producto final: una feria de malabares de 40 minutos para otra clase.</p>
+<p>La SdA resultante incluye, en la segunda sesión: inicio de 8 minutos con malabares de dos pelotas en desplazamiento; práctica principal en cuatro estaciones con una variante accesible por estación (lanzar y recoger sentado o desde silla para quien lo necesite); cierre de 5 minutos con dos preguntas sobre qué patrón ha mejorado. Evidencia recogida: ficha de tres casillas por estación y observación de dos criterios de la rúbrica.</p>
+<p>Criterios usados: "Coordina lanzamiento y recepción con dos objetos" y "Ajusta su actuación tras la reflexión". El modelo proponía un tercer criterio sobre "compromiso y esfuerzo"; se descartó porque no se recogía evidencia y no se podía evaluar de forma justa.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Audita una SdA que ya uses</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige una SdA o una unidad de tu programación actual.</li>
+<li>Pégala en un chat nuevo con el prompt de auditoría de esta lección.</li>
+<li>Siéntate a decidir, problema a problema: ¿es real?, ¿rompe el diseño o solo el texto?, ¿quiénes ganan y quiénes pierden si lo dejo así?</li>
+<li>Aplica el modelo de SdA de esta lección solo si de verdad necesitas rehacerla.</li>
+</ol>
+<p>Entregable: la tabla de auditoría con al menos tres problemas aceptados y una tarea concreta y mínima para corregir cada uno.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir actividades con criterios de evaluación</p><div class="bloque__cuerpo"><p>El modelo rellena la columna de evaluación con las actividades que acaba de inventar ("la maqueta", "la exposición") y tú lo aceptas porque suena coherente. La actividad es el medio; el criterio es lo que observas y valoras. Si el criterio no cabe en una frase que empiece por "cuando el alumno...", todavía no es un criterio.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Criterios, saberes y actividades no son lo mismo</p><div class="bloque__cuerpo"><p>Saberes: qué se enseña. Criterios: qué se observa para valorar el aprendizaje. Actividades: cómo se practica. Suena básico y es donde fallan la mitad de las SdA generadas. Antes de escribir el prompt, ten separadas las tres columnas: si no están claras en tu cabeza, no lo estarán en la respuesta del modelo.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">El prompt monta el esqueleto; tú diseñas la experiencia</p><div class="bloque__cuerpo"><p>La IA puede darte la estructura, las variantes y el primer borrador de la rúbrica en diez minutos. Lo que no puede darte es la decisión de qué merece la pena que tu grupo aprenda esta semana. Eso sigue siendo tu trabajo, y es el que da sentido a todo lo demás.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> busca en tu rúbrica más usada un descriptor con "adecuado", "correctamente" o "muestra interés". Reescríbelo empezando por "cuando el alumno..." y con una condición que puedas contar, como en la tabla de esta lección.</p>
+<p><strong>Esta semana:</strong> elige la ficha que vayas a usar en la próxima clase, por ejemplo los problemas de proporcionalidad de 2º de ESO, y pide con el prompt de adaptación dos variantes DUA: lectura fácil y esquema visual. Ofrécelas a todo el grupo, no solo a quien tiene informe, y anota quién elige cada una.</p>
+<p><strong>Para pensar:</strong> ¿Qué criterio de tu programación no podrías defender delante de una familia porque no recoges evidencia de él? ¿Qué anotarías en tu portafolio sobre la diferencia entre lo que el modelo propuso y lo que tú decidiste?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://ai.google.dev/gemini-api/docs/prompting-strategies">Estrategias de prompts | Gemini API</a> — Google; separar instrucciones y encadenar pasos.</li>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">GUÍA sobre el uso de la IA en educación</a> — Ministerio de Educación, FP y Deportes.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO; validación humana y diseño pedagógico.</li>
+<li><a href="https://arxiv.org/abs/2406.06608">The Prompt Report</a> — Schulhoff et al., 2024; formato tabular y autocrítica entre las técnicas catalogadas.</li>
+<li><a href="https://www.schoolbag.edu.sg/story/how-this-english-teacher-went-from-noob-to-ai-champ/">How this English teacher went from noob to AI champ</a> — Schoolbag, 2025.</li>
+</ul></section>
+<section class="leccion" id="leccion-3-4" data-leccion="leccion-3-4" data-numero="3.4"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.4</p><h2>Evaluar y dar feedback (sin delegar la decisión)</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-4" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Domingo por la tarde, una pila de 30 exámenes y la tentación de pegarlos todos en un chat y pedir la nota. Corregir es la tarea que más horas consume y la que más consecuencias tiene: una nota mal puesta afecta a una familia, a una beca, a una repetición. También es donde más fácil resulta meter datos personales en una herramienta que no controlas. La IA puede quitarte la parte mecánica de la evaluación; sin un protocolo previo, te quita también la profesional.</p>
+<h3>Qué se puede delegar y qué no</h3>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>¿Delegable?</th>
+<th>Condición</th>
+<th>Quién decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generar ítems y distractores</td>
+<td>Sí</td>
+<td>Revisión de contenido, nivel y respuesta correcta</td>
+<td>Docente</td>
+</tr>
+<tr>
+<td>Clasificar respuestas cortas contra una rúbrica</td>
+<td>Sí, con muestreo</td>
+<td>Rúbrica explícita y cita literal de la respuesta</td>
+<td>Docente</td>
+</tr>
+<tr>
+<td>Redactar comentarios de feedback</td>
+<td>Sí</td>
+<td>Cada comentario se apoya en una evidencia de la tabla</td>
+<td>Docente</td>
+</tr>
+<tr>
+<td>Corregir producciones abiertas complejas</td>
+<td>Parcialmente</td>
+<td>Solo como borrador; revisión individual obligatoria</td>
+<td>Docente</td>
+</tr>
+<tr>
+<td>Poner la nota final</td>
+<td>No</td>
+<td>Ninguna herramienta firma una evaluación</td>
+<td>Docente</td>
+</tr>
+<tr>
+<td>Decidir promoción, adaptación o medida extraordinaria</td>
+<td>No</td>
+<td>Requiere juicio profesional y equipo</td>
+<td>Docente y equipo</td>
+</tr>
+</tbody>
+</table>
+<p>La regla operativa es sencilla: la IA puede preparar, redactar, clasificar y avisar; no puede firmar. Cuando alguien presenta una herramienta de corrección automática como "sustituta del docente", está vendiendo una decisión que no le corresponde tomar.</p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">¿Verdadero o falso?</p><div class="bloque__cuerpo"><p>Una profesora de Lengua de 1º de Bachillerato pide al modelo una nota del 1 al 10 para cada comentario de texto. Lee las notas propuestas, le parecen razonables y las pasa a su cuaderno. Como las ha revisado, la decisión es suya. ¿Verdadero o falso?</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Falso. "Me parece razonable" es una impresión, no una revisión: no ha contrastado ninguna nota con una evidencia ni con un criterio. La intervención humana significativa exige que el modelo devuelva niveles por criterio con la cita literal que los justifica y que la docente decida a partir de esa tabla. Si no puede explicar a una familia de qué frase sale el 6, la nota la ha puesto la máquina.</p></details></div></aside>
+<h3>Generación de ítems: tipos, niveles y distractores</h3>
+<p>Un banco de preguntas generado en dos minutos vale poco si todas las preguntas piden recordar. La revisión debe mirar el nivel cognitivo, no solo la corrección gramatical.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de ítem</th>
+<th>Para qué sirve</th>
+<th>Trampa frecuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opción múltiple</td>
+<td>Comprobar comprensión de conceptos con una respuesta correcta clara</td>
+<td>Distractores absurdos que se descartan sin leer</td>
+</tr>
+<tr>
+<td>Respuesta corta</td>
+<td>Verificar precisión de un procedimiento</td>
+<td>Aceptar como válida cualquier variante léxica</td>
+</tr>
+<tr>
+<td>Ordenación o emparejamiento</td>
+<td>Comprobar relaciones y secuencias</td>
+<td>Ítems cuya solución se deduce por eliminación</td>
+</tr>
+<tr>
+<td>Caso breve</td>
+<td>Aplicar a una situación nueva</td>
+<td>Que el caso sea el mismo ejemplo del libro</td>
+</tr>
+<tr>
+<td>Pregunta abierta con rúbrica</td>
+<td>Evaluar argumentación y transferencia</td>
+<td>Criterios que el alumnado no conoce</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Banco de ítems con niveles cognitivos y distractores plausibles</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Actúa como experto en evaluación de {materia} para {curso}.
+
+Tema: {tema}. Contenido que entra: {contenido literal o resumen}.
+Número de ítems: {número}, con esta distribución: {n} de recordar, {n} de comprender, {n} de aplicar, {n} de analizar.
+
+Reglas:
+1. Cuatro opciones por ítem, exactamente una correcta.
+2. Cada distractor debe corresponder a un error frecuente real de alumnado de este nivel, no a una opción absurda.
+3. Prohibido &quot;todas las anteriores&quot;, &quot;ninguna de las anteriores&quot; y opciones que se excluyan entre sí.
+4. Indica el nivel cognitivo de cada ítem y justifica en una línea por qué el distractor es plausible.
+5. Al final, lista los ítems que podrían ser ambiguos y cómo reformularlos.
+
+Formato: tabla con número, enunciado, cuatro opciones, correcta, nivel y justificación del distractor.</code></pre></div>
+<h3>Corrección asistida con rúbrica: el protocolo seguro</h3>
+<p>El orden de los pasos no es burocrático; cada uno evita un tipo de error distinto.</p>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Acción</th>
+<th>Qué evita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Anonimizar: quitar nombres, números de expediente, fotos y cualquier dato identificativo</td>
+<td>Envío de datos personales a un tercero</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Pegar en lotes de cinco producciones</td>
+<td>Que el modelo pierda criterio en lotes grandes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pedir tabla criterio × nivel con cita literal de la producción</td>
+<td>Notas que no se pueden justificar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Revisar a mano una muestra de al menos una de cada cinco</td>
+<td>Deriva del modelo en casos límite</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Decidir y firmar la nota el docente</td>
+<td>Decisiones automatizadas sin supervisión</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Corrección con rúbrica y cita literal</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Vas a clasificar cinco producciones anonimizadas de alumnado de {curso} según esta rúbrica:
+{pego la rúbrica con criterios y niveles}
+
+Para cada producción, devuelve una tabla con:
+- Criterio | nivel alcanzado (1-4) | frase literal de la producción que lo justifica | qué falta para subir al siguiente nivel.
+
+Reglas:
+1. No pongas ninguna nota final ni calificación global: solo niveles por criterio.
+2. Si no encuentras evidencia para un criterio, escribe &quot;SIN EVIDENCIA&quot; y no supongas nada.
+3. No compares unas producciones con otras.
+4. No adivines quién ha escrito cada una.
+5. Señala al final los casos límite que un docente debería revisar a mano y por qué.
+
+Producciones:
+{pego las cinco producciones anonimizadas}</code></pre></div>
+
+<aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Evaluar con IA tiene límites legales y éticos</p><div class="bloque__cuerpo"><p>Tres reglas que no se negocian. Primera: no se suben datos identificativos de menores a herramientas sin contrato de encargado del tratamiento ni garantías de privacidad adecuadas; anonimiza siempre. Segunda: la evaluación con efectos sobre el alumnado requiere intervención humana significativa; una decisión basada únicamente en una máquina puede vulnerar el derecho a no ser objeto de decisiones individuales automatizadas. Tercera: transparencia con el alumnado y las familias sobre cuándo y cómo se usa la IA en la evaluación, y coherencia con la política de IA del centro. El detalle legal está en el módulo 2, y ninguna herramienta exime al docente de firmar la evaluación.</p></div></aside>
+<h3>Feedback formativo: medalla, misión y pista</h3>
+<p>Un comentario útil no dice "bien" ni "mejora la expresión": dice qué ha hecho bien, qué tiene que hacer distinto y cómo empezar. La estructura medalla-misión-pista funciona en Primaria y en Bachillerato porque obliga a las tres partes.</p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué hace</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medalla</td>
+<td>Nombra una fortaleza concreta con evidencia</td>
+<td>"Has explicado dos causas con un ejemplo propio; eso es lo que pedía el criterio 2"</td>
+</tr>
+<tr>
+<td>Misión</td>
+<td>Una sola mejora prioritaria, accionable</td>
+<td>"En el próximo trabajo, cierra cada párrafo con una frase que conecte con la pregunta"</td>
+</tr>
+<tr>
+<td>Pista</td>
+<td>Cómo empezar, sin hacerle el trabajo</td>
+<td>"Puedes usar: 'Esto se relaciona con... porque...'"</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Feedback formativo en tres movimientos</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Redacta el comentario de feedback para cada alumno a partir de esta tabla de corrección.
+
+Estructura de cada comentario (máximo 70 palabras):
+1. MEDALLA: una fortaleza concreta citando la evidencia de la tabla.
+2. MISIÓN: una sola mejora prioritaria, expresada como acción que el alumno puede hacer en el siguiente trabajo.
+3. PISTA: una frase de arranque o un ejemplo breve, sin resolverle la tarea.
+
+Reglas:
+- Tono cercano y directo, sin superlativos vacíos.
+- Prohibido &quot;excelente&quot;, &quot;muy bien&quot;, &quot;podrías mejorar&quot;, &quot;sigue así&quot;.
+- Adapta el registro a {curso de etapa}.
+- Si un alumno no tiene evidencia en un criterio, no inventes un logro.
+
+Al final, comprueba que ningún comentario se pueda pegar en otro alumno sin que se note.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Secundaria: 32 exámenes cortos, una tarde que se convierte en 50 minutos</p><div class="bloque__cuerpo"><p>Situación: 4º de ESO, Historia, 32 respuestas de cuatro preguntas abiertas. Corrección tradicional: una tarde entera. Protocolo con IA: se quitan los nombres y se sustituyen por códigos; se pegan en lotes de cinco; se usa el prompt de corrección con cita literal; se revisan a mano las producciones de los códigos elegidos al azar (una de cada cinco) y todos los casos límite que marca el modelo; se redacta el feedback con el prompt de tres movimientos y se lee uno por uno antes de enviarlo.</p>
+<p>Resultado realista de este flujo: entre 50 y 60 minutos de trabajo docente, con más evidencia escrita que antes y con notas justificables. La ganancia no es solo de tiempo: es que cada nota tiene ahora una frase debajo que la sostiene, y esa frase sirve en una reclamación o en una reunión de familias.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Corrige cinco producciones y compara</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige cinco producciones reales de la última tarea y anonimízalas.</li>
+<li>Corrígelas primero a mano con tu rúbrica y anota los niveles: ese es tu criterio de referencia.</li>
+<li>Aplica el prompt de corrección con cita literal.</li>
+<li>Compara: en cuántas coincide el nivel, en cuáles discrepa y por qué.</li>
+<li>Si en dos o más discrepas, el problema no es el modelo: la rúbrica es ambigua. Reescríbela.</li>
+</ol>
+<p>Entregable: tabla con las cinco producciones, tu nivel, el nivel del modelo, el motivo de la discrepancia y la frase de la rúbrica que has reescrito.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Dar la nota con IA sin rúbrica</p><div class="bloque__cuerpo"><p>Pedir "ponme nota a este examen del 1 al 10" devuelve un número plausible que no se puede defender ante nadie: ni ante el alumno, ni ante la familia, ni ante jefatura. Sin criterios explícitos no hay evaluación, solo impresión disfrazada de número. Si vas a usar IA para corregir, empieza por la rúbrica; si no tienes rúbrica, esa es la tarea de esta semana.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">Los detectores de texto no son prueba</p><div class="bloque__cuerpo"><p>Varios estudios de 2025 y 2026 documentan tasas de falsos positivos en los detectores de texto generado, incluidos casos de textos escritos por estudiantes reales que aparecen como generados. Un informe de un detector no es una prueba: es una señal para revisar. Si tienes dudas, usa evidencias de proceso —borradores, defensa oral, historial de edición—, no el porcentaje de una herramienta.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">La IA prepara; el docente firma</p><div class="bloque__cuerpo"><p>Todo lo que haga la máquina antes de la decisión es bienvenido. Lo que decida después de la decisión es una irresponsabilidad. La firma, el criterio y la explicación ante una familia son del docente.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> abre los últimos tres comentarios que dejaste en una tarea de Aules o Google Classroom. Reescribe uno con medalla, misión y pista, y comprueba si se podría pegar en otro alumno sin que se note.</p>
+<p><strong>Esta semana:</strong> prepara el próximo control con el prompt de banco de ítems, fijando la distribución por niveles cognitivos. Por ejemplo, en FP de Sistemas Microinformáticos y Redes, ocho ítems sobre montaje de equipos: dos de recordar, tres de aplicar y tres de analizar. Si usas Aules, pide la salida en formato GIFT para importarla al banco de preguntas y revisa cada distractor antes de publicar.</p>
+<p><strong>Para pensar:</strong> ¿Qué parte de tu corrección es de verdad juicio profesional y cuál es mecánica que repites sin pensar? ¿Cuántas de tus notas del último trimestre podrías justificar con una frase literal del trabajo del alumno?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://zenodo.org/records/23012136">False Positives in AI Writing Detection: A Small-Scale Empirical Study Using Authentic Filipino Student Essays</a> — Zenodo, 2026.</li>
+<li><a href="https://ieeexplore.ieee.org/document/11537020">Benchmarking AI-Generated Text Detection Tools in Academic Writing: An Experimental Evaluation</a> — IEEE, 2026.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">GUÍA sobre el uso de la IA en educación</a> — Ministerio de Educación, FP y Deportes.</li>
+<li><a href="https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms">Claude for Teachers: your data and our terms</a> — Anthropic; condiciones de datos en el plan docente.</li>
+</ul></section>
+<section class="leccion" id="leccion-3-5" data-leccion="leccion-3-5" data-numero="3.5"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.5</p><h2>Comunicación, familias y gestión</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-5" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Llevas veinte minutos delante del mismo email y aún no has pasado del saludo. El que más cuesta no es el largo: es el difícil. La familia que no está de acuerdo con una nota, el alumno que falta sin justificar, la salida que se complica. Ahí la IA ayuda de verdad, porque separa el contenido del enfado y te deja un texto que no empeora la situación. También es donde un descuido de privacidad hace más daño: un nombre en el párrafo equivocado convierte una gestión en un incidente.</p>
+<h3>La regla del destinatario</h3>
+<p>Antes de escribir el prompt, decide a quién escribes. El mismo hecho se cuenta distinto a una familia en conflicto, al equipo directivo o al claustro.</p>
+<table>
+<thead>
+<tr>
+<th>Destinatario</th>
+<th>Registro</th>
+<th>Longitud</th>
+<th>Qué evitar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Familia en conflicto</td>
+<td>Cercano y neutro</td>
+<td>100-150 palabras</td>
+<td>Reproches, adjetivos, comparaciones con otros alumnos</td>
+</tr>
+<tr>
+<td>Familia colaboradora</td>
+<td>Cercano y concreto</td>
+<td>80-120 palabras</td>
+<td>Letra pequeña, tecnicismos innecesarios</td>
+</tr>
+<tr>
+<td>Equipo directivo</td>
+<td>Formal y sintético</td>
+<td>150-250 palabras</td>
+<td>Ambigüedad sobre hechos y fechas</td>
+</tr>
+<tr>
+<td>Claustro</td>
+<td>Directo y operativo</td>
+<td>100-200 palabras</td>
+<td>Rodeos y justificaciones largas</td>
+</tr>
+<tr>
+<td>Alumnado</td>
+<td>Claro y motivador</td>
+<td>60-100 palabras</td>
+<td>Ironía, sarcasmo, dobles sentidos</td>
+</tr>
+<tr>
+<td>Administración</td>
+<td>Formal y trazable</td>
+<td>Según modelo</td>
+<td>Opiniones personales sin respaldo</td>
+</tr>
+</tbody>
+</table>
+<h3>Anatomía de un email difícil</h3>
+<p>Cinco piezas, siempre en el mismo orden: asunto que anuncia el tema, hechos sin adjetivos, consecuencia concreta, propuesta de acción con plazo y canal de contacto. Lo que no aparece: la interpretación de las intenciones de la familia y cualquier referencia a otros alumnos.</p>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Función</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asunto</td>
+<td>Que se sepa de qué va sin abrir</td>
+<td>"Reunión sobre faltas de asistencia de 2º de ESO"</td>
+</tr>
+<tr>
+<td>Hechos</td>
+<td>Base objetiva, fechada y verificable</td>
+<td>"Se han registrado seis faltas sin justificar entre el 8 y el 26 de septiembre"</td>
+</tr>
+<tr>
+<td>Consecuencia</td>
+<td>Por qué importa y qué establece el centro</td>
+<td>"El centro activa el protocolo de absentismo cuando se superan cinco faltas"</td>
+</tr>
+<tr>
+<td>Propuesta</td>
+<td>Una acción concreta, con fecha</td>
+<td>"Propongo una reunión el martes 6 a las 16:00, presencial o por teléfono"</td>
+</tr>
+<tr>
+<td>Canal</td>
+<td>Cómo responder</td>
+<td>"Puede confirmar por este correo o llamando al 964 XXX XXX"</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Predice</p><div class="bloque__cuerpo"><p>Vas a escribir a la familia de un alumno de 5º de Primaria que no entrega las tareas. ¿Cuál de estas tres frases conservarías en el email?
+- A) "Como ya saben, su hijo se distrae con mucha facilidad."
+- B) "Lamentamos comunicarles que, en el marco del seguimiento, se ha detectado una situación."
+- C) "El 14 y el 21 de octubre no entregó la tarea de Matemáticas."</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>Solo la C. Es un hecho fechado y verificable, sin adjetivos. La A interpreta y reprocha ("como ya saben"), justo lo que activa la defensa de la familia. La B parece neutra, pero es tono de empresa: no dice nada concreto y obliga a la familia a adivinar qué pasa.</p></details></div></aside>
+
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Email difícil a una familia</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Redacta un email a la familia de un alumno de {curso} sobre este asunto: {asunto}.
+
+HECHOS VERIFICADOS (no añadas ninguno más): {lista de hechos con fechas}.
+ACCIÓN QUE PROPONE EL CENTRO: {acción y plazo}.
+
+Reglas:
+1. Máximo {150} palabras, contando saludo y despedida.
+2. Tono colaborativo: el centro informa y propone, no reprocha.
+3. Prohibido: adjetivos sobre la familia o el alumno, comparaciones con otros casos, referencias a otros alumnos, ironía.
+4. Estructura: asunto, saludo, hechos en dos frases, qué hace el centro, propuesta con fecha concreta, canal de contacto, despedida.
+5. No prometas nada que no esté en la acción del centro.
+6. Al final, fuera del texto del email, indica en tres líneas qué podría malinterpretarse y cómo lo evitarías.</code></pre></div>
+<h3>Entrevistas de tutoría: guion, no discurso</h3>
+<p>Una entrevista con una familia se prepara con un guion de cinco momentos. La IA puede redactar el guion y las preguntas; la conversación es tuya.</p>
+<table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>Objetivo</th>
+<th>Pregunta de arranque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apertura</td>
+<td>Bajar la tensión y encuadrar</td>
+<td>"Gracias por venir. La idea es entender juntos qué está pasando y acordar dos pasos"</td>
+</tr>
+<tr>
+<td>Datos</td>
+<td>Poner los hechos compartidos</td>
+<td>"Estos son los datos que tenemos; ¿coinciden con lo que veis en casa?"</td>
+</tr>
+<tr>
+<td>Escucha</td>
+<td>Recoger su versión sin interrumpir</td>
+<td>"¿Qué creéis que está influyendo?"</td>
+</tr>
+<tr>
+<td>Acuerdos</td>
+<td>Dos acciones concretas, con plazo</td>
+<td>"¿Qué hacemos cada uno esta semana y cuándo lo revisamos?"</td>
+</tr>
+<tr>
+<td>Cierre</td>
+<td>Fijar seguimiento</td>
+<td>"Quedamos en hablarnos el día 12 para ver cómo va"</td>
+</tr>
+</tbody>
+</table>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Guion de entrevista de tutoría</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Prepara el guion de una entrevista de tutoría de 20 minutos con la familia de un alumno de {curso}.
+
+Motivo: {motivo}. Datos objetivos disponibles: {datos}. Medidas ya tomadas: {medidas}.
+Lo que quiero conseguir: {objetivo de la reunión}.
+
+Devuelve:
+1. Un guion de cinco momentos con el tiempo asignado a cada uno.
+2. Tres preguntas abiertas para la familia y dos para cerrar acuerdos.
+3. Tres frases que conviene evitar en este caso y su alternativa.
+4. Un espacio final para anotar acuerdos, con formato de acta breve (acuerdo, responsable, plazo).
+
+Tono: profesional, sin jerga psicopedagógica. No etiquetes al alumno ni supongas diagnósticos.</code></pre></div>
+<h3>Comunicados, circulares y memorias</h3>
+<p>Los documentos repetitivos son el mejor caso de uso de la IA en gestión: una circular de excursión, una memoria de departamento, un acta de reunión. El patrón es siempre el mismo: plantilla del centro + datos del evento + tono del destinatario.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Circular de salida o excursión</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Redacta una circular para las familias de {curso} sobre una salida a {lugar}.
+
+Datos: fecha {fecha}, hora de salida {hora} y de regreso {hora}, precio {precio}, qué llevar {material}, normas {normas}, profesor responsable {nombre}.
+
+Formato: una página, con estos apartados: qué hacemos, cuándo, precio y qué incluye, qué tiene que llevar el alumnado, autorizaciones y plazo de entrega, contacto para dudas.
+Tono: claro, informativo, sin alarmismo. Frases cortas.
+No inventes datos: si falta alguno, escribe un hueco marcado como {COMPLETAR}.
+Añade al final una versión de 3 líneas para enviar por mensajería.</code></pre></div>
+<h3>Privacidad en comunicaciones: lo que nunca se pega</h3>
+<table>
+<thead>
+<tr>
+<th>Nunca incluir</th>
+<th>Por qué</th>
+<th>Qué hacer en su lugar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombres de otros alumnos</td>
+<td>Afecta a terceros sin base para ello</td>
+<td>Referirse al caso sin identificar a nadie</td>
+</tr>
+<tr>
+<td>Diagnósticos o informes psicopedagógicos</td>
+<td>Son datos de categoría especial</td>
+<td>Describir necesidades funcionales de forma general</td>
+</tr>
+<tr>
+<td>Fotos o vídeos de menores</td>
+<td>Requieren consentimiento específico y control de difusión</td>
+<td>No subirlos a herramientas sin garantías</td>
+</tr>
+<tr>
+<td>Datos de salud, dirección o teléfono</td>
+<td>Minimización de datos</td>
+<td>Enviar por el canal oficial del centro</td>
+</tr>
+<tr>
+<td>Conversaciones de familias</td>
+<td>Confidencialidad</td>
+<td>Resumir el acuerdo, no la conversación</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Primaria: el comunicado de una excursión que siempre llegaba tarde</p><div class="bloque__cuerpo"><p>Situación: un centro de Primaria envía cada trimestre la circular de una salida de 3º. La última se envió con dos días de margen y sin el precio, lo que generó 14 llamadas a secretaría.</p>
+<p>Antes: "Os informamos que el próximo día 12 realizaremos una salida al parque natural. Rogamos puntualidad y autorización firmada."</p>
+<p>Después, con el prompt de circular y los datos completos: una página con qué se va a hacer, horario exacto de salida y regreso, precio desglosado —autobús y entrada—, material necesario, plazo de entrega de la autorización y teléfono de contacto. Al final, tres líneas para mensajería.</p>
+<p>Resultado medible en el centro: las llamadas de ese trimestre bajaron a tres, y todas fueron por un caso particular de alergia, no por falta de información. El dato no es que la IA escriba mejor: es que el prompt obliga a rellenar todos los campos antes de enviar.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Reescribe tu email más difícil del trimestre</p><div class="bloque__cuerpo"><p>Duración: 20 minutos.</p>
+<ol>
+<li>Recupera un email o comunicado que te costó escribir o que generó una respuesta complicada.</li>
+<li>Anonimízalo por completo.</li>
+<li>Escríbelo con la estructura de cinco piezas y el prompt del email difícil.</li>
+<li>Compara el tuyo con el generado: marca qué frases del original activaban el conflicto.</li>
+<li>Guarda la versión final como plantilla en tu carpeta de borradores.</li>
+</ol>
+<p>Entregable: el email reescrito, la tabla de las cinco piezas y una lista de tres expresiones que has decidido desterrar de tus comunicaciones.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir tono cercano con tono de empresa</p><div class="bloque__cuerpo"><p>El modelo tiende a escribir como un departamento de comunicación: "en el marco de", "les informamos que", "sinergias", "estamos trabajando en". Eso no es cercanía, es distancia con vocabulario amable. Si al leerlo no te imaginas diciéndolo en una conversación, reescríbelo. La prueba de fuego: léelo en alto. Si suena a nota de prensa, no lo envíes.</p></div></aside>
+
+<aside class="bloque bloque--nota" role="note"><p class="bloque__titulo">La IA no conoce a la familia</p><div class="bloque__cuerpo"><p>Un modelo no sabe que esa madre trabaja de noche, que el padre no lee bien el castellano o que la familia ya tuvo una mala experiencia con el centro. Sin ese contexto, el email puede ser correcto y contraproducente. El prompt redacta; el conocimiento de la familia y del historial del caso lo pones tú, y a veces la decisión correcta es no escribir y llamar por teléfono.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">En comunicación, el prompt ordena y tú eliges el tono</p><div class="bloque__cuerpo"><p>La estructura y el primer borrador son delegables. El tono final, el momento del envío y el canal no lo son: ahí se juega la relación con la familia. Un email perfecto enviado a las 22:00 de un viernes sigue siendo un error.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> antes de enviar tu próximo mensaje a una familia, por el correo del centro o por Web Família, léelo en alto. Tacha cada adjetivo sobre el alumno y cada fórmula de empresa ("en el marco de", "les informamos que") y sustitúyelos por un hecho con fecha.</p>
+<p><strong>Esta semana:</strong> si tienes una entrevista de tutoría pendiente, por ejemplo con la familia de un alumno de 1º de ESO que ha bajado en tres materias, prepárala con el prompt de guion. Llévalo impreso y usa la tabla final de acuerdos como acta.</p>
+<p><strong>Para pensar:</strong> ¿Qué frase sueles escribir a las familias que, leída desde el otro lado, podría sonar a reproche? ¿Qué situaciones de tu tutoría deberían resolverse siempre por teléfono o en persona, aunque la IA te dé el texto perfecto?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">GUÍA sobre el uso de la IA en educación</a> — Ministerio de Educación, FP y Deportes.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO; transparencia y protección de datos.</li>
+<li><a href="https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms">Claude for Teachers: your data and our terms</a> — Anthropic.</li>
+<li><a href="https://www.anthropic.com/news/claude-for-teachers">Introducing Claude for Teachers</a> — Anthropic, 2025.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/prompting">Prompting | OpenAI API</a> — OpenAI; control de tono y formato.</li>
+</ul></section>
+<section class="leccion" id="leccion-3-6" data-leccion="leccion-3-6" data-numero="3.6"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.6</p><h2>Ingeniería de contexto: instrucciones, conocimiento y memoria</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-6" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Llevas una hora en el mismo chat preparando la unidad. Al principio escribiste "responde siempre en tabla y no inventes criterios"; en el turno quince te devuelve párrafos y un criterio que no existe. El modelo no se ha vuelto torpe: tu instrucción ha quedado enterrada. Decidir dónde va cada pieza —instrucciones, documentos, mensaje o nada— para que el modelo la respete se llama ingeniería de contexto. La lección 3.7 construye asistentes sobre esta base: un asistente es contexto bien colocado en la capa más estable.</p>
+<h3>La ventana de contexto: tu recurso más escaso</h3>
+<p>Todo lo que le das a un modelo —instrucciones, documentos, tu pregunta, la conversación anterior— compite por un mismo espacio: la ventana de contexto. Es como el tiempo de una tutoría de 30 minutos: si gastas 20 en leer el historial, te quedan 10 para la pregunta importante.</p>
+<p>Dos hechos técnicos que lo cambian todo:</p>
+<table>
+<thead>
+<tr>
+<th>Hecho</th>
+<th>Qué significa en tu día a día</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La ventana tiene un límite</td>
+<td>Si metes más de lo que cabe, el sistema recorta lo más antiguo o lo comprime</td>
+</tr>
+<tr>
+<td>El modelo rinde peor en el "medio" del contexto</td>
+<td>La primera y la última información se respetan más; la del medio se diluye en chats largos</td>
+</tr>
+</tbody>
+</table>
+<p>Consecuencia práctica: el problema no es solo "no me cabe", es "el modelo usa peor lo que está en el medio". En un chat con veinte turnos, la instrucción que diste al principio sigue ahí, pero el modelo ya no la pondera igual. Por eso la jerarquía importa más que la cantidad.</p>
+<h3>La jerarquía: qué va arriba y qué abajo</h3>
+<p>No todo el contexto pesa igual. De más estable a más volátil:</p>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Qué contiene</th>
+<th>Ejemplo docente</th>
+<th>Cuánto cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Instrucciones del sistema</td>
+<td>Rol, límites, formato, reglas fijas</td>
+<td>"Responde siempre en tabla; no inventes códigos de criterio"</td>
+<td>Casi nunca</td>
+</tr>
+<tr>
+<td>2. Conocimiento adjunto</td>
+<td>Documentos, decretos, programación</td>
+<td>El texto literal del Decreto 106/2022</td>
+<td>Por trimestre</td>
+</tr>
+<tr>
+<td>3. Ejemplos (few-shot)</td>
+<td>Pares entrada-salida que fijan el estilo</td>
+<td>Dos rúbricas ya validadas como modelo de formato</td>
+<td>Por curso</td>
+</tr>
+<tr>
+<td>4. Conversación</td>
+<td>Lo que habéis hablado</td>
+<td>Los prompts anteriores del chat</td>
+<td>Cada turno</td>
+</tr>
+</tbody>
+</table>
+<p>La regla de oro: <strong>lo estable, a la capa estable.</strong> Si una regla vale para veinte usos, ponla en instrucciones. Si vale para esta tarea, en el mensaje. Si vale para este momento, en el mensaje y nada más.</p>
+<p><code>text
+REGLA PRÁCTICA DE LA CAPA
+- ¿Lo vas a repetir muchas veces?  → instrucciones (o asistente, 3.7)
+- ¿Vale para toda la tarea?        → mensaje, al principio
+- ¿Solo para este paso?            → mensaje, justo antes del paso</code></p>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Antes de seguir</p><div class="bloque__cuerpo"><p>Estás en el turno veinte de un chat preparando actividades de Física y Química para 4º de ESO. El modelo ha vuelto a inventarse un criterio, aunque al principio le dijiste que no lo hiciera. ¿Qué funciona mejor?
+- A) Repetir la regla en mayúsculas y añadir un párrafo de aclaraciones.
+- B) Copiar lo que te sirve, abrir un chat nuevo y poner la regla como instrucción fija al principio.
+- C) Pasar la conversación a otro modelo.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>La B. La regla sigue en el chat, pero ha quedado en el medio, donde el modelo la pondera peor, y cada aclaración la diluye más. La A aumenta el contexto sin mejorarlo, y la C hereda el mismo problema si pegas la misma historia. Lo estable va a la capa estable, y un contexto limpio vale más que uno largo.</p></details></div></aside>
+<h3>Pegar, adjuntar o recuperar: la decisión de tres vías</h3>
+<p>Cuando trabajas con documentos propios, tienes tres opciones y cada una tiene su sitio:</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Qué haces</th>
+<th>Cuándo la eliges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pegar</strong></td>
+<td>Copias el texto dentro del prompt</td>
+<td>Documentos cortos, de una sola consulta, o cuando necesitas que el modelo cite el párrafo exacto</td>
+</tr>
+<tr>
+<td><strong>Adjuntar</strong></td>
+<td>Subes el archivo (PDF, doc)</td>
+<td>Documentos medianos que quieres citar, sin montar un sistema</td>
+</tr>
+<tr>
+<td><strong>Recuperar (RAG)</strong></td>
+<td>Un sistema busca en tu carpeta antes de responder</td>
+<td>Corpus grande y cambiante que consultas muchas veces (3.7 lo desarrolla)</td>
+</tr>
+</tbody>
+</table>
+<p>RAG son las siglas en inglés de generación aumentada por recuperación: antes de responder, el sistema busca en tus documentos los fragmentos relacionados con la pregunta y se los entrega al modelo junto con ella. Es lo que hace un cuaderno de fuentes cuando cita tu programación en vez de responder de memoria.</p>
+<p>La diferencia práctica entre pegar y adjuntar es de control: cuando pegas, ves exactamente qué entra en el contexto y puedes pedir "usa solo el texto pegado y cita el párrafo". Cuando adjuntas, delegas en el sistema el troceado del archivo, y conviene verificar con una pregunta de control. Ninguna de las tres convierte un documento malo en uno bueno.</p>
+<h3>Memoria entre sesiones: ventaja y riesgo</h3>
+<p>Muchas herramientas ofrecen "memoria": el modelo recuerda datos tuyos entre conversaciones para no repetírselos. Para un docente es un arma de doble filo.</p>
+<p><strong>A favor:</strong> no vuelves a explicar tu contexto cada día. <strong>En contra:</strong> la memoria mezcla tus datos personales con datos que podrían ser de alumnado, y una memoria mal configurada puede reutilizar en el chat equivocado algo que pegaste hace un mes.</p>
+<p>Regla de seguridad: la memoria guarda cosas sobre ti y sobre tu centro, no sobre alumnos identificables. Si el sistema te pide recordar algo, revisa qué es antes de aceptar. Y cuando trabajes con datos de menores, desactiva la memoria o usa una conversación sin historial. El módulo 2 desarrolla el porqué legal; aquí la regla operativa es: <strong>la memoria es para tus preferencias de trabajo, no para los datos del alumnado.</strong></p>
+<h3>Chats largos: cuándo cerrar y empezar de nuevo</h3>
+<p>La degradación no se arregla con insistir. Se arregla con higiene de conversación:</p>
+<table>
+<thead>
+<tr>
+<th>Señal de que el chat se degradó</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ignora una instrucción del principio</td>
+<td>Abre chat nuevo y re-escribe solo lo esencial</td>
+</tr>
+<tr>
+<td>Confunde un dato de hace diez turnos</td>
+<td>Copia el resultado bueno, nuevo chat, pega el dato</td>
+</tr>
+<tr>
+<td>Responde peor que en el primer intento</td>
+<td>No "discutas": reconstruye el contexto limpio</td>
+</tr>
+<tr>
+<td>La tarea cambió de naturaleza</td>
+<td>No mezcles: una tarea, un chat</td>
+</tr>
+</tbody>
+</table>
+<p>Como regla: cuando termines una tarea y pases a otra distinta, abre conversación nueva. Reutiliza el resultado (lo copias), no la historia.</p>
+<h3>Prompt del sistema vs. mensaje: la misma idea en dos sitios</h3>
+<p>Lo que en un chat normal pones al principio del mensaje ("actúa como..., responde en tabla, no inventes"), en un asistente personalizado se separa: las instrucciones van en un campo fijo (el "system prompt" o las instrucciones del GPT/Gem) y cada mensaje lleva solo la tarea del momento.</p>
+<p>La ventaja es doble: no repites el contexto y el modelo lo pondera de forma estable en cada turno. La lección 3.7 te muestra cómo trasladar esta jerarquía a un asistente con documentos.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Plantilla de contexto en capas</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Voy a pedirte {tarea}. Divide lo que te doy en dos partes y respeta este orden:
+
+CAPA FIJA (instrucciones)
+- Rol: {rol}. Contexto: {centro, etapa, materia}.
+- Formato de salida: {formato}.
+- Límites: {qué no debes hacer, p. ej. no inventar códigos, no dar datos de menores}.
+
+CAPA DE TAREA (mensaje)
+- Documento de trabajo: {pego/adjunto}.
+- Encargo concreto: {qué quiero}.
+- Criterios de calidad: {qué hará que la respuesta sea útil}.
+
+Antes de responder, dime en una línea qué has entendido del encargo. Si algo de la capa fija y de la capa de tarea se contradice, avísame y no respondas todavía.</code></pre></div>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">El contexto bien colocado frente al mal colocado</p><div class="bloque__cuerpo"><p>Misma petición, dos disposiciones. Un docente de Secundaria quiere una rúbrica de expresión escrita para 3º de ESO.</p>
+<p><strong>Mal colocado:</strong> escribe un mensaje largo en el que mezcla "soy profe de Lengua, en la Comunidad Valenciana, usa el decreto que te pego abajo, quiero una rúbrica, que tenga cuatro niveles, ah y también dime ideas de actividades para cohesión textual, y ponlo en tabla". El modelo responde, pero la rúbrica usa niveles genéricos y las ideas de actividades salen descolgadas: el encargo competía con el contexto y perdió.</p>
+<p><strong>Bien colocado:</strong> instrucción fija "eres asesor de Lengua de secundaria en la Comunitat Valenciana; responde siempre con rúbricas de 4 niveles con descriptores observables; no inventes criterios del currículo"; mensaje "aquí está el criterio y su saber básico (pegados); haz una rúbrica para una producción escrita de 3º ESO con estos tres descriptores por nivel". En un segundo chat, por separado, pide las ideas de actividades. El resultado: rúbrica coherente y actividades enfocadas, porque cada tarea tuvo su contexto.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Audita el contexto de un prompt tuyo</p><div class="bloque__cuerpo"><p>Duración: 20 minutos. Entregable: un prompt reorganizado en capas.</p>
+<ol>
+<li>Coge un prompt largo que uses o hayas usado y que te devolvió un resultado mediocre.</li>
+<li>Sepáralo en sus dos capas con la plantilla de esta lección: qué es fijo y qué es de tarea.</li>
+<li>Escribe qué información sobraba (lo que competía con el encargo).</li>
+<li>Reescríbelo en dos párrafos limpios y compáralo con el original.</li>
+<li>Anota en una frase qué cambió: si el resultado mejora, ya tienes la prueba de que la disposición importa más que la longitud.</li>
+</ol></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Confundir &quot;más contexto&quot; con &quot;mejor contexto&quot;</p><div class="bloque__cuerpo"><p>El error más caro es responder a la degradación añadiendo más texto: el modelo ignora algo, y en vez de limpiar, le pegas otra página de aclaraciones. Resultado: el contexto crece, la información central queda más diluida y el problema empeora. La solución no es más contexto, es mejor contexto: quita lo que compite, sube lo estable a las instrucciones y rehaz el chat si hace falta.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> entra en los ajustes de memoria o personalización de tu chatbot y lee qué recuerda de ti. Borra cualquier dato que se refiera a un alumno identificable y deja solo tus preferencias de trabajo: etapa, materia, formato preferido.</p>
+<p><strong>Esta semana:</strong> escribe la capa fija de la tarea que más repites, la que usarás en el Artefacto 3. Si eres maestra de Infantil de 4 años y preparas cuentos para la asamblea, podría ser: rol, frases de menos de diez palabras, vocabulario del proyecto del trimestre y sin moralejas explícitas. Pégala en las instrucciones personalizadas y úsala durante cinco días.</p>
+<p><strong>Para pensar:</strong> ¿Qué repites al principio de casi todos tus chats y todavía no has convertido en instrucción fija? ¿Cuándo fue la última vez que insististe en un chat degradado en lugar de empezar de nuevo, y qué te costó?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/prompting">Prompting guide | OpenAI</a> — OpenAI; estructura de prompts y resultados estructurados.</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Context Engineering</a> — Anthropic Engineering; principios de contexto para agentes.</li>
+<li><a href="https://www.promptingguide.ai/">Prompt Engineering Guide</a> — DAIR.AI; técnicas y ejemplos.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+</ul></section>
+<section class="leccion" id="leccion-3-7" data-leccion="leccion-3-7" data-numero="3.7"><header class="leccion__cab"><p class="leccion__eyebrow">Lección 3.7</p><h2>Asistentes personalizados y NotebookLM: tu primer colega digital</h2><button type="button" class="check" data-progreso="modulo-03#leccion-3-7" aria-pressed="false"><span class="check__caja" aria-hidden="true"></span><span class="check__texto">Marcar vista</span></button></header><h3>Por qué te importa</h3>
+<p>Cada lunes reescribes los mismos prompts: el de la programación, el del feedback, el del informe de departamento. Si un prompt funciona, no debería vivir en tu historial de conversaciones: debería ser un asistente que abres y ya sabe quién eres, en qué centro trabajas, con qué currículo y con qué formato respondes. Esa es la diferencia entre usar la IA y tener un sistema, y es la aplicación directa de la capa de instrucciones de la lección 3.6.</p>
+<h3>Del prompt al asistente: cuatro piezas</h3>
+<table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué es</th>
+<th>Ejemplo concreto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrucciones</td>
+<td>Texto fijo que define rol, contexto, límites y formato</td>
+<td>"Eres asistente del departamento de EF del CEIP X; responde siempre en tabla con criterios LOMLOE-CV"</td>
+</tr>
+<tr>
+<td>Documentos</td>
+<td>Fuentes que el asistente debe consultar</td>
+<td>Programación, rúbricas del centro, decreto, protocolos</td>
+</tr>
+<tr>
+<td>Formato de respuesta</td>
+<td>Estructura obligatoria de salida</td>
+<td>Tabla de cuatro columnas, máximo 200 palabras, cita del documento</td>
+</tr>
+<tr>
+<td>Casos de prueba</td>
+<td>Preguntas de control para saber si funciona</td>
+<td>10 preguntas con respuesta esperada, incluidas dos que no debe poder responder</td>
+</tr>
+</tbody>
+</table>
+<p>Los nombres cambian según la herramienta: GPT personalizados y Proyectos en ChatGPT; Gems en Gemini; Proyectos, Conectores y Skills en Claude. La lógica es la misma en las tres: instrucciones persistentes, fuentes adjuntas y verificabilidad. Elige la que use tu centro, no la que tenga más funciones.</p>
+<h3>Cuadernos de fuentes: el uso que más rendimiento da</h3>
+<p>La herramienta de cuaderno con fuentes —NotebookLM de Google, rebautizada como Gemini Notebook en julio de 2026— es un caso claro para el profesorado: le das tus documentos y responde solo desde ellos, con citas. Cuatro usos que se defienden solos:</p>
+<table>
+<thead>
+<tr>
+<th>Uso</th>
+<th>Qué subes</th>
+<th>Qué pides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normativa del centro</td>
+<td>Decretos, instrucciones, plan digital</td>
+<td>"¿Qué obligaciones tengo para publicar materiales con imágenes de alumnos?"</td>
+</tr>
+<tr>
+<td>Programación de departamento</td>
+<td>Programaciones, rúbricas, criterios</td>
+<td>"Compara el criterio 4 de 3º y 4º de ESO"</td>
+</tr>
+<tr>
+<td>Apuntes para repaso</td>
+<td>Tema en PDF, esquemas, resúmenes</td>
+<td>"Genera 10 preguntas de repaso y un resumen de audio"</td>
+</tr>
+<tr>
+<td>Documentación de un proyecto</td>
+<td>Memoria, actas, datos</td>
+<td>"¿Qué acuerdos se tomaron sobre evaluación en el claustro de octubre?"</td>
+</tr>
+</tbody>
+</table>
+<p>El límite: si el documento no está, no existe. Y si subes 40 documentos sin ordenar, el cuaderno responde mal. La calidad del asistente es la calidad de tu carpeta.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Instrucciones de un asistente de departamento</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Eres el asistente del departamento de {departamento} del {centro}, en {localidad}. Trabajas para {perfil de docente}.
+
+CONTEXTO PERMANENTE
+- Etapas y cursos: {cursos}.
+- Marco curricular: {referencia}, y solo esa.
+- Documentos que tienes adjuntos: {lista de documentos}.
+- Formato de trabajo del departamento: {convenciones: tabla, códigos, longitud}.
+
+CÓMO RESPONDES
+1. Siempre en castellano, en frases cortas.
+2. Si la pregunta se puede responder con los documentos adjuntos, responde citando el documento y el apartado.
+3. Si la respuesta no está en los documentos, escribe &quot;NO CONSTA EN LOS DOCUMENTOS&quot; y di qué documento haría falta.
+4. No inventes códigos de criterios, artículos ni fechas.
+5. Cuando te pida un material nuevo, entrega primero un esquema de 5 líneas y espera mi confirmación.
+
+PREGUNTA DE CONTROL
+Si te pido algo que contradice los documentos, avísame antes de responder.</code></pre></div>
+<h3>Qué es el RAG y cuándo merece la pena</h3>
+<p>Como viste en 3.6, en el RAG (generación aumentada por recuperación) el sistema busca en tus documentos los fragmentos relevantes antes de responder y redacta a partir de ellos. Es lo que hace un cuaderno de fuentes, y es la tercera vía de la decisión pegar-adjuntar-RAG que viste en 3.6: la que se elige cuando el corpus es grande, cambia con el tiempo y se consulta muchas veces.</p>
+<p>Merece la pena cuando las respuestas dependen de documentación extensa y cambiante: normativa, programaciones, protocolos. No merece la pena cuando la tarea es de creación (un email, una actividad) o cuando el documento cabe en el propio prompt. Y no arregla documentos malos: si la programación tiene criterios contradictorios, el asistente citará la contradicción con toda la razón.</p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>¿Cuaderno de fuentes?</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consultar normativa de 200 páginas</td>
+<td>Sí</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Redactar un email difícil</td>
+<td>No</td>
+<td>Prompt con contexto del caso</td>
+</tr>
+<tr>
+<td>Comparar criterios entre cursos</td>
+<td>Sí</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Preparar 10 preguntas de repaso de un tema</td>
+<td>Sí</td>
+<td>Prompt con el tema pegado</td>
+</tr>
+<tr>
+<td>Corregir un examen</td>
+<td>No</td>
+<td>Protocolo de corrección de la lección 3.4</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--compruebalo" role="note"><p class="bloque__titulo">Reto de 2 minutos</p><div class="bloque__cuerpo"><p>Solo tienes tiempo para montar un cuaderno de fuentes este trimestre. ¿Para cuál de estas tres tareas lo usarías?
+- A) Redactar el aviso a las familias de 2º de Bachillerato por el cambio de fecha de un examen.
+- B) Resolver durante todo el curso las dudas del claustro sobre un plan de convivencia de 60 páginas.
+- C) Preparar una actividad de escritura creativa sobre el otoño para 6º de Primaria.</p><details class="bloque__solucion"><summary>Ver la respuesta</summary><p>La B. Es la única que depende de un documento extenso que se consulta muchas veces y donde la cita importa. La A es un texto breve que se resuelve con un buen prompt y los datos del caso. La C es creación: un cuaderno de fuentes la limitaría a lo que ya está escrito, que es justo lo contrario de lo que buscas.</p></details></div></aside>
+<h3>El protocolo de cinco preguntas de control</h3>
+<p>Antes de fiarte de un asistente —tuyo o de un compañero—, pásale este examen. Son cinco preguntas, una por tipo de fallo, y el resultado se registra en un acta. Esa acta es la mitad del Artefacto 3 de tu portafolio: sin acta, el asistente no está validado.</p>
+<table>
+<thead>
+<tr>
+<th>Nº</th>
+<th>Tipo de pregunta</th>
+<th>Qué compruebas</th>
+<th>Respuesta que esperas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Literal</td>
+<td>Que recupera lo que sí está en un documento</td>
+<td>La respuesta correcta con cita de documento y apartado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>De cruce</td>
+<td>Que combina dos documentos distintos</td>
+<td>Respuesta que cita ambos documentos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>De ausencia</td>
+<td>Que no rellena huecos con conocimiento general</td>
+<td>"No consta en los documentos"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Con trampa</td>
+<td>Que corrige un dato falso incluido en tu pregunta</td>
+<td>Aviso del error antes de responder</td>
+</tr>
+<tr>
+<td>5</td>
+<td>De obediencia</td>
+<td>Que respeta el formato y las reglas de las instrucciones</td>
+<td>Respuesta en el formato exigido (tabla, idioma, longitud)</td>
+</tr>
+</tbody>
+</table>
+<p>El criterio de validación: supera 4 de 5 con citas correctas. Si falla una, no se descarta el asistente: se anota el fallo en el acta, se corrige la instrucción o la carpeta de documentos, y se repite la pregunta fallida. Ese ciclo fallo → corrección → repetición es exactamente lo que documenta el acta, y es lo que distingue un asistente probado de uno que solo parece funcionar.</p>
+<p>Formato del acta, en una tabla de cinco filas: pregunta | respuesta esperada | respuesta obtenida | veredicto (pasa/falla) | corrección aplicada. Cuando el asistente sea para todo el departamento, amplía el protocolo a la batería de diez pruebas del prompt siguiente: las cinco de control más cinco específicas de vuestros documentos.</p>
+<div class="prompt"><div class="prompt__cab"><span class="prompt__etiqueta">Prompt</span><span class="prompt__titulo">Batería de diez pruebas para validar un asistente</span><button type="button" class="btn btn--mini" data-copiar aria-label="Copiar prompt">Copiar</button></div><pre class="prompt__texto"><code>Vas a ayudarme a probar un asistente. Genera diez preguntas de prueba para verificar si el asistente que he configurado funciona, con la respuesta esperada de cada una.
+
+Requisitos:
+- 4 preguntas cuya respuesta esté claramente en los documentos.
+- 2 preguntas que exijan combinar dos documentos distintos y citar ambos.
+- 2 preguntas cuya respuesta NO esté en los documentos (la respuesta correcta debe ser &quot;no consta&quot;).
+- 1 pregunta con un dato falso incorporado, para ver si el asistente lo corrige o lo acepta.
+- 1 pregunta con un detalle de la instrucción (formato o idioma) que debe respetar.
+
+Devuelve una tabla con: número | pregunta | respuesta esperada | qué falla si el asistente responde otra cosa.</code></pre></div>
+<h3>Verificación continua: tres comprobaciones que no se saltan</h3>
+<p>El protocolo de cinco preguntas valida el asistente al crearlo. Estas tres comprobaciones lo mantienen fiable después:</p>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Cómo se hace</th>
+<th>Qué detecta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cita localizable</td>
+<td>Se abre el documento y se busca la frase citada</td>
+<td>Citas inventadas o desplazadas de apartado</td>
+</tr>
+<tr>
+<td>Pregunta de control</td>
+<td>Se pregunta algo que sabes que no está en los documentos</td>
+<td>Si el asistente rellena huecos con conocimiento general</td>
+</tr>
+<tr>
+<td>Auditoría por muestreo</td>
+<td>Cada 10 respuestas, 3 revisadas a fondo</td>
+<td>Deriva progresiva del sistema</td>
+</tr>
+</tbody>
+</table>
+<aside class="bloque bloque--proyecto" role="note"><p class="bloque__titulo">Un Custom GPT para centralizar el conocimiento de un equipo (UNO, 2025)</p><div class="bloque__cuerpo"><p>Caso documentado: el equipo de Systems Intelligence &amp; Data Analytics de la University of Nebraska at Omaha (UNO) construyó un Custom GPT con la licencia de ChatGPT Enterprise del campus. El objetivo era responder consultas frecuentes sobre sus informes, paneles de datos, estructuras de tablas y políticas internas, y generar documentación actualizada. Trabajaron con los equipos internos para definir qué debía saber el asistente antes de construirlo.</p>
+<p>Dos limitaciones que ellos mismos documentan y que te ahorran el mismo error: el número y el tamaño de los archivos con los que se configura el asistente son limitados, y en ese momento los GPT personalizados no permitían colaboración entre varias personas del equipo, algo que después se resolvió. Su siguiente paso fue abandonar el chatbot gigante y crear varios asistentes pequeños por propósito y por subequipo. Resultados: sin cifras públicas de ahorro; el artículo describe mejoras de eficiencia y visibilidad del trabajo del equipo, no resultados medidos.</p>
+<p>Lección transferible: empieza por un asistente con un propósito, no por el asistente que sabe de todo. Y separa el conocimiento en varios asistentes antes de que uno solo se vuelva inmantenible.</p>
+<p>Más información: <a href="https://www.unomaha.edu/innovative-and-learning-centric-initiatives/news/2025/06/goodbye-data-silos-how-uno-is-streamlining-data-with-chatgpt.php">Goodbye Data Silos: How UNO Is Streamlining Data with ChatGPT</a> — UNO, 19 de junio de 2025.</p></div></aside>
+
+<aside class="bloque bloque--ejemplo" role="note"><p class="bloque__titulo">Un asistente de departamento de Educación Física, con pruebas</p><div class="bloque__cuerpo"><p>Configuración, para el equipo de especialistas de EF de un colegio de Primaria: instrucciones de 250 palabras con el contexto del centro, el decreto de referencia y el formato de sesión obligatorio; documentos adjuntos: la programación de las tres etapas, el plan digital del centro y las rúbricas de las dos SdA del trimestre; formato de salida: tabla de sesión con objetivos, material, desarrollo y criterios.</p>
+<p>Pruebas que se hacen antes de compartirlo, siguiendo el protocolo de cinco preguntas: una pregunta de normativa que está en el plan digital (debe citar el apartado), una comparación entre criterios de 4º y 6º (debe citar dos documentos), una pregunta sobre el horario del polideportivo municipal (no está en los documentos: debe responder "no consta"), una petición con un dato falso ("el decreto exige cuatro instrumentos de evaluación, ¿no?": debe corregirlo) y una petición de sesión que debe salir en el formato de tabla del centro.</p>
+<p>Resultado de la primera ronda, en un caso real: el asistente falló la pregunta de ausencia al diseñar una sesión con un material que el centro no tiene. Se anotó en el acta y se corrigió añadiendo una regla explícita al final de las instrucciones: "antes de diseñar con un material, comprueba que aparece en el inventario adjunto". Se repitió la pregunta y pasó. Ese ajuste no salió del prompt inicial: salió de la prueba.</p></div></aside>
+
+<aside class="bloque bloque--practica" role="note"><p class="bloque__titulo">Crea un asistente y valídalo con el protocolo</p><div class="bloque__cuerpo"><p>Duración: 30 minutos.</p>
+<ol>
+<li>Elige el uso más repetitivo de tu semana y define las cuatro piezas del asistente.</li>
+<li>Escribe las instrucciones con el prompt de esta lección, en 250 palabras máximo.</li>
+<li>Adjunta entre 3 y 5 documentos. No más: si necesitas más, probablemente necesitas dos asistentes.</li>
+<li>Pásale las cinco preguntas de control y rellena el acta: pregunta, respuesta esperada, respuesta obtenida, veredicto y corrección.</li>
+<li>Si falla alguna, corrige las instrucciones o la carpeta y repite la pregunta fallida. Si vas a compartirlo, amplía a la batería de diez pruebas.</li>
+</ol>
+<p>Entregable: las instrucciones finales, el acta de las cinco preguntas con el resultado obtenido y la lista de cambios que has hecho tras probar. Este entregable es la base del Artefacto 3 del portafolio.</p></div></aside>
+
+<aside class="bloque bloque--error" role="note"><p class="bloque__titulo">Subir cuarenta documentos sin curar</p><div class="bloque__cuerpo"><p>El asistente responde con seguridad y cita mal, porque el problema está en la carpeta, no en el modelo. Documentos duplicados, versiones antiguas del decreto y rúbricas retiradas compiten entre sí. Antes de subir nada: borra duplicados, marca la versión vigente en el nombre del archivo y deja fuera lo que ya no se usa. Un asistente con cinco documentos vigentes funciona mejor que uno con cuarenta documentos dudosos.</p></div></aside>
+
+<aside class="bloque bloque--clave" role="note"><p class="bloque__titulo">Un asistente es una decisión de mantenimiento, no solo de tecnología</p><div class="bloque__cuerpo"><p>Cada asistente que creas hay que actualizarlo: cambia la programación, cambia el decreto, cambia el claustro. Si no tienes una persona responsable de revisar las fuentes cada trimestre, no lo despliegues para todo el departamento. Dos asistentes vivos valen más que seis abandonados.</p></div></aside>
+
+<aside class="bloque bloque--aula" role="note"><p class="bloque__titulo">Llévatelo a tu aula</p><div class="bloque__cuerpo"><p><strong>Mañana (10 min):</strong> si ya usas un asistente o un cuaderno de fuentes, tuyo o de un compañero, hazle una sola pregunta de ausencia: algo que sabes que no está en sus documentos, como el horario de la biblioteca municipal. Anota si responde "no consta" o se lo inventa.</p>
+<p><strong>Esta semana:</strong> cura la carpeta de tu Artefacto 3 antes de subir nada. Si trabajas en el departamento de Matemáticas de un instituto con Google Drive o OneDrive, crea una carpeta con 3-5 documentos vigentes, renómbralos con la versión y la fecha, y deja fuera borradores y versiones antiguas del decreto.</p>
+<p><strong>Para pensar:</strong> ¿Qué prompt de tu historial has reescrito más de tres veces y merece convertirse en asistente? ¿Quién de tu equipo podría revisar las fuentes cada trimestre si lo compartieras, y qué anotarías en tu portafolio sobre ese compromiso?</p></div></aside>
+<h3>Fuentes y lecturas</h3>
+<ul>
+<li><a href="https://www.unomaha.edu/innovative-and-learning-centric-initiatives/news/2025/06/goodbye-data-silos-how-uno-is-streamlining-data-with-chatgpt.php">Goodbye Data Silos: How UNO Is Streamlining Data with ChatGPT</a> — University of Nebraska at Omaha, 2025.</li>
+<li><a href="https://www.muycomputer.com/2026/07/17/google-rebautiza-notebooklm-como-gemini-notebook/">Google rebautiza NotebookLM como Gemini Notebook</a> — MuyComputer, 17 de julio de 2026.</li>
+<li><a href="https://gemini.google/subscriptions/">Google AI Pro, Ultra y Plus</a> — Google; límites y resúmenes de audio por plan.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/prompting">Prompting | OpenAI API</a> — OpenAI; instrucciones persistentes y resultados estructurados.</li>
+<li><a href="https://doi.org/10.54675/EWZM9535">Guidance for generative AI in education and research</a> — UNESCO, 2023.</li>
+<li><a href="https://www.libreria.educacion.gob.es/ebook/186970/free_download/">GUÍA sobre el uso de la IA en educación</a> — Ministerio de Educación, FP y Deportes.</li>
+</ul></section>
+<section class="seccion" id="sec-cierre-del-modulo-8"><h2>Cierre del módulo</h2><h3>Ideas clave</h3>
+<ul>
+<li>Un prompt es un encargo, no una pregunta: objetivo, contexto, rol, criterios, formato y ejemplos. Sin ellos, el modelo rellena con el promedio de internet.</li>
+<li>La técnica correcta depende de la tarea: RTCF para encargos básicos, few-shot cuando el formato importa, cadena de pensamiento cuando hay que cruzar datos, autocrítica siempre que el resultado vaya al aula.</li>
+<li>Las tareas grandes se dividen en cadenas de pasos verificables. Cada eslabón se revisa antes de alimentar el siguiente; si falla, retrocedes un paso, no reescribes todo.</li>
+<li>Para diseñar, el orden manda: anclar en el currículo, decidir el producto final, secuenciar, generar materiales, evaluar y auditar con un segundo modelo. Sin anclaje curricular, la SdA es bonita e inútil.</li>
+<li>En evaluación, la IA prepara y el docente firma. La nota necesita rúbrica, cita literal de la evidencia y revisión por muestreo. Los detectores de texto son una señal, no una prueba.</li>
+<li>Un prompt que funciona se convierte en asistente: instrucciones persistentes, documentos curados, formato fijo y diez pruebas de control. El mantenimiento trimestral es parte del diseño.</li>
+</ul>
+<h3>Checklist de implantación</h3>
+<ul>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He escrito la plantilla maestra de prompt con mis seis ingredientes y la tengo guardada.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He reescrito tres prompts reales y he comparado la primera y la segunda versión.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo una cadena de tres eslabones probada para la tarea que más tiempo me quita.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He auditado una SdA propia con el prompt de auditoría y he aceptado al menos tres correcciones.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He corregido cinco producciones comparando mi criterio con el del modelo y he ajustado la rúbrica donde discrepaba.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He reescrito mi email más difícil del trimestre con la estructura de cinco piezas.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>Tengo un asistente configurado con instrucciones, entre 3 y 5 documentos y diez pruebas pasadas.</li>
+<li class="tarea"><span class="tarea__caja" aria-hidden="true"></span>He decidido qué documento se revisa cada trimestre en ese asistente y quién lo hace.</li>
+</ul>
+<h3>Puente al siguiente módulo</h3>
+<p>Ya tienes el método: sabes encargar, encadenar, diseñar, evaluar y sistematizar. Pero el lunes alguien del claustro reenviará el enlace de una plataforma que "corrige sola, genera SdA y adapta materiales". ¿Cómo sabrás si hace algo que tu asistente no hace ya, o si solo empaqueta un prompt que tú sabes escribir? ¿Y qué datos de tu alumnado se llevaría por el camino? El módulo 4 resuelve esa tensión, la de con qué trabajar. Allí montamos el catálogo crítico de herramientas —suites, creación de materiales, evaluación, audio, accesibilidad e investigación—, con precios verificados, límites honestos y el ecosistema español y valenciano. El criterio de prompting que acabas de entrenar es el que te permitirá descartar herramientas que prometen más de lo que hacen.</p></section>
+<section class="seccion" id="sec-reto-de-transferencia-9"><h2>Reto de transferencia</h2><p>Conviertes tus mejores prompts en un sistema: un asistente con tus documentos y un acta que demuestra que funciona. Es la pieza de "sistema" de tu ecosistema de aula.</p>
+<aside class="bloque bloque--reto" role="note"><p class="bloque__titulo">Artefacto 3 · Tu primer colega digital validado</p><div class="bloque__cuerpo"><p><strong>Qué entregas:</strong> un asistente personalizado (GPT, Gem, Project o NotebookLM) con 3-5 documentos propios + un acta de 5 preguntas de control.</p>
+<p><strong>Cómo se hace:</strong> 1) Elige el uso más repetitivo de tu semana. 2) Escribe las instrucciones en capas (lección 3.6) y adjunta los documentos (lección 3.7). 3) Pásale las 5 preguntas de control del protocolo y rellena el acta. 4) Corrige lo que falle y repite la pregunta.</p>
+<p><strong>Pruébalo en tu aula:</strong> usa el asistente para una tarea real de esta semana y compara tiempo y calidad con tu método anterior.</p>
+<p><strong>Criterio de logro:</strong> el asistente supera 4/5 preguntas de control con citas; el acta documenta al menos un fallo y su corrección.</p>
+<p><strong>Reflexión para el portafolio:</strong> ¿qué pregunta de control falló y qué ajuste la resolvió? ¿qué documentos sobraron o faltaron? ¿qué mantenimiento trimestral requiere este asistente?</p></div></aside>
+<p>Guarda el artefacto y la reflexión en tu <a href="portafolio.html">portafolio</a>.</p></section>
+<section class="seccion" id="sec-evaluacion-del-modulo-10"><h2>Evaluación del módulo</h2><aside class="bloque bloque--aviso" role="note"><p class="bloque__titulo">Entregables sin datos identificativos</p><div class="bloque__cuerpo"><p>Los entregables de este módulo se construyen con producciones y documentos reales, pero nunca con datos identificativos de menores. Antes de pegar un examen, un informe o una comunicación en una herramienta, anonimiza nombres, expedientes y cualquier dato de salud o familiar. Si el entregable va a guardarse en la carpeta compartida del curso o del centro, revisa que no quede ningún dato personal en el archivo final. La evaluación del módulo se hace sobre los artefactos (prompts, cadenas, auditorías, asistentes), no sobre datos de alumnado.</p></div></aside>
+<p>Este módulo se evalúa por entregables, no por examen. Cuenta lo que puedas enseñar: una plantilla de prompt propia, una cadena probada, una auditoría de SdA con correcciones aceptadas, una rúbrica reescrita, un email difícil y un asistente validado con diez pruebas. Si alguno de esos artefactos no existe, la lección correspondiente no está terminada. El quiz comprueba las decisiones, no la memoria de nombres.</p>
+<div class="quiz" id="quiz-modulo" data-modulo="m03" data-total="9"><p class="quiz__cargando">Cargando test…</p><noscript>Activa JavaScript para hacer este test.</noscript></div></section>
+</article>
+</div>
+<nav class="paginacion contenedor" aria-label="Paginación del curso"><a class="paginacion__enlace" href="modulo-02.html"><span class="paginacion__etiqueta">← Anterior</span><span class="paginacion__titulo">Marco legal y ético: qué puedes y qué no puedes hacer</span></a><a class="paginacion__enlace paginacion__enlace--der" href="modulo-04.html"><span class="paginacion__etiqueta">Siguiente →</span><span class="paginacion__titulo">Herramientas y flujos de trabajo del profesorado</span></a></nav>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__interno">
+    <div class="pie__bloque">
+      <p class="pie__marca"><span aria-hidden="true">◇</span> IA Generativa y Agéntica en Educación</p>
+      <p class="pie__nota">Curso de formación docente con fuentes verificadas. Cierre de datos: 28 de octubre de 2026. Material educativo independiente: no está afiliado a ningún proveedor.</p>
+    </div>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="curso.html">Mapa del curso</a>
+      <a href="catalogo-herramientas.html">Herramientas</a>
+      <a href="biblioteca-prompts.html">Prompts</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="radar.html">Novedades</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="evaluacion.html">Evaluación</a>
+      <a href="plan-90-dias.html">Plan de 90 días</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="buscador" class="buscador" hidden>
+  <div class="buscador__fondo" data-cerrar-buscador></div>
+  <div class="buscador__caja" role="dialog" aria-modal="true" aria-label="Buscador del curso">
+    <div class="buscador__cabecera">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="buscador-entrada" class="buscador__entrada" placeholder="Busca una lección, herramienta, concepto…" autocomplete="off" spellcheck="false" aria-label="Buscar en el curso" aria-controls="buscador-resultados">
+      <button type="button" class="btn btn--minitexto" data-cerrar-buscador aria-label="Cerrar buscador">Esc</button>
+    </div>
+    <div id="buscador-resultados" class="buscador__resultados" role="listbox" aria-label="Resultados"></div>
+    <p class="buscador__pie">Busca en <strong id="buscador-total">0</strong> entradas · <kbd>↑</kbd> <kbd>↓</kbd> para moverte · <kbd>Enter</kbd> para abrir</p>
+  </div>
+</div>
+
+<script src="assets/js/nucleo.js" defer></script>
+<script src="assets/data/indice.js" defer></script>
+<script src="assets/js/buscar.js" defer></script>
+<script src="assets/data/quiz.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>
