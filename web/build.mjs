@@ -102,7 +102,7 @@ function pagina({ titulo, descripcion, cuerpo, actual, cabecera }) {
 <main>${cuerpo}</main>
 <footer class="pie"><div class="pie-in">
   <p><strong>${esc(CFG.titulo)}</strong> · ${esc(CFG.lema)}</p>
-  <p>Escrito por ${esc(CFG.autor)}, maestro de Educación Física. También en <a href="https://efrevolucionaria.com/">EF Revolucionaria</a>. <a href="feed.xml">Suscríbete por RSS</a>.</p>
+  <p>Escrito por ${esc(CFG.autor)}, maestro de Educación Física. También en <a href="https://efrevolucionaria.com/">EF Revolucionaria</a>. <a href="suscribirse.html">Suscríbete</a>.</p>
 </div></footer>
 </body>
 </html>`;
@@ -154,7 +154,7 @@ fs.writeFileSync(path.join(SALIDA, 'index.html'), pagina({
 }));
 
 // Páginas fijas (un .md en la raíz → una página con su enlace en el menú)
-for (const [md, id, porDefecto] of [['sobre-mi.md', 'sobre', 'Sobre mí'], ['apps.md', 'apps', 'Mis apps']]) {
+for (const [md, id, porDefecto] of [['sobre-mi.md', 'sobre', 'Sobre mí'], ['apps.md', 'apps', 'Mis apps'], ['suscribirse.md', 'suscribirse', 'Suscríbete']]) {
   const origen = path.join(RAIZ, md);
   if (!fs.existsSync(origen)) continue;
   const { datos, cuerpo } = leerFrontmatter(fs.readFileSync(origen, 'utf8'));

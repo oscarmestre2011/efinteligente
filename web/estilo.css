@@ -102,3 +102,9 @@ img{max-width:100%;height:auto;border-radius:10px}
 .prosa .app-enlaces a{text-decoration:none;font-weight:600;padding:9px 16px;border-radius:99px;border:2px solid currentColor;min-height:44px;display:inline-flex;align-items:center}
 .prosa .app-enlaces a:first-child{background:var(--pista);border-color:var(--pista);color:#fff}
 @media (max-width:560px){.app{grid-template-columns:1fr;gap:12px}.app img{width:72px;height:72px;border-radius:16px}}
+
+/* Página «Suscríbete» */
+.copiar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:.6em 0 1.4em}
+.prosa .copiar code{font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;flex:1 1 280px}
+.copiar button{font:600 16px Barlow,sans-serif;padding:10px 20px;min-height:44px;border-radius:99px;border:0;background:var(--pista);color:#fff;cursor:pointer}
+.copiar button:focus-visible{outline:3px solid var(--balon);outline-offset:2px}
