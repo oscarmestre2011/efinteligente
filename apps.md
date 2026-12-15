@@ -24,6 +24,24 @@ Las pruebas se ajustan al ciclo: 1.º-2.º, 3.º-4.º y 5.º-6.º no hacen lo mi
 </section>
 
 <section class="app">
+<img src="img/apps/leellig.png" alt="" width="96" height="96">
+<div>
+<p class="app-tipo">Para el alumnado · 1.º y 2.º de Primaria</p>
+
+## Lee·Llig
+
+Nació de mis clases de refuerzo de lengua. Tengo dos tipos de alumnado: el que tiene dificultades para aprender a leer y el que viene de otro país y, además de leer, tiene que aprender castellano y valenciano a la vez. Lee·Llig es para los dos.
+
+Se aprende sílaba a sílaba, como en el método silábico: letras, formar palabras, leer y elegir el dibujo, frases y cinco lecturas con preguntas de comprensión. Para quien está aprendiendo la lengua hay un diccionario con dibujos y frases útiles para el primer día («Vull anar al bany», «¿Me ayudas?»). Un botón muestra cada palabra en la otra lengua, como puente entre castellano y valenciano.
+
+Todo se puede escuchar. La pronunciación era lo más importante: el castellano lo lee una voz de Microsoft, y el valenciano, una voz con acento valenciano de verdad del Projecte Aina, que elegí a oído entre cinco. No hay cuentas: cada niño elige un animal y el progreso se queda en el dispositivo.
+
+<p class="app-estado">Primera versión · funciona sin internet una vez abierta</p>
+<p class="app-enlaces"><a href="https://leellig.netlify.app">Abrir Lee·Llig</a></p>
+</div>
+</section>
+
+<section class="app">
 <img src="img/apps/cimas.png" alt="" width="96" height="96">
 <div>
 <p class="app-tipo">Para entrenar · con tu propio peso</p>
